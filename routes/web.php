@@ -1,12 +1,24 @@
 <?php
 
+use App\Http\Controllers\adminController;
+use App\Http\Controllers\pagesController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Middleware\AdministratorMiddleware;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [ pagesController::class,'home'])->name('home');
+Route::controller(adminController::class)->group(function () {
+    Route::get('/admin','admin');
+Route::middleware([AdministratorMiddleware::class])->group(function(){
+     Route::get('/admin/{dashboard?}/{post?}/{action?}', 'admin')->name('portal.admin');
+    Route::prefix('ajax/admin/')->group(function () {
+        Route::post('{dashboard}/{post}/{action}', 'handleAjaxRequest'); //->middleware(['post']);
+        Route::delete('{dashboard}/{post}/delete', 'handleDeleteRequest');
+        Route::get('{dashboard}/{post}/{action}', 'handleAjaxRequest');
+    });
 
+});
+});
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
