@@ -38,15 +38,15 @@ class adminController extends Controller
 
     }
 
-    public function admin($dashboard=null, $post=null, $action=null)
+    public function admin($post=null, $action=null)
     {
         #only a user with admin role can access the admin portal
         $post  = adminPath('post');
         $action  = adminPath('action');
-        $dashboard  = adminPath('dashboard');
+
 
         $url  =  request()->url();
-        if ($post != null && $action == null && $dashboard ==  null) {
+        if ($post != null && $action == null ) {
             $url =  request()->url();
         }
         if ($post != null && $action != null) {
@@ -72,7 +72,6 @@ class adminController extends Controller
             ->with("post", $post)
             ->with("requestPost", $post)
             ->with("action", $action)
-            ->with("dashboard", $dashboard)
             ->with("url", $url)
             ->with("data", $data);
 

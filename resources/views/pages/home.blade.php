@@ -1,1 +1,3 @@
-home page
+<x-app-layout>
+
+</x-app-layout>

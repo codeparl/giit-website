@@ -10,18 +10,15 @@ Route::get('/', [ pagesController::class,'home'])->name('home');
 Route::controller(adminController::class)->group(function () {
     Route::get('/admin','admin');
 Route::middleware([AdministratorMiddleware::class])->group(function(){
-     Route::get('/admin/{dashboard?}/{post?}/{action?}', 'admin')->name('portal.admin');
+     Route::get('/admin/{post?}/{action?}', 'admin')->name('portal.admin');
     Route::prefix('ajax/admin/')->group(function () {
-        Route::post('{dashboard}/{post}/{action}', 'handleAjaxRequest'); //->middleware(['post']);
-        Route::delete('{dashboard}/{post}/delete', 'handleDeleteRequest');
-        Route::get('{dashboard}/{post}/{action}', 'handleAjaxRequest');
+        Route::post('/{post}/{action}', 'handleAjaxRequest'); //->middleware(['post']);
+        Route::delete('/{post}/delete', 'handleDeleteRequest');
+        Route::get('/{post}/{action}', 'handleAjaxRequest');
     });
 
 });
 });
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
