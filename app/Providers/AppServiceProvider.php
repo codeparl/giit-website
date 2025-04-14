@@ -21,5 +21,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Schema::defaultStringLength(192);
+
+        //load the menu when the site header view is rendered
+        view()->composer('layouts.header', function ($view) {
+            $view->with('menu', loadJson('menu'));
+        });
     }
 }

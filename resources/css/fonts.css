@@ -1,0 +1,17 @@
+@font-face {
+    font-family: noto;
+    src: url("fonts/Noto_Sans/static/NotoSans-SemiBold.ttf");
+    font-size: 12px;
+}
+
+@font-face {
+    font-family: notolight;
+    src: url("fonts/Noto_Sans/static/NotoSans-Regular.ttf");
+    font-size: 12px;
+}
+
+@font-face {
+    font-family: notomedium;
+    src: url("fonts/Noto_Sans/static/NotoSans-Medium.ttf");
+    font-size: 12px;
+}

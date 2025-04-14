@@ -11,4 +11,11 @@ class pagesController extends Controller
     public function  home(){
         return view('pages.home');
     }
+
+
+    public function  page(){
+
+        return view('pages.home');
+
+    }
 }

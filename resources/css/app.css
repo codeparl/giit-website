@@ -1,3 +1,27 @@
+@import 'fonts.css';
 @tailwind base;
+
+
 @tailwind components;
+@layer components{
+
+    .button{
+        @apply bg-transparent rounded-full border border-gray-400
+         py-3 px-6 uppercase font-noto
+    }
+    .button.icon{
+        @apply bg-transparent rounded-full border-0
+         !p-2
+    }
+
+    .heading{
+        @apply  text-lg font-notomedium text-giit-800 px-2 py-1 uppercase
+
+    }
+
+}
 @tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
