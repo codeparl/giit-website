@@ -15,3 +15,15 @@
     src: url("fonts/Noto_Sans/static/NotoSans-Medium.ttf");
     font-size: 12px;
 }
+
+@font-face {
+    font-family: notobold;
+    src: url("fonts/Noto_Sans/static/NotoSans-ExtraBold.ttf");
+    font-size: 12px;
+}
+
+@font-face {
+    font-family: notoligter;
+    src: url("fonts/Noto_Sans/static/NotoSans-ExtraLight.ttf");
+    font-size: 12px;
+}

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -26,5 +27,8 @@ class AppServiceProvider extends ServiceProvider
         view()->composer('layouts.header', function ($view) {
             $view->with('menu', loadJson('menu'));
         });
+
+        //share site data stored in json to all views
+        View::share('siteData',loadJson('data'));
     }
 }

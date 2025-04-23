@@ -27,7 +27,7 @@ foreach (loadJson('menu')as $name => $menu)
     routesFromMenu($menu);
 
 Route::controller(adminController::class)->group(function () {
-    Route::get('/admin','admin');
+    Route::get('/admin','admin')->name('dashboard');
 Route::middleware([AdministratorMiddleware::class])->group(function(){
      Route::get('/admin/{post?}/{action?}', 'admin')->name('portal.admin');
     Route::prefix('ajax/admin/')->group(function () {

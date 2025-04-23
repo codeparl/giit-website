@@ -1,5 +1,8 @@
 import defaultTheme from "tailwindcss/defaultTheme";
 import forms from "@tailwindcss/forms";
+const plugin = require("tailwindcss/plugin");
+const search = require("./resources/css/searchOverlay");
+const overlay = require("./resources/css/overlay");
 
 /** @type {import('tailwindcss').Config}  */
 export default {
@@ -18,7 +21,9 @@ export default {
                 sans: ["Figtree", ...defaultTheme.fontFamily.sans],
                 noto: ["noto", "light"],
                 notolight: ["notolight"],
+                notobold: ["notobold"],
                 notomedium: ["notomedium"],
+                notoligter:["notoligter"],
             },
             colors: {
                 "giit-orange": "#CE9A3A",
@@ -37,8 +42,54 @@ export default {
                     950: "#3b1739",
                 },
             },
+            animation: {
+                fade: "fadeIn 0.2s linear",
+                marquee: "marquee 12s infinite linear",
+                fadeInDown: "fadeInDown 0.33s linear forwards",
+            },
+
+            // this is actual animation
+            keyframes: (theme) => ({
+                fadeIn: {
+                    "0%": { opacity: 0 },
+                    "100%": { opacity: 1 },
+                },
+                marquee: {
+                    "0% ": {
+                        transform: "translateX(0)",
+                    },
+                    "100%": {
+                        transform: "translateX(-100%)",
+                    },
+                },
+                fadeInDown: {
+                    "0%": {
+                        opacity: 0,
+                        transform: "scale(0)",
+                    },
+                    "100%": { opacity: 1, transform: "scale(1)" },
+                },
+            }),
         },
     },
 
-    plugins: [forms],
+    plugins: [forms,
+        require("@tailwindcss/typography"),
+        plugin(function ({ addComponents }) {
+            addComponents(search);
+            addComponents(overlay);
+        }),
+        plugin(function({ matchUtilities, theme }) {
+            matchUtilities(
+              {
+                'translate-z': (value) => ({
+                  '--tw-translate-z': value,
+                  transform: ` translate3d(var(--tw-translate-x), var(--tw-translate-y), var(--tw-translate-z)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))`,
+                }), // this is actual CSS
+              },
+              { values: theme('translate'), supportsNegativeValues: true }
+            )
+          })
+
+    ],
 };

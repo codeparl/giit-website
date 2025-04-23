@@ -13,11 +13,15 @@
 
         @include('layouts.assets')
         <!-- Scripts -->
-        @stack('head-css')
-        @stack('head-js')
+        @stack('head.styles')
+        @stack('head.styles.slick')
+        @stack('head.styles.owl')
+        @stack('head.styles.general')
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased">
+    <body class="font-sans antialiased overflow-y-auto">
+        @stack('head.js')
+        @stack('head.js.slick')
         <div class="min-h-screen bg-gray-100">
             @include('layouts.header')
 
@@ -35,5 +39,6 @@
                 {{ $slot }}
             </main>
         </div>
+        @stack('footer.js.owl')
     </body>
 </html>

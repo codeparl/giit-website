@@ -1,22 +1,55 @@
-<header id="site_header" class=" bg-white items-stretch h-[137px] shadow-lg border-b border-gray-100 flex py-0  justify-between w-full">
-<div id="brand" class="w-full flex justify-center flex-col items-center lg:w-[25%] xxl:w-[35%]  ">
-    <x-application-logo />
+<header  id="site_header" x-data="{ open: false, search: false, toggleMenu:false }"
+    class="
+     bg-white  fixed  items-center lg:items-stretch py-2 lg:py-0 lg:min-h-[137px] shadow-xl border-b border-gray-100 flex   z-[4] justify-between flex-wrap w-full">
+    <div id="brand" class=" w-[90%] lg:w-full flex justify-center flex-col items-center xl:w-[25%] xxl:w-[35%]  ">
+        <x-application-logo />
 
-</div>
-<div id="menu" class="w-full lg:w-[75%] xxl:w-[65%] flex flex-col justify-start items-start  p-0">
-    <div id="top" class="relative flex py-4 justify-between items-center rounded-bl-lg bg-giit-800 w-full mr-0  overflow-hidden">
-        <x-header.menus.top-menu :top="$menu['top']" />
-        <div class="buttons pr-10" >
-        <button class="icon text-white button" > <i class="fas fa-search    "></i> </button>
-         </div>
     </div>
-    <div id="primary" class=" w-full flex justify-between  items-center ">
-        <x-header.menus.primary-menu :primary="$menu['primary']" />
-        <div class="buttons mr-10" >
-            <a class="button transition-all duration-300 ease-in-out hover:text-white hover:bg-giit bg-giit-orange font-extrabold border-transparent" href="#">Apply</a>
-         </div>
+    <div id="" class="lg:hidden w-[10%] text-center">
+        <button @click="toggleMenu = true " class="text-2xl"> <i class="fas fa-bars    "></i> </button>
     </div>
+
+    <div id="menu" x-cloak
+    :class="toggleMenu ? 'visible  ' : 'invisible translate-x-[100%] lg:translate-x-[0%]' "
+      class="fixed h-full overflow-y-auto  top-0 right-0 lg:static bg-white transition-all duration-300 ease-out w-full lg:w-full  xl:w-[75%] xxl:w-[65%] translate-x-0  lg:visible  sm:w-[300px]
+    border-l lg:border-0 border-l-gray-200 shadow-lg lg:shadow-none   items-end lg:flex flex-col  justify-start lg:items-start  p-0">
+
+     <div id="top"
+            class="  flex flex-col lg:flex-row lg:h-[40px] justify-center xl:justify-between items-center xl:rounded-bl-lg lg:bg-giit-800 w-full mr-0  ">
+            <x-header.menus.top-menu :top="$menu['top']" />
+
+            <div
+                class="buttons text-giit lg:text-white w-full  relative order-1 flex justify-end lg:justify-center pr-2 lg:pr-0 lg:w-[25%] space-x-4 items-center">
+                <button @click="toggleMenu = false " class="absolute  left-2 top-2 text-2xl lg:hidden"> <i class="fas fa-times    "></i> </button>
+                <button @click="search = true " class="icon  button"> <i class="fas fa-search    "></i> </button>
+                <x-header.search placeholder="Search {{ config('app.name') }}..." />
+                @auth
+                    <button @click="open = ! open" class="button relative text-sm basic p-1 border-0">Logout <i
+                            class="fas fa-angle-down "></i>
+                        <div id="logout" x-cloak x-show="open" @click="open = false" @click.outside="open = false"
+                            class="min-h-[100px] text-giit lg:text-white  w-[200px] p-0 bg-white absolute shadow-xl right-0 rounded-lg top-[35px] z-[10]">
+                            <span class=" absolute -top-5 right-3">
+                                <i class="fas fa-caret-up fa-3x text-white  "></i></span>
+                            <x-header.loggedin />
+                        </div>
+                    </button>
+                @else
+                    <a class=" underline uppercase" href="{{ route('login') }}">Login</a>
+
+                @endauth
+            </div>
+        </div>
+        <div id="primary"
+            class=" w-full   order-2 flex flex-col lg:flex-row  py-2 xl:py-0 justify-between  items-center ">
+            <x-header.menus.primary-menu :primary="$menu['primary']" />
+            <div class="buttons flex justify-center mt-5 lg:mt-0 items-center flex-col lg:flex-row lg:mr-10 w-full lg:w-[10%]  order-2">
+                <a class="button transition-all py-2 xl:py-3 duration-300 ease-in-out hover:text-white hover:bg-giit bg-giit-orange font-extrabold border-transparent"
+                    href="#">Apply</a>
+
+            </div>
+        </div>
+
 </div>
 
 </header>
-
+<div class="relative mb-[50px]  lg:mb-[137px]  h-1 p-0 m-0 "></div>
