@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-
+        <base href="{{ config('app.url') }}">
         <title>{{ config('app.name', 'giit') }}</title>
 
         <!-- Fonts -->
@@ -14,15 +14,20 @@
         @include('layouts.assets')
         <!-- Scripts -->
         @stack('head.styles')
+        @stack('head.styles.scroller')
         @stack('head.styles.slick')
+
+
         @stack('head.styles.owl')
         @stack('head.styles.general')
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @stack('gsap')
     </head>
     <body class="font-sans antialiased overflow-y-auto">
         @stack('head.js')
         @stack('head.js.slick')
-        <div class="min-h-screen bg-gray-100">
+
+        <div class="min-h-screen w-full relative overflow-y-auto">
             @include('layouts.header')
 
             <!-- Page Heading -->
@@ -38,7 +43,9 @@
             <main>
                 {{ $slot }}
             </main>
+            @include('layouts.footer')
         </div>
+
         @stack('footer.js.owl')
     </body>
 </html>

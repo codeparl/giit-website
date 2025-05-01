@@ -1,11 +1,16 @@
 <header  id="site_header" x-data="{ open: false, search: false, toggleMenu:false }"
     class="
-     bg-white  fixed  items-center lg:items-stretch py-2 lg:py-0 lg:min-h-[137px] shadow-xl border-b border-gray-100 flex   z-[4] justify-between flex-wrap w-full">
-    <div id="brand" class=" w-[90%] lg:w-full flex justify-center flex-col items-center xl:w-[25%] xxl:w-[35%]  ">
+     bg-white  fixed items-center lg:items-stretch py-2 lg:py-0 lg:min-h-[137px] shadow-xl border-b border-gray-100 flex   z-[4] justify-between flex-wrap w-full">
+    <div id="brand" class=" w-full md:w-[80%] space-y-4  relative lg:w-full flex justify-start sm:justify-center flex-col items-start sm:items-center xl:w-[25%] xxl:w-[35%]  ">
+
+        <div class=" relative   lg:block top-0 lg:left-2 w-full text-center text-xs py-2 xxl:text-sm text-giit ">
+            <span class="inline-block px-2"> <i class="fas fa-phone  px-1  "></i>+256 702 945 602</span> |
+            <span class="inline-block px-2"> <i class="fas fa-globe px-1   "></i>+256 702 772 516 354</span>
+        </div>
         <x-application-logo />
 
     </div>
-    <div id="" class="lg:hidden w-[10%] text-center">
+    <div id="" class=" absolute right-4 top-[60px]  lg:hidden w-[10%] text-center">
         <button @click="toggleMenu = true " class="text-2xl"> <i class="fas fa-bars    "></i> </button>
     </div>
 
@@ -52,4 +57,4 @@
 </div>
 
 </header>
-<div class="relative mb-[50px]  lg:mb-[137px]  h-1 p-0 m-0 "></div>
+<div class="relative mb-[50px]  lg:mb-[136px]  h-1 p-0 m-0 "></div>

@@ -24,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
         Schema::defaultStringLength(192);
 
         //load the menu when the site header view is rendered
-        view()->composer('layouts.header', function ($view) {
+        view()->composer(['layouts.header','layouts.footer'], function ($view) {
             $view->with('menu', loadJson('menu'));
         });
 
