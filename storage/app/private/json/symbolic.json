@@ -1,5 +1,12 @@
-[
-    "assets",
-    "build",
-    "images"
-]
+{
+    "public":[
+    "/assets",
+    "/build",
+    "/images",
+    "/js",
+    "/fonts"
+
+    ],
+    "storage":[]
+}
+

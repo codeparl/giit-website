@@ -1042,23 +1042,37 @@ if (!function_exists('create_symbolic_links')) :
     function create_symbolic_links()
     {
         $paths  =  loadJson('symbolic');
-        foreach ($paths as  $path):
-            if (config('app.env') == 'local'){
-              if(File::exists(public_path('/'.$path)) ==  false){
-                symlink(
-                    storage_path('app/public/' . $path),
-                    public_path('/'.$path)
-                );
-              }
+        foreach ($paths as $name => $paths):
+            if (config('app.env') == 'local') {
+                //   if(File::exists(public_path('/'.$path)) ==  false){
+
+                //     symlink(
+                //         storage_path('app/public/' . $path),
+                //         public_path('/'.$path)
+                //     );
+                //   }
 
 
-            }else{
-                    $cmd = 'ln -s ' . storage_path('app/public/' . $path);
-                    $cmd .= ' ' . $_SERVER['DOCUMENT_ROOT'] . '/';
-                    $process = Process::fromShellCommandline($cmd);
-                    $process->run();
-
+            } else {
+                foreach ($paths as $path)
+                    executeCommand($name, $path);
             }
         endforeach;
     }
 endif;
+function executeCommand($name, $path)
+{
+    switch ($name):
+        case 'public':
+            $cmd = 'ln -s ' . public_path($path);
+            break;
+        case 'storage':
+            $cmd = 'ln -s ' . storage_path('app/' . $path);
+            break;
+
+    endswitch;
+
+    $cmd .= ' ' . $_SERVER['DOCUMENT_ROOT'] . '/';
+    $process = Process::fromShellCommandline($cmd);
+    $process->run();
+}
