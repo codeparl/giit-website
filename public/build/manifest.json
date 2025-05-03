@@ -1,0 +1,33 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-Dk_hxaV8.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/fonts/Noto_Sans/static/NotoSans-ExtraBold.ttf": {
+    "file": "assets/NotoSans-ExtraBold-DJhuykMr.ttf",
+    "src": "resources/css/fonts/Noto_Sans/static/NotoSans-ExtraBold.ttf"
+  },
+  "resources/css/fonts/Noto_Sans/static/NotoSans-ExtraLight.ttf": {
+    "file": "assets/NotoSans-ExtraLight-DwqpQOej.ttf",
+    "src": "resources/css/fonts/Noto_Sans/static/NotoSans-ExtraLight.ttf"
+  },
+  "resources/css/fonts/Noto_Sans/static/NotoSans-Medium.ttf": {
+    "file": "assets/NotoSans-Medium-BX6xEgvr.ttf",
+    "src": "resources/css/fonts/Noto_Sans/static/NotoSans-Medium.ttf"
+  },
+  "resources/css/fonts/Noto_Sans/static/NotoSans-Regular.ttf": {
+    "file": "assets/NotoSans-Regular-D96CXwz4.ttf",
+    "src": "resources/css/fonts/Noto_Sans/static/NotoSans-Regular.ttf"
+  },
+  "resources/css/fonts/Noto_Sans/static/NotoSans-SemiBold.ttf": {
+    "file": "assets/NotoSans-SemiBold-ByM6Da3X.ttf",
+    "src": "resources/css/fonts/Noto_Sans/static/NotoSans-SemiBold.ttf"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-Bo-u61x1.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
