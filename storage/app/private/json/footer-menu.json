@@ -1,0 +1,98 @@
+{
+    "Gi-IT": [
+        {
+            "label": "Home",
+            "name": "home",
+            "route": "/",
+            "action": "home"
+        },
+        {
+            "label": "About Us",
+            "name": "menu.top.about",
+            "route": "/about-us",
+            "action": "page"
+        },
+        {
+            "label": "Contact",
+            "name": "menu.top.contact",
+            "route": "/contact",
+            "action": "page"
+        },
+        {
+            "label": "Our Blog",
+            "name": "menu.top.blog",
+            "route": "/blog",
+            "action": "page"
+        },
+        {
+            "label": "Alumni",
+            "name": "menu.top.alumni",
+            "route": "/alumni",
+            "action": "page"
+        },
+        {
+            "label": "GiIT News",
+            "name": "menu.top.giitnews",
+            "route": "/giit-news",
+            "action": "page"
+        },
+        {
+            "label": "Campus",
+            "name": "menu.primary.facilities",
+            "route": "/Campus",
+            "action": "page"
+        }
+    ],
+    "Programs": [
+        {
+            "label": "Academic Programs",
+            "name": "menu.primary.programs",
+            "route": "/",
+            "action": "/programs"
+        },
+        {
+            "label": "Career Programs",
+            "name": "menu.primary.programs",
+            "route": "/",
+            "action": "/programs"
+        },
+        {
+            "label": "Short Course Programs",
+            "name": "menu.primary.programs",
+            "route": "/",
+            "action": "/programs"
+        }
+    ],
+    "Departments": [
+        {
+            "label": "Business Studies",
+            "name": "menu.primary.departments.business",
+            "route": "/departments/business-studies",
+            "action": "page"
+        },
+        {
+            "label": "Health Sciences",
+            "name": "menu.primary.departments.health",
+            "route": "/departments/health-sciences",
+            "action": "page"
+        },
+        {
+            "label": "Computer & IT",
+            "name": "menu.primary.departments.computer",
+            "route": "/departments/computer-and-it",
+            "action": "page"
+        },
+        {
+            "label": "Media Studies",
+            "name": "menu.primary.departments.media",
+            "route": "/departments/media-studies",
+            "action": "page"
+        },
+        {
+            "label": "Vocational Studies",
+            "name": "menu.primary.departments.vocational",
+            "route": "/departments/vocational-studies",
+            "action": "page"
+        }
+    ]
+}

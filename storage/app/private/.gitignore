@@ -1,2 +1,9 @@
-*
+
 !.gitignore
+!/json/*
+!/json/*
+!/json/slides/*
+
+
+
+

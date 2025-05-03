@@ -1,0 +1,35 @@
+[
+    {
+        "title":"Welcome to Global Institute <br>of Information Technology & Business",
+        "image":"slides/header/home-2.png",
+        "text":"<strong class=\"text-white\">Kampala & Uganda's Leading Tertiary Institution</strong><br> Gi-IT is a leading talent development institution, building skilled manpower pool for national and global industry requirements.",
+        "action":{
+            "text":"Why GiIT",
+            "url":"#",
+            "name":"view"
+
+        }
+    },
+    {
+        "title":"Our Career Courses",
+        "image":"slides/header/students-1.jpg",
+        "text":"Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quaerat totam.",
+        "action":{
+            "text":"Career Courses",
+            "url":"#",
+            "name":"view"
+
+        }
+    },
+    {
+        "title":"Our Short Courses",
+        "image":"slides/header/computer-lab.jpg",
+        "text":"Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quaerat totam.",
+        "action":{
+            "text":"Short Courses",
+            "url":"#",
+            "name":"view"
+
+        }
+    }
+]
