@@ -36,6 +36,12 @@ class="p-0 bg-giit/35 relative
             'settings'=>[
                 'slidesToShow'=>2,
                 'slidesToScroll'=>1]
+    ],
+      [
+            'breakpoint'=>768,
+            'settings'=>[
+                'slidesToShow'=>1,
+                'slidesToScroll'=>1]
         ]
     ]
     ]"
@@ -45,7 +51,7 @@ class="p-0 bg-giit/35 relative
 @foreach ($newsList as $item )
             <x-news :title="$item->title" :date="'04/05/2025'" :text="$item->summary"
                   :url="'school-life/news/'._h($item->title)"
-                  class="!w-[95%] !mx-4"
+                  class="!w-[95%] lg:!mx-4"
                 :image="$item->image" />
             @endforeach
 </x-slideshow>

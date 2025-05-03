@@ -125,9 +125,9 @@
         before:absolute before:bg-giit-orange/20 h-full before:z-[1] before:w-full before:top-0 before:h-full   before:bottom-0
     ">
         <div
-            class="md:pt-[100px] pb-[50px] z-[1] flex flex-col sm:px-7 px-3 lg:px-0 items-center justify-center relative  text-justify sm:text-center mx-auto w-full lg:w-[75%] xxl:w-[50%]">
+            class="md:pt-[100px] pb-[50px] z-[1] flex flex-col sm:px-7 px-3 lg:px-0 items-start lg:items-center justify-center relative  text-left mx-auto w-full lg:w-[75%] xxl:w-[50%]">
             <h2 class="text-2xl shadow-inner font-notobold py-7 text-giit uppercase lg:text-6xl">Who we are</h2>
-            <p class="font-notolight px-3 text-lg lg:text-xl leading-9">
+            <p class="font-notolight lg:px-3 text-lg lg:text-xl leading-9">
                 Gi-IT is a leading talent development institution, building skilled manpower pool for national and
                 global industry requirements. Gi-IT is among Kampala’s leading talent development companies offering
                 learning solutions to individuals, enterprises and institutions across the nation.
@@ -146,7 +146,7 @@
             <div class="z-[1] relative text-left px-4 lg:pl-[140px] lg:pr-[50px] text-white ">
                 <h2 class="text-xl  md:text-2xl lg:text-4xl text-orange-300 font-notobold py-4">APPLY TODAY (ITS FAST, SIMPLE &
                     CREDIBLE)</h2>
-                <p class="text-xl text-justify  md:px-0 leading-9">
+                <p class="text-xl text-left  md:px-0 leading-9">
                     Gi-IT Offers career-oriented programs for motivated students who seek academic excellence, personal
                     growth, and professional success.
                     Apply online or in person at our campuses: Kampala at Haruna Towers Wandegeya and in Jinja City at
