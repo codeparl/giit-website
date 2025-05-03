@@ -6,6 +6,11 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\AdministratorMiddleware;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/link', function(){
+ create_symbolic_links();
+ return 'links created!';
+});
+
 Route::get('/', [ pagesController::class,'home'])->name('home');
 function  routesFromMenu($menu){
     //check if the route already exists
