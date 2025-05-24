@@ -11,11 +11,9 @@
     <p class="text-center text-white lead  mb-2">
 
         <span>&copy; </span>
-        <?php echo date("Y") ?> {{__('Gi-IT')}} -
+        <?php echo date('Y'); ?> {{ __('Gi-IT') }} -
         All Rights Reserved. | <span>designed by
-            <a class="no-underline text-orange-400 text-sm" href="https://www.unnovatebrains.com">Unnovate Brains</a></span>
+            <a class="no-underline text-orange-400 text-sm" href="https://www.unnovatebrains.com">Unnovate
+                Brains</a></span>
     </p>
-</div>
-
-
 </div>

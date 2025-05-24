@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <base href="{{ config('app.url') }}">
-        <title>{{ config('app.name', 'giit') }}</title>
+        <title> @yield('title') </title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -22,6 +22,7 @@
         @stack('head.styles.general')
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @stack('gsap')
+        @stack('head.styles.accordion')
     </head>
     <body class="font-sans antialiased overflow-y-auto">
         @stack('head.js')
@@ -45,7 +46,7 @@
             </main>
             @include('layouts.footer')
         </div>
-
+        @stack('footer.js.accordion')
         @stack('footer.js.owl')
     </body>
 </html>

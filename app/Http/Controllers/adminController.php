@@ -73,6 +73,7 @@ class adminController extends Controller
             ->with("requestPost", $post)
             ->with("action", $action)
             ->with("url", $url)
+            ->with('dashboard','Admin')
             ->with("data", $data);
 
     }

@@ -56,6 +56,19 @@
     .hover-zoom:hover {
         transform: scale(1.06);
     }
+
+    .overlay{
+        @apply before:absolute relative before:top-0 before:bottom-0
+        before:w-full before:z-[0] before:bg-black/50
+    }
+    .underlay{
+        @apply z-[1] relative
+    }
+
+    .section_block{
+        @apply     flex w-full   relative mx-auto  md:mt-20 flex-col md:flex-row  lg:w-[100%] items-start justify-start md:justify-stretch md:items-stretch flex-wrap
+
+    }
 }
 @tailwind utilities;
 

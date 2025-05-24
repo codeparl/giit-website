@@ -5,6 +5,7 @@
         <h5 class="text-xs  lg:text-lg uppercase text-orange-300">Find US</h5>
         <x-contacts />
     </div>
+
     <div class="text-white/50 lg:space-x-3 w-full lg:w-[50%]   justify-center space-x-4  flex flex-col  lg:flex-row    ">
         @foreach ($menu as $title=> $items)
         <div class="text-white/50 lg:space-x-3 w-full lg:w-[27%] justify-center flex flex-col  lg:flex-row    ">
@@ -16,8 +17,7 @@
                     @endforeach
                 </ul>
             </div>
-
-    </div>
+         </div>
         @endforeach
     </div>
 

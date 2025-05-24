@@ -1,4 +1,7 @@
 <x-app-layout>
+   @section('title')
+     {{ config('app.name', 'giit') }}
+   @endsection
     @push('head.styles')
         <style>
             .pattern-a {
@@ -123,9 +126,9 @@
     <div id="whoweare" style="background-image: url({{ asset('images/map-dotted.png') }}); "
         class="bg-giit-orange  bg-opacity-20 relative
         before:absolute before:bg-giit-orange/20 h-full before:z-[1] before:w-full before:top-0 before:h-full   before:bottom-0
-    ">
+         ">
         <div
-            class="md:pt-[100px] pb-[50px] z-[1] flex flex-col sm:px-7 px-3 lg:px-0 items-start lg:items-center justify-center relative  text-left mx-auto w-full lg:w-[75%] xxl:w-[50%]">
+            class="md:pt-[100px] pb-[50px] z-[1] flex flex-col sm:px-7 px-3 lg:px-0 items-start lg:items-center justify-center relative  text-left lg:text-center mx-auto w-full lg:w-[75%] xxl:w-[50%]">
             <h2 class="text-2xl shadow-inner font-notobold py-7 text-giit uppercase lg:text-6xl">Who we are</h2>
             <p class="font-notolight lg:px-3 text-lg lg:text-xl leading-9">
                 Gi-IT is a leading talent development institution, building skilled manpower pool for national and
@@ -138,8 +141,7 @@
 
     @include('partials.programs')
 
-    <div id="applynow"
-        class="flex w-full  relative mx-auto  md:mt-20 flex-col md:flex-row  lg:w-[100%] items-start justify-start md:justify-stretch md:items-stretch flex-wrap">
+    <div id="applynow" class="image_text section_block">
         <div
             class=" before:absolute pattern-a before:z-[0] before:w-full before:top-0 before:h-full   before:bottom-0
         w-full lg:w-[50%] bg-giit bg-top bg-cover bg-no-repeat md:py-[120px] relative ">
@@ -156,14 +158,14 @@
                 <x-button text="Apply Now" classes="hover:!text-giit" class="justify-start !text-left" />
             </div>
         </div>
-        <div style="background-image: url({{ asset('images/school-1.jpg') }})"
+        <div style="background-image: url({{ asset('images/bg/global.jpg') }})"
             class="w-full lg:w-[50%]  bg-no-repeat bg-cover ">
 
         </div>
     </div>
 
 
-    <div style="background-image: url({{ asset('images/bg/graduation-4502797_1920.jpg') }})"
+    <div style="background-image: url({{ asset('images/bg/graduation.jpg') }})"
         class="bg-cover relative bg-fixed bg-center w-full
      before:absolute before:bottom-0 before:w-full before:h-full before:top-0 z-0
      flex justify-between flex-col lg:flex-row

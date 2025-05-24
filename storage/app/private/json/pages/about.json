@@ -1,0 +1,166 @@
+{
+    "header": {
+        "title": "About Gi-IT",
+        "text": "Welcome to Global Institute of Information Technology and Business"
+    },
+    "overview": {
+        "text": [
+            {
+                "icon": "",
+                "title": "Who we are",
+                "content": "Gi-IT is a leading talent development institution, building skilled manpower pool for national and global industry requirements. Gi-IT is among Kampala’s leading talent development companies offering learning solutions to individuals, enterprises and institutions, enterprises and institutions across the nation."
+            },
+            {
+                "icon": "",
+                "title": "We are Dedicated",
+                "content": "At Gi-IT, we are dedicated to your success and committed to providing you with our best service from start to finish. Our helpful admission representatives will help you define your goals and choose a program. Our experienced and certified instructors will provide hands-on training."
+            },
+            {
+                "icon": "",
+                "title": "We are Flexible",
+                "content": "We understand that a hectic lifestyle can sometimes be an obstacle to reaching your goals. At Gi-IT, we give you the flexibility to overcome that obstacle by offering morning, afternoon, evening, weekend and online programs designed to fit your busy schedule."
+            },
+            {
+                "icon": "",
+                "title": "We Are Fast",
+                "content": "We realize how important it is for you to get into your chosen career as soon as possible. That’s why we offer accelerated programs designed to help you get a diploma in as little as 18 months, a certificate in 9 months and a range of short professional courses within 12 weeks."
+            }
+        ],
+        "images": [
+            "pages/about/global.jpg",
+            "pages/about/ready.jpg",
+            "pages/about/students.jpg"
+        ]
+    },
+    "mission": [
+        {
+            "icon": "",
+            "title": "Our Mission",
+            "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin."
+        },
+        {
+            "icon": "",
+            "title": "Our Vision",
+            "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin."
+        },
+        {
+            "icon": "",
+            "title": "Our core values",
+            "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin."
+        }
+    ],
+    "objectives": {
+        "image": "hall.jpg",
+        "text": [
+            {
+                "icon": "",
+                "title": "Our Objectives",
+                "content": "Our objective is to partner with young, aspiring students, professionals, institutions of higher learning and government to provide practical skills in the field of IT, business and management. THEREFORE we offer job-oriented and industry sanctioned training which guarantees our learners jobs in private and public sectors, besides self-employment. "
+            },
+            {
+                "icon": "",
+                "title": "Your Success Starts Here",
+                "content": "Our state-of-the-art are among the most modern in Kampala and will prepare you for many job roles including radio and DJ business. Why wait? Register today."
+            },
+            {
+                "icon": "",
+                "title": "Our Impact",
+                "content": "Over the past decade, GIIT has equipped over 5,000 students with the skills to thrive in IT industries worldwide."
+            }
+        ]
+    },
+    "video": {
+        "image": "comp.jpg",
+        "url": "https://www.youtube.com/embed/j77wT96jHCI"
+    },
+    "staff": [
+        {
+            "name": "OPOLOT Ben",
+            "title": "Director of Studies",
+            "image": "staff/Ben-Opolot-web.jpg",
+            "email": "jane.doe@giit.ac.ug",
+            "phone": "+256 700 123456",
+            "social": [
+                {
+                    "icon": "fa fa-facebook",
+                    "link": "https://facebook.com/janedoe"
+                },
+                {
+                    "icon": "fa fa-twitter",
+                    "link": "https://twitter.com/janedoe"
+                },
+                {
+                    "icon": "fa fa-linkedin",
+                    "link": "https://linkedin.com/in/janedoe"
+                }
+            ],
+            "bio": "Jane oversees academic programs and ensures quality education delivery at Gi-IT."
+        },
+        {
+            "name": "OPOLOT Elizabeth",
+            "title": "IT Instructor",
+            "image": "staff/principal.jpg",
+            "email": "john.smith@giit.ac.ug",
+            "phone": "+256 701 654321",
+            "social": [
+                {
+                    "icon": "fa fa-facebook",
+                    "link": "https://facebook.com/johnsmith"
+                },
+                {
+                    "icon": "fa fa-twitter",
+                    "link": "https://twitter.com/johnsmith"
+                },
+                {
+                    "icon": "fa fa-linkedin",
+                    "link": "https://linkedin.com/in/johnsmith"
+                }
+            ],
+            "bio": "John specializes in software development and leads hands-on training sessions."
+        },
+        {
+            "name": "MAYANJA Timothy",
+            "title": "Admissions Officer",
+            "image": "staff/Dean-of-Students.jpg",
+            "email": "grace.namatovu@giit.ac.ug",
+            "phone": "+256 702 987654",
+            "social": [
+                {
+                    "icon": "fa fa-facebook",
+                    "link": "https://facebook.com/gracenamatovu"
+                },
+                {
+                    "icon": "fa fa-twitter",
+                    "link": "https://twitter.com/gracenamatovu"
+                },
+                {
+                    "icon": "fa fa-linkedin",
+                    "link": "https://linkedin.com/in/gracenamatovu"
+                }
+            ],
+            "bio": "Grace guides prospective students through the admissions process at Gi-IT."
+        },
+        {
+            "name": "DR GIDEON Tumuhereze",
+            "title": "Business Development Manager",
+            "image": "staff/Gideon.jpg",
+            "email": "michael.okello@giit.ac.ug",
+            "phone": "+256 703 112233",
+            "social": [
+                {
+                    "icon": "fa fa-facebook",
+                    "link": "https://facebook.com/michaelokello"
+                },
+                {
+                    "icon": "fa fa-twitter",
+                    "link": "https://twitter.com/michaelokello"
+                },
+                {
+                    "icon": "fa fa-linkedin",
+                    "link": "https://linkedin.com/in/michaelokello"
+                }
+            ],
+            "bio": "Michael builds partnerships and drives growth initiatives for Gi-IT."
+        }
+    ]
+}

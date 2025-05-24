@@ -1,6 +1,7 @@
 <a href="#site_header" id="back-to-top" class="fixed z-[999] bottom-[5px] right-[5px] block bg-orange-500 p-4   text-white "
     role="button">
-    <i class="fas fa-chevron-up"></i></a>
+    <i class="fas fa-chevron-up"></i>
+</a>
 
 <script>
     $(window).scroll(function() {

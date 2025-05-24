@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\pagesController;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Route;
 use Symfony\Component\Process\Process;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -1075,4 +1077,25 @@ function executeCommand($name, $path)
     $cmd .= ' ' . $_SERVER['DOCUMENT_ROOT'] . '/';
     $process = Process::fromShellCommandline($cmd);
     $process->run();
+}
+
+if (!function_exists('fileExists')) :
+    function fileExists($path){
+        return !is_dir($path) && file_exists($path);
+    }
+endif;
+
+function  routesFromMenu($menu){
+    //check if the route already exists
+    //if it does, skip it
+        foreach ($menu as $key => $items) {
+            if(Route::has($items['name']) )
+             continue;
+
+            Route::get($items['route'], [ pagesController::class,$items['action']])
+                ->name($items['name']);
+
+            if(isset($items['sub']))
+              routesFromMenu($items['sub']['menu']);
+        }
 }

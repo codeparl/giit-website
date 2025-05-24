@@ -12,20 +12,7 @@ Route::get('/link', function(){
 });
 
 Route::get('/', [ pagesController::class,'home'])->name('home');
-function  routesFromMenu($menu){
-    //check if the route already exists
-    //if it does, skip it
-        foreach ($menu as $key => $items) {
-            if(Route::has($items['name']) )
-             continue;
 
-            Route::get($items['route'], [ pagesController::class,$items['action']])
-                ->name($items['name']);
-
-            if(isset($items['sub']))
-              routesFromMenu($items['sub']['menu']);
-        }
-}
 
 //register stroutes from the menu.js
 foreach (loadJson('menu')as $name => $menu)

@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Schema::defaultStringLength(192);
-
+        $adminMenu = require dirname(__FILE__, 2) . '/custom/menus.php';
         //load the menu when the site header view is rendered
         view()->composer(['layouts.header','layouts.footer'], function ($view) {
             $view->with('menu', loadJson('menu'));
@@ -30,5 +30,9 @@ class AppServiceProvider extends ServiceProvider
 
         //share site data stored in json to all views
         View::share('siteData',loadJson('data'));
+
+             view()->composer(['dashboard.index'], function ($view) use ($adminMenu) {
+            $view->with('menuLinks', $adminMenu['dashboard']);
+        });
     }
 }
