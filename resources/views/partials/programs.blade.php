@@ -25,7 +25,7 @@
               <p class="text-justify">{{$course['text']}}</p>
             </div>
             <div>
-                <x-button url="#" classes="!bg-giit hover:!text-giit hover:!bg-transparent text-white border-0" />
+                <x-button url="{{ route($course['name']) }}" classes="!bg-giit hover:!text-giit hover:!bg-transparent text-white border-0" />
             </div>
         </div>
         @endforeach

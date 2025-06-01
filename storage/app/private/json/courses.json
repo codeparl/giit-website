@@ -2,19 +2,19 @@
     "Academic Programs":{
         "title":"Academic Programs",
         "image":"campus.jpg",
-        "url":"#",
+        "name":"menu.primary.career",
         "text":"The competitiveness of businesses is vital to the growth and sustainability of any economy."
     },
     "Career Programs":{
         "title":"Career Programs",
         "image":"comp.jpg",
-        "url":"#",
+        "name":"menu.primary.career",
         "text":"The competitiveness of businesses is vital to the growth and sustainability of any economy."
     },
     "Short Course Programs":{
         "title":"Short Course Programs",
         "image":"Library1.jpg",
-        "url":"#",
+        "name":"menu.primary.career",
         "text":"The competitiveness of businesses is vital to the growth and sustainability of any economy."
     }
 }

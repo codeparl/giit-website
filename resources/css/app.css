@@ -65,6 +65,9 @@
         @apply z-[1] relative
     }
 
+    .white-overlay{
+     @apply   before:bg-white/50
+    }
     .section_block{
         @apply     flex w-full   relative mx-auto  md:mt-20 flex-col md:flex-row  lg:w-[100%] items-start justify-start md:justify-stretch md:items-stretch flex-wrap
 

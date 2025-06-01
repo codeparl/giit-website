@@ -43,7 +43,7 @@
         @foreach (loadJson('programs') as $name => $program)
         <div class="program-item pr-[10px] rounded-xl wow fadeInUp  shadow-lg  mt-[40px]  ">
             <a class="pb-[75%] group rounded-xl shadow-[inset_0_-2px_4px_rgba(0,0,0,0.6)] hover:translate-y-[-10px] transition-all duration-500  bg-gray-300 bg-center block bg-cover bg-no-repeat w-full  box-border relative"
-                href="{{url($program['url'])}}"
+                href="{{route($program['name'])}}"
                 style="background-image: url({{asset('images/programs/'. $program['image'])}})">
                 <h6
                     class="w-full rounded-b-xl uppercase font-bold font-trade transition-all group-hover:text-orange-300 text-lg absolute bottom-0 text-white py-2 bg-giit-800/85 lg:bg-gray-800/85">

@@ -39,5 +39,23 @@
             "open": "08:00PM",
             "close": "04:00PM"
         }
+    ],
+    "contacts":[
+        {
+            "icon":"fas fa-map-marker",
+            "text":"P.O.Box 16759, Kampala, Uganda Haruna Towers, Wandegeya"
+        },
+        {
+            "icon":"fas fa-phone",
+            "text":"+256 700 123456 | +256 700 123456"
+        },
+        {
+            "icon":"fab fa-whatsapp",
+            "text":"+256 700 123456"
+        },
+        {
+            "icon":"fas fa-envelope",
+            "text":"info@giit.ac.ug"
+        }
     ]
 }

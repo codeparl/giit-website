@@ -1,0 +1,35 @@
+ {
+        "title":"Send us a message",
+        "fields":[
+            {
+                "name":"name",
+                "type":"text",
+                "label":"Your Name",
+                "placeholder":"Enter your name",
+                "required":true
+            },
+            {
+                "name":"email",
+                "type":"email",
+                "label":"Your email address",
+                "placeholder":"Enter your email...",
+                "required":true
+            },
+            {
+                "name":"subject",
+                "type":"text",
+                "placeholder":"Enter message subject",
+                "label":"Message Subject",
+                "required":true
+            },
+            {
+                "name":"message",
+                "type":"textarea",
+                "placeholder":"Enter your message...",
+                "label":"Your Message",
+                "rows":6,
+                "required":true
+            }
+
+        ]
+    }

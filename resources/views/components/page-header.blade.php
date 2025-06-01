@@ -29,7 +29,7 @@ id="page_header" class="h-[40vh] overlay text-white ">
 
 </div>
 </section>
-
+<x-breadcrumb />
   @section('title')
      {{ $title }}
    @endsection

@@ -1,0 +1,29 @@
+{
+     "header": {
+        "title": "Discover our stories",
+        "text": "Welcome to Global Institute of Information Technology and Business"
+    },
+    "stories":[
+        {
+            "author":"Kazibwe Ibrahim",
+            "text":"Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae dolor reiciendis fugiat magnam, vero suscipit ad illo ducimus odio tempora in minima impedit modi est, eius libero omnis? Vel, adipisci.",
+            "image":"students/student1.jpg",
+            "title":"It lecturer at Gi-IT"
+
+        },
+         {
+            "author":"Muwonge Tomas",
+            "text":"Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae dolor reiciendis fugiat magnam, vero suscipit ad illo ducimus odio tempora in minima impedit modi est, eius libero omnis? Vel, adipisci.",
+            "image":null,
+            "title":"It lecturer at Gi-IT"
+
+        },
+        {
+            "author":"Kajubi Mukene",
+            "text":"Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae dolor reiciendis fugiat magnam, vero suscipit ad illo ducimus odio tempora in minima impedit modi est, eius libero omnis? Vel, adipisci.",
+            "image":null,
+            "title":"It lecturer at Gi-IT"
+
+        }
+    ]
+}

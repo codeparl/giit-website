@@ -123,6 +123,7 @@
     <div id="about-first" >
         <x-itembox />
     </div>
+
     <div id="whoweare" style="background-image: url({{ asset('images/map-dotted.png') }}); "
         class="bg-giit-orange  bg-opacity-20 relative
         before:absolute before:bg-giit-orange/20 h-full before:z-[1] before:w-full before:top-0 before:h-full   before:bottom-0

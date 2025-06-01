@@ -2,22 +2,22 @@
     "Beauty Studies":{
         "title":"Beauty Studies",
         "image":"campus.jpg",
-        "url":"#"
+        "name":"menu.primary.career"
     },
     "Computing & Information Tecnology":{
         "title":"Beauty Studies",
         "image":"comp.jpg",
-        "url":"#"
+         "name":"menu.primary.career"
     },
     "Business Managment Studies":{
         "title":"Beauty Studies",
         "image":"Library1.jpg",
-        "url":"#"
+         "name":"menu.primary.career"
     },
     "MEDIA Studies":{
         "title":"Beauty Studies",
         "image":"grad-1.jpg",
-        "url":"#"
+        "name":"menu.primary.career"
     }
 }
 
