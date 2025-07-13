@@ -1,6 +1,6 @@
 <?php
 
-namespace App\custom\modules\Control\Schools;
+namespace App\custom\dashboard;
 
 use App\custom\interfaces\ModelManager;
 use App\custom\interfaces\PostManager;
