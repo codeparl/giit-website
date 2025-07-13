@@ -12,13 +12,10 @@ return [
 
 
     ],
+    'positions'=>['Student Assistant', 'Admissions Officer','Executive Director','Principle', 'Instructor','Academic Registerer','Bursar','Teacher','Lecturer','Staff','Janitor'],
     "quotes" => [
 
-        ],
-    "current-event" =>[
-            'title' => 'Kyaddondo Secondary School Events Calendar',
-            'summary' => 'Kyaddondo Secondary School website offers an events calendar that may help you to get to know what is coming up at the school.',
-            'photo' => asset('images/EMMA3.jpg')
         ]
+
 
 ];

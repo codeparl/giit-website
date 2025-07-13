@@ -1,0 +1,44 @@
+{
+    "title": "Add Facility",
+    "button": "Save",
+    "fields": [
+        {
+            "name": "title",
+            "type": "text",
+            "label": "Facility Name",
+            "placeholder": "Enter facility name",
+            "required": true
+        },
+        {
+            "name": "description",
+            "type": "textarea",
+            "editor": false,
+            "label": "Facility Description",
+            "placeholder": "Enter detailed description...",
+            "rows": 5,
+            "required": false
+        },
+        {
+            "name": "position",
+            "type": "number",
+            "min":1,
+            "label": "Display Order",
+            "placeholder": "Enter position (e.g. 1, 2, 3...)",
+            "required": false
+        },
+         {
+      "name": "is_active",
+      "type": "checkbox",
+      "label": "Mark as active",
+      "required": true
+    },
+
+        {
+            "name": "image",
+            "type": "file",
+            "mime": "image",
+            "label": "Image",
+            "required": false
+        }
+    ]
+}

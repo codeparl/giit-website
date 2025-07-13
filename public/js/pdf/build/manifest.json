@@ -1,0 +1,24 @@
+{
+  "resources/css/fonts/BebasNeue Bold.ttf": {
+    "file": "assets/BebasNeue Bold.c6d5e1a6.ttf",
+    "src": "resources/css/fonts/BebasNeue Bold.ttf"
+  },
+  "resources/css/fonts/TradeGothicLTStd-Bd2.otf": {
+    "file": "assets/TradeGothicLTStd-Bd2.e92b07c2.otf",
+    "src": "resources/css/fonts/TradeGothicLTStd-Bd2.otf"
+  },
+  "resources/css/icons/quotes-yellow.svg": {
+    "file": "assets/quotes-yellow.ef75c32d.svg",
+    "src": "resources/css/icons/quotes-yellow.svg"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app.cd90bfb2.js",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/css/app.css": {
+    "file": "assets/app.3e9e4878.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  }
+}

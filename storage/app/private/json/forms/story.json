@@ -1,0 +1,51 @@
+{
+  "title": "Add Testimonial",
+  "button": "Add",
+  "fields": [
+    {
+      "name": "name",
+      "type": "text",
+      "label": "Full Name",
+      "placeholder": "Enter student name",
+      "required": true
+    },
+    {
+      "name": "position",
+      "type": "text",
+      "label": "Course or Position",
+      "placeholder": "e.g. Web Development Student",
+      "required": true
+    },
+    {
+      "name": "rating",
+      "type": "number",
+      "label": "Rating",
+      "placeholder": "Enter rating from 1 to 5",
+      "required": true,
+      "min": 1,
+      "max": 5
+    },
+    {
+      "name": "story",
+      "type": "textarea",
+      "editor": false,
+      "placeholder": "Type the student testimonial...",
+      "label": "Testimonial Story",
+      "rows": 6,
+      "required": true
+    },
+    {
+      "name": "image",
+      "type": "file",
+      "mime": "image",
+      "label": "Image",
+      "required": false
+    },
+    {
+      "name": "is_featured",
+      "type": "checkbox",
+      "label": "Mark as Featured",
+      "required": false
+    }
+  ]
+}

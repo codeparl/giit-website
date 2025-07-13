@@ -250,45 +250,22 @@
             "label": "Fees Structure",
             "name": "menu.primary.fees",
             "route": "/fees-structure",
-            "action": "page"
+            "action": "fees"
         },
         {
             "label": "Departments",
             "name": "menu.primary.departments",
             "route": "/departments",
-            "action": "page",
+            "action": "departments",
             "sub": {
                 "wide": false,
                 "menu": [
                     {
                         "label": "Business Studies",
-                        "name": "menu.primary.departments.business",
-                        "route": "/departments/business-studies",
-                        "action": "page"
-                    },
-                    {
-                        "label": "Health Sciences",
-                        "name": "menu.primary.departments.health",
-                        "route": "/departments/health-sciences",
-                        "action": "page"
-                    },
-                    {
-                        "label": "Computer & IT",
-                        "name": "menu.primary.departments.computer",
-                        "route": "/departments/computer-and-it",
-                        "action": "page"
-                    },
-                    {
-                        "label": "Media Studies",
-                        "name": "menu.primary.departments.media",
-                        "route": "/departments/media-studies",
-                        "action": "page"
-                    },
-                    {
-                        "label": "Vocational Studies",
-                        "name": "menu.primary.departments.vocational",
-                        "route": "/departments/vocational-studies",
-                        "action": "page"
+                        "name": "menu.primary.departments.BusinessStudies",
+                        "route": "/departments/{title?}",
+                        "action": "departments",
+                        "url": "/departments/business-studies?id=2"
                     }
                 ]
             }
@@ -301,18 +278,31 @@
         },
         {
             "label": "Campus",
-            "name": "menu.primary.facilities",
-            "route": "/facilities",
+            "name": "menu.primary.campus",
+            "route": "/campus",
             "action": "page",
             "sub": {
-                "wide": true,
+                "wide": false,
                 "menu": [
                     {
                         "label": "Facilities",
                         "name": "menu.primary.facilities",
-                        "route": "/facilities",
+                        "route": "/Campus/facilities",
                         "action": "page"
+                    },
+                     {
+                        "label": "Students Guild",
+                        "name": "menu.primary.guild",
+                        "route": "/Campus/guild",
+                        "action": "page"
+                    },
+                    {
+                        "label": "Gallery",
+                        "name": "menu.primary.gallery",
+                        "route": "/campus/gallery",
+                        "action": "gallery"
                     }
+
                 ]
             }
         }
@@ -322,7 +312,7 @@
             "label": "GiIT News",
             "name": "menu.top.giitnews",
             "route": "/giit-news",
-            "action": "page"
+            "action": "news"
         },
         {
             "label": "About Us",
@@ -340,7 +330,7 @@
             "label": "Events",
             "name": "menu.top.events",
             "route": "/events",
-            "action": "page"
+            "action": "events"
         },
         {
             "label": "Contact",
@@ -351,15 +341,14 @@
         {
             "label": "Alumni",
             "name": "menu.top.alumni",
-            "route": "/alumni",
-            "action": "page"
+            "route": "/alumni/{id?}",
+            "action": "alumni"
         },
         {
             "label": "Our Blog",
             "name": "menu.top.blog",
-            "route": "/blog",
-            "action": "page"
+            "route": "/posts/{slug?}",
+            "action": "posts"
         }
     ]
-
 }

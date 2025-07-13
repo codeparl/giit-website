@@ -4,6 +4,8 @@
 !/json/*
 !/json/slides/*
 !/json/pages/*
+!/json/forms/*
+!/uploads/*
 
 
 

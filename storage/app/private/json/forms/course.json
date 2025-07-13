@@ -1,0 +1,97 @@
+{
+    "title": "Add New Course",
+    "button": "Post",
+    "fields": [
+        {
+            "name": "title",
+            "type": "text",
+            "label": "Course Title",
+            "placeholder": "Enter course title",
+            "required": true
+        },
+        {
+            "name": "code",
+            "type": "text",
+            "label": "Course Code",
+            "placeholder": "Enter unique course code",
+            "required": true
+        },
+        {
+            "name": "description",
+            "type": "textarea",
+            "editor": false,
+            "placeholder": "Enter course description",
+            "label": "Course Description",
+            "rows": 6,
+            "required": false
+        },
+        {
+            "name": "credits",
+            "type": "number",
+            "label": "Credit Hours",
+            "placeholder": "Enter credit hours",
+            "required": true
+        },
+        {
+            "name": "duration",
+            "type": "text",
+            "label": "Duration",
+            "placeholder": "e.g., 3 months",
+            "required": false
+        },
+
+        {
+            "name": "level",
+            "type": "select",
+            "options": ["Short course", "Certificate", "Diploma"],
+            "label": "Level",
+            "placeholder": "Select course level",
+            "required": true
+        },
+        {
+            "name": "capacity",
+            "type": "number",
+            "label": "Capacity",
+            "placeholder": "Enter maximum students",
+            "required": false
+        },
+        {
+            "name": "fee",
+            "type": "number",
+            "label": "Course Fee",
+            "placeholder": "Enter fee amount (UGX)",
+            "required": false
+        },
+        {
+            "name": "is_active",
+            "type": "checkbox",
+            "label": "Course Status",
+            "text":"is active",
+            "placeholder": "",
+            "required": false
+        },
+        {
+            "name": "department_id",
+            "type": "select",
+            "options": [],
+            "label": "Department",
+            "placeholder": "Select department",
+            "required": false
+        },
+        {
+            "name": "image",
+            "type": "file",
+            "mime": "image",
+            "label": "Course Image",
+            "required": false
+        },
+          {
+            "name": "content",
+            "type": "textarea",
+            "label": "Course content",
+            "editor":true,
+            "placeholder": "Type content...",
+            "required": false
+        }
+    ]
+}

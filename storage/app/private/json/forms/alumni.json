@@ -1,0 +1,49 @@
+{
+    "title": "Add  Alumnus",
+    "'button":"Add",
+    "fields": [
+        {
+            "name": "name",
+            "type": "text",
+            "label": "Full Name",
+            "placeholder": "Enter alumni name",
+            "required": true
+        },
+           {
+            "name": "bio",
+            "type": "textarea",
+            "editor": false,
+            "placeholder": "Type the alumnus story...",
+            "label": "Biography",
+            "rows": 3,
+            "required": true
+        },
+          {
+            "name": "year",
+            "type": "date",
+            "label": "Year of graduation",
+            "placeholder": "Select date",
+            "required": true
+
+        },
+
+
+        {
+            "name": "story",
+            "type": "textarea",
+            "editor": true,
+            "placeholder": "Type the alumnus story...",
+            "label": "Alumnus story",
+            "rows": 6,
+            "required": true
+        },
+
+        {
+            "name": "image",
+            "type": "file",
+            "mime": "image",
+            "label": "Image",
+            "required": false
+        }
+    ]
+}

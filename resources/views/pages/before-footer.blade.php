@@ -5,7 +5,7 @@
 
         @php
         $links = [
-        'Apply Today'=>route('home'),
+        'Apply Today'=>route('application'),
         'Request information'=>route('home'),
         'Campus Map'=>route('home')
         ]

@@ -13,17 +13,22 @@
 
         @include('layouts.assets')
         <!-- Scripts -->
+        @stack('step-form')
         @stack('head.styles')
         @stack('head.styles.scroller')
         @stack('head.styles.slick')
 
 
+{{-- <link rel="stylesheet" href="js/semantic/semantic.min.css"> --}}
         @stack('head.styles.owl')
         @stack('head.styles.general')
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @stack('gsap')
         @stack('head.styles.accordion')
+        @stack('head.styles.calender')
+
     </head>
+
     <body class="font-sans antialiased overflow-y-auto">
         @stack('head.js')
         @stack('head.js.slick')
@@ -46,7 +51,14 @@
             </main>
             @include('layouts.footer')
         </div>
+
+        <script src="{{ asset('js/gsap.min.js') }}"></script>
+        <script src="{{ asset('js/ScrollTrigger.min.js') }}"></script>
         @stack('footer.js.accordion')
         @stack('footer.js.owl')
+        @stack('scripts')
+
+
+
     </body>
 </html>

@@ -156,7 +156,7 @@
                     Light Arcade Plot 80, Main Street.
                 </p>
 
-                <x-button text="Apply Now" classes="hover:!text-giit" class="justify-start !text-left" />
+                <x-button url="{{ route('application') }}" text="Apply Now" classes="hover:!text-giit" class="justify-start !text-left" />
             </div>
         </div>
         <div style="background-image: url({{ asset('images/bg/global.jpg') }})"
@@ -203,9 +203,13 @@
 
     </div>
 
+    @include('partials.stories')
+
     @include('partials.director')
 
     @include('partials.news')
+
+      @include('pages.partials.contact')
 
     <x-image-scroller>
 

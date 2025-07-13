@@ -3,14 +3,15 @@
 
         @php
 
-        $prix = 'dashboard.';
-        $page = $action != null ? $prix  . '.' . $post . '.' . $action : $prix  . '.' . $post . '.' . $post;
-        if ($post == null && $dashboard) {
-            $page = $prix . $dashboard . '.' . $dashboard;
+        $prix = 'dashboard';
+        $page = $action != null ? $prix  . '.' . $group . '.' . $post : $prix  . '.' . $group . '.'.$post ;
+        if ($post == null && $group) {
+            $page = $prix.'.' . $group;
         }
-        if ($post == null) {
+        if ($group == null) {
             $page = 'dashboard';
         }
+
 
     @endphp
     <script>

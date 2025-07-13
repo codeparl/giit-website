@@ -38,8 +38,8 @@
         },
         {
             "label": "Campus",
-            "name": "menu.primary.facilities",
-            "route": "/Campus",
+            "name": "menu.primary.campus",
+            "route": "/campus",
             "action": "page"
         }
     ],

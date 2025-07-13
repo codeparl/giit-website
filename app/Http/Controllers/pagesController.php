@@ -2,25 +2,137 @@
 
 namespace App\Http\Controllers;
 
+use App\custom\website\Application;
+use App\Models\Alumnus;
+use App\Models\AppForm;
+use App\Models\Department;
+use App\Models\EventItem;
+use App\Models\Gallery;
+use App\Models\NewsItem;
+use App\Models\Page;
+use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Str;
 
 class pagesController extends Controller
 {
 
 
-    public function  home(){
+    public function  home()
+    {
         return view('pages.home');
+    }
+    public function contact() {}
+
+    public function  page($page = '')
+    {
+
+        $routeName = Str::afterLast(request()->route()->getName(), '.');
+        $page  =  Page::where('name', $routeName)->first();
+
+        if ($page) {
+            return view('pages.render', ['page' => $page]);
+        }
+
+
+        $view  = 'pages.' . basename(request()->path());
+        if (View::exists($view))
+            return view($view);
+
+        return view('pages.page');
+    }
+
+    public function gallery()
+    {
+
+
+        $galleries  =  Gallery::latest()->get();
+        if ($galleries->count() == 0) {
+               return view('pages.gallery')->with('galleryItems',[]);
+        }
+
+        $galleryItems = $galleries->map(function ($item) {
+            $imageUrl = $item['url'];
+
+            // Generate responsive and thumbnail sizes
+            $baseUrl = $imageUrl;
+            $responsive = $baseUrl . '?w=480 480, ' . $baseUrl . '?w=800 800';
+            $thumb = $baseUrl . '?w=240';
+
+            return [
+                'src' => $imageUrl,
+                'responsive' => $responsive,
+                'thumb' => $thumb,
+                'subHtml' => '<div class="lightGallery-captions">
+                            <h4>' . e($item['caption'] ?? 'Gallery Image') . '</h4>
+                            <p>' . e(\Carbon\Carbon::parse($item['uploaded_at'])->format('F j, Y')) . '</p>
+                          </div>'
+            ];
+        });
+
+      return view('pages.gallery')
+      ->with('galleryItems',$galleryItems);
+
+    }
+
+    public function news($title = null)
+    {
+        if (request()->has('id')) {
+            return view('pages.news', ['newsItem' => NewsItem::find(request()->id)]);
+        }
+        return view('pages.news', ['newsItems' => NewsItem::latest()->limit(6)->get()]);
+    }
+
+    public function events()
+    {
+        return view('pages.events', ['events' => EventItem::paginate(3)]);
+    }
+
+    public function fees()
+    {
+        return view('pages.fees-structure', ['pdfPath' => url('js/pdf/web/viewer.html?file=' . asset('assets/pdf/fees.pdf'))]);
+    }
+
+    public function alumni($id = null)
+    {
+
+        if ($id)
+            return view('pages.alumnus')->with('alumnus', Alumnus::find(request()->id));
+
+        return view('pages.alumni')->with('alumni', Alumnus::paginate(10));
+    }
+
+    public function posts($id = null)
+    {
+
+        if ($id)
+            return view('pages.posts')->with('post', Post::find(request()->id));
+
+        return view('pages.posts')->with('posts', Post::orderBy('updated_at', 'desc')->paginate(10));
     }
 
 
-    public function  page(){
+    public function departments($title = null)
+    {
 
-        $view  = 'pages.'.basename(request()->path());
-        if(View::exists($view))
-        return view($view);
+        if ($title)
+            return view('pages.departments')->with('department', Department::find(request()->id));
 
-        return view('pages.page');
+        return view('pages.departments')
+            ->with('departments', Department::paginate(10));
+    }
 
+    public function application()
+    {
+
+        if (request()->method() == 'POST') {
+
+            $data =   (new Application())->handle(request());
+            return response()->json(['message' => '', 'form' => $data]);
+        }
+        return view('pages.application-form');
     }
 }

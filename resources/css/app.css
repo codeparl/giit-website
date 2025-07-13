@@ -72,6 +72,13 @@
         @apply     flex w-full   relative mx-auto  md:mt-20 flex-col md:flex-row  lg:w-[100%] items-start justify-start md:justify-stretch md:items-stretch flex-wrap
 
     }
+
+.pdf-container{
+    @apply !bg-giit
+}
+.editor p{
+@apply  !leading-tight my-2  text-pretty
+}
 }
 @tailwind utilities;
 
@@ -104,3 +111,46 @@ background-image: url("data:image/svg+xml,<svg id='patternId' width='100%' heigh
 
 .pattern45{
     background-image: url("data:image/svg+xml,<svg id='patternId' width='100%' height='100%' xmlns='http://www.w3.org/2000/svg'><defs><pattern id='a' patternUnits='userSpaceOnUse' width='47.35' height='47.8' patternTransform='scale(2) rotate(0)'><rect x='0' y='0' width='100%' height='100%' fill='%23fdba74ff'/><path d='m23.67 15 8.66-15 15.02 8.66-8.67 15.01Zm0-30 8.66 15 15.02-8.66-8.67-15.01zM0-8.33v17m47.35-17v17M15.01 0h17.32m-8.66 32.8 8.66 15 15.02-8.66-8.67-15.01zM0 39.47v17m47.35-17v17M15.01 47.8h17.32m-56-32.8L-15 0 0 8.65l-8.66 15.01Zm47.35 0L15 0 0 8.65l8.67 15.01Zm0-30L15 0 0-8.66l8.67-15.01Zm47.33 30L62.35 0 47.33 8.65 56 23.67ZM23.67 62.8l8.66-15 15.02 8.66-8.67 15.01zm47.34-30-8.66 15-15.02-8.66L56 24.13Zm-47.33 30L15 47.8 0 56.45l8.67 15.01Zm-47.35-30 8.67 15 15-8.65-8.66-15.01zm47.35 0L15 47.8 0 39.15l8.67-15.01Z'  stroke-width='1' stroke='%23ca822b37' fill='none'/></pattern></defs><rect width='800%' height='800%' transform='translate(-58,0)' fill='url(%23a)'/></svg>")}
+.editor *{
+    text-wrap: inherit;
+    word-wrap: break-word;
+
+}
+.editor p{
+    max-width: 100% !important;
+    width: 100% !important;
+}
+.editor.prose{
+ max-width: 100% !important;
+
+}
+
+
+.file-input::file-selector-button {
+  display: none;
+
+}
+
+.invalid-feedback {
+  display: none;
+  width: 100%;
+  margin-top: .25rem;
+  font-size: .875em;
+  color: #dc3545;
+}
+
+.valid-feedback {
+  display: none;
+  width: 100%;
+  margin-top: .25rem;
+  font-size: .875em;
+  color: #198754;
+}
+
+.is-invalid ~ .invalid-feedback, .is-invalid ~ .invalid-tooltip, .was-validated :invalid ~ .invalid-feedback, .was-validated :invalid ~ .invalid-tooltip {
+  display: block;
+}
+
+       .uppy-Dashboard-poweredBy {
+    display: none !important;
+}

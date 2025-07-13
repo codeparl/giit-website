@@ -49,7 +49,7 @@
             <x-header.menus.primary-menu :primary="$menu['primary']" />
             <div class="buttons flex justify-center mt-5 lg:mt-0 items-center flex-col lg:flex-row lg:mr-10 w-full lg:w-[10%]  order-2">
                 <a class="button transition-all py-2 xl:py-3 duration-300 ease-in-out hover:text-white hover:bg-giit bg-giit-orange font-extrabold border-transparent"
-                    href="#">Apply</a>
+                    href="{{ route('application') }}">Apply</a>
 
             </div>
         </div>

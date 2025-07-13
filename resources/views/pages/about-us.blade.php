@@ -86,7 +86,7 @@
         </div>
 
         <x-carousel x-data="{}"  name="staff" id="giit-staff" class="w-full mt-5 mx-auto md:w-[75%]">
-            @each('components.staff.staff',$data['staff'],'staff')
+            @each('components.staff.staff',App\Models\Staff::get(),'staff')
         </x-carousel>
     </section>
 

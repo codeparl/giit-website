@@ -1,0 +1,56 @@
+{
+    "title": "Create  Post",
+    "'button":"Post",
+    "fields": [
+        {
+            "name": "title",
+            "type": "text",
+            "label": "Title",
+            "placeholder": "Enter post title",
+            "required": true
+        },
+        {
+            "name": "slug",
+            "type": "text",
+            "label": "Slug (unique)",
+            "placeholder": "The post slug",
+            "required": true
+
+        },
+          {
+            "name": "excerpt",
+            "type": "textarea",
+            "label": "excerpt",
+            "placeholder": "The post summary",
+            "required": true,
+            "rows":3
+        },
+
+          {
+            "name": "status",
+            "type": "select",
+            "options":["draft", "published", "archived"],
+            "default":"draft",
+            "label": "Post Status",
+           "placeholder": "Select status",
+            "required": true
+        },
+        {
+            "name": "content",
+            "type": "textarea",
+            "editor": true,
+            "placeholder": "News Content...",
+            "label": "Content",
+            "rows": 6,
+            "required": false
+        },
+
+        {
+            "name": "image",
+            "type": "file",
+            "mime": "image",
+            "label": "Image",
+            "required": true
+        }
+    ]
+}

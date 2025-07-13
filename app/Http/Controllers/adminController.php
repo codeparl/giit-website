@@ -11,38 +11,29 @@ class adminController extends Controller
     {
 
         $post  =  adminPath('post');
-        $dashboard  =  adminPath('dashboard');
-        $dashboard =  str_replace([' '],'',str::title(preg_replace('/\-+/',' ',$dashboard)));
+        $group  =  adminPath('group');
+        $group =  str_replace([' '],'',preg_replace('/\-+/',' ',$group));
 
 
         if ($post != null) {
-            $modulePath = "App\\custom\\" . $dashboard . '\\' . str_replace(' ','',Str::title(str_replace('-',' ',$post))) . '\\';
+            $modulePath = "App\\custom\\" . $group . '\\' . str_replace(' ','',
+            Str::title(str_replace('-',' ',Str::singular($post))));
 
 
-            if($post !== 'miscellaneous'){
-                if(str_contains($post,'-')){
-                    $post =  str_replace([' '],'',Str::title(Str::singular(preg_replace('(\-+)',' ',$post))));
-
-                }
-                else    $post = Str::title(Str::singular($post));
-            }
-
-
-
-            $modulePath .=  $post;
             if (class_exists( $modulePath))
                $this->module = app($modulePath);
 
-
         }
+
 
     }
 
-    public function admin($post=null, $action=null)
+    public function admin($group=null,$post=null, $action=null)
     {
         #only a user with admin role can access the admin portal
         $post  = adminPath('post');
         $action  = adminPath('action');
+        $group  = adminPath('group');
 
 
         $url  =  request()->url();
@@ -61,9 +52,8 @@ class adminController extends Controller
         $data  = [];
         if ($this->module !== null) {
 
-            if (request()->ajax() && request()->wantsJson() && !in_array( $action,['create','edit']))
-             return  $this->module->performAction($action, $post);
-
+        if (request()->ajax() && request()->wantsJson())
+            return  $this->module->performAction($action, $post);
             else
                 $data =  $this->module->performAction();
         }
@@ -73,15 +63,12 @@ class adminController extends Controller
             ->with("requestPost", $post)
             ->with("action", $action)
             ->with("url", $url)
-            ->with('dashboard','Admin')
+            ->with('group',$group)
             ->with("data", $data);
 
     }
 
-
-
-
-    public function  handleDeleteRequest($dashboard, $post)
+    public function  handleDeleteRequest($group, $post, $action)
     {
         if ($this->module != null) {
             return   $this->module->performAction();
@@ -94,10 +81,11 @@ class adminController extends Controller
 
 
 
-    public function  handleAjaxRequest($dashboard, $post, $action)
+    public function  handleAjaxRequest($group, $post, $action)
     {
+
         if ($this->module != null && request()->ajax()) {
-            return   $this->module->performAction();
+            return    $this->module->performAction($action, $post);
         }
         return abort(403, 'Access denied on this route!');
     }

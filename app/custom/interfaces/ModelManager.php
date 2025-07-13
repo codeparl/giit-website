@@ -93,4 +93,19 @@ abstract class ModelManager
             return $model ;
 
     }
+
+    	public function store(Request $request)
+	{
+		// Implement the logic to store data
+	}
+
+	public function getAll()
+	{
+		// Implement the logic to retrieve all data
+	}
+
+	public function update(Request $request, $id)
+	{
+		// Implement the logic to update data by ID
+	}
 }

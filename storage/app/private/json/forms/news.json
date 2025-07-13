@@ -1,0 +1,52 @@
+{
+    "title": "Create  News",
+    "'button":"Create",
+    "fields": [
+        {
+            "name": "title",
+            "type": "text",
+            "label": "Headline",
+            "placeholder": "Enter News title",
+            "required": true
+        },
+          {
+            "name": "summary",
+            "type": "textarea",
+            "label": "Summary",
+            "placeholder": "The News Summary",
+            "required": true,
+            "rows":3
+        },
+         {
+            "name": "author",
+            "type": "text",
+            "label": "Author",
+            "placeholder": "Enter News author",
+            "required": true
+        },
+        {
+            "name": "date",
+            "type": "date",
+            "placeholder": "News date...",
+            "label": "Date",
+            "required": true
+        },
+        {
+            "name": "content",
+            "type": "textarea",
+            "editor": true,
+            "placeholder": "News Content...",
+            "label": "Content",
+            "rows": 6,
+            "required": false
+        },
+
+        {
+            "name": "image",
+            "type": "file",
+            "mime": "image",
+            "label": "Image",
+            "required": true
+        }
+    ]
+}

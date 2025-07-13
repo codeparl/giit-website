@@ -18,6 +18,10 @@
         "vite": "^6.2.4"
     },
     "dependencies": {
-        "@tailwindcss/typography": "^0.5.16"
+        "@tailwindcss/typography": "^0.5.16",
+        "@uppy/core": "^4.4.7",
+        "@uppy/dashboard": "^4.3.4",
+        "@uppy/xhr-upload": "^4.3.3",
+        "tailwindcss-textshadow": "^2.1.3"
     }
 }

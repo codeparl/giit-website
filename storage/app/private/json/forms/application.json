@@ -1,0 +1,278 @@
+{
+    "title": "OFFICE OF THE ACADEMIC REGISTRAR",
+    "'button": "Submit",
+    "step_form": true,
+    "sections": [
+        {
+            "title": "APPLICATION FOR ADMISSION TO THE INSTITUTE",
+            "description": "(Please Make Payments to the Admissions Office as you pick your admission letter)",
+            "fields": [
+                {
+                    "name": "study_program",
+                    "type": "radio",
+                    "label": "Study Program",
+                    "placeholder": "Study Program Applied for ",
+                    "required": true,
+                    "items": [
+                        "Diploma",
+                        "Certificate",
+                        "Foundation Certificate",
+                        "Other"
+                    ]
+                },
+                {
+                    "name": "passport_photo",
+                    "type": "file",
+                    "mime": "image",
+                    "label": "Passport Photo",
+                    "required": true
+                }
+            ]
+        },
+        {
+            "title": "Applicant's (Personal) Information",
+            "description": "Brief Information about the applicant (Please attach proof where asked) Please fill out in BLOCK Letters only",
+            "fields": [
+                {
+                    "name": "surname",
+                    "type": "text",
+                    "label": "SurName",
+                    "placeholder": "Enter  surname",
+                    "required": true,
+                    "error_message": "Surname is required."
+                },
+                {
+                    "name": "given_name",
+                    "type": "text",
+                    "label": "Given Name",
+                    "placeholder": "Given name",
+                    "required": true,
+                    "error_message": "Given name is required."
+                },
+                {
+                    "name": "other_names",
+                    "type": "text",
+                    "label": "Other Name",
+                    "placeholder": "Given name",
+                    "required": false,
+                    "error_message": ""
+                },
+                {
+                    "name": "gender",
+                    "type": "radio",
+                    "label": "gender",
+                    "placeholder": "Gender",
+                    "required": true,
+                    "items": [
+                        "Male",
+                        "Female"
+                    ],
+                    "error_message": "Gender is required."
+                },
+                {
+                    "name": "date_of_birth",
+                    "type": "date",
+                    "label": "Date of Birth",
+                    "placeholder": "Select date",
+                    "required": true,
+                    "error_message": "Date of birth is required."
+                },
+                {
+                    "name": "id_proof",
+                    "type": "file",
+                    "mime": "jpg,jpeg,png,gif,pdf",
+                    "label": "Identification Proof (Either Birth Certificate/Notification Card or National ID) ",
+                    "required": true,
+                    "error_message": "Identification proof is required."
+                },
+                {
+                    "name": "residence",
+                    "type": "text",
+                    "label": "Place of Residence (Current)",
+                    "placeholder": "Your answer",
+                    "required": true,
+                    "error_message": "Place of residence is required."
+                },
+                {
+                    "name": "district",
+                    "type": "text",
+                    "label": "District of Residence",
+                    "placeholder": "Your answer",
+                    "required": true,
+                    "error_message": "District of residence is required."
+                },
+                {
+                    "name": "nationality",
+                    "type": "text",
+                    "label": "Citizenship/Nationality",
+                    "placeholder": "Your answer",
+                    "required": true,
+                    "error_message": "Citizenship/Nationality is required."
+                },
+                {
+                    "name": "email",
+                    "type": "email",
+                    "label": "Email (Optional)",
+                    "placeholder": "Enter email",
+                    "required": false,
+                    "error_message": "Please enter a valid email address."
+                },
+                {
+                    "name": "phone",
+                    "type": "tel",
+                    "label": "Please a Mobile Number to be contacted for further admission details (E.g 0752....(Nationals) or +256..... for International Applicants)",
+                    "placeholder": "Enter phone number",
+                    "required": true,
+                    "error_message": "Phone number is required."
+                }
+            ]
+        },
+        {
+            "title": "COURSE PROGRAM DETAILS",
+            "description": "Indicate two courses in order of preference and specify the session of study preferred",
+            "fields": [
+                {
+                    "name": "first_choice",
+                    "type": "select",
+                    "options": [],
+                    "label": "First Choice",
+                    "placeholder": "Choose",
+                    "required": true,
+                    "error_message": "First course choice is required."
+                },
+                {
+                    "name": "second_choice",
+                    "type": "select",
+                    "options": [],
+                    "label": "Second Choice (Optional) ",
+                    "placeholder": "Choose",
+                    "required": false,
+                    "error_message": ""
+                },
+                {
+                    "name": "Session_of_study",
+                    "type": "radio",
+                    "label": "Session Of Study (Tick where appropriate)",
+                    "placeholder": "Session Of Study ",
+                    "required": true,
+                    "message": "PLEASE NOTE (Please note that the selected time and choice of course may be cancelled without any warning)",
+                    "items": [
+                        "Day (08:00am-3:00pm)",
+                        "Evening (04:00pm-8:00pm)",
+                        "Weekend (Friday - Sunday - Full Time)"
+                    ],
+                    "error_message": "Session of study is required."
+                }
+            ]
+        },
+        {
+            "title": "ACADEMIC QUALIFICATIONS",
+            "description": "Please Attach a scanned copy of the UCE & UACE Certificates/Result slips or their equivalents (Strictly scanned copies must be attached).",
+            "fields": [
+                {
+                    "name": "uce",
+                    "type": "file",
+                    "mime": ".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx",
+                    "label": "Uganda Certificate of Education (UCE) Qualification or its equivalent ",
+                    "required": true,
+                    "error_message": "UCE certificate is required."
+                },
+                {
+                    "name": "uace",
+                    "type": "file",
+                    "mime": ".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx",
+                    "label": "Uganda Advanced Certificate of Education (UACE) Qualification or its equivalent (For Diploma)",
+                    "required": false,
+                    "error_message": ""
+                },
+                {
+                    "name": "former_school",
+                    "type": "text",
+                    "label": "Former School / Institution Attended if any",
+                    "placeholder": "Your answer",
+                    "required": false,
+                    "error_message": ""
+                },
+                {
+                    "name": "transcript",
+                    "type": "file",
+                    "mime": ".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx",
+                    "label": "Attach scanned copies of Transcript or testimonials from awarding Institutions",
+                    "required": true,
+                    "error_message": "Transcript is required."
+                }
+            ]
+        },
+        {
+            "title": "PARENT/ GUARDIAN INFORMATION",
+            "description": "",
+            "fields": [
+                {
+                    "name": "guardians",
+                    "type": "text",
+                    "label": "Parent/Guardians Name(s) ",
+                    "placeholder": "Your answer",
+                    "required": true,
+                    "error_message": "Parent/Guardian name is required."
+                },
+                {
+                    "name": "guardian_residence",
+                    "type": "text",
+                    "label": "Place of Residence",
+                    "placeholder": "Your answer",
+                    "required": true,
+                    "error_message": "Guardian's place of residence is required."
+                },
+                {
+                    "name": "guardian_occupation",
+                    "type": "text",
+                    "label": "Occupation",
+                    "placeholder": "Your answer",
+                    "required": true,
+                    "error_message": "Guardian's occupation is required."
+                },
+                {
+                    "name": "guardian_contact",
+                    "type": "tel",
+                    "label": "Contact (All time)",
+                    "placeholder": "Your answer",
+                    "required": true,
+                    "error_message": "Guardian's contact is required."
+                }
+            ]
+        },
+        {
+            "title": "ADDITIONAL INFORMATION",
+            "description": "Provide additional information for your admission",
+            "fields": [
+                {
+                    "name": "hostel",
+                    "type": "select",
+                    "options": [
+                        "Yes",
+                        "No",
+                        "Maybe"
+                    ],
+                    "label": "Would like to stay in Hostel? ",
+                    "placeholder": "Choose",
+                    "required": false,
+                    "error_message": ""
+                },
+                {
+                    "name": "how_did_you_hear",
+                    "type": "select",
+                    "options": [
+                        "Radio/TV",
+                        "Recommended by  friend",
+                        "Newspaper/Magazine",
+                        "Website/Facebook"
+                    ],
+                    "label": "How did you hear about Gi-IT?",
+                    "placeholder": "Choose",
+                    "required": false,
+                    "error_message": ""
+                }
+            ]
+        }
+    ]
+}

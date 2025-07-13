@@ -2,6 +2,7 @@
     @php
         $data = loadJson('pages/contact');
     @endphp
+
     <x-panel class="py-10 bg-gray-50 shadow-sm ">
 
         @slot('left')
@@ -40,8 +41,8 @@
         @endslot
 
         @slot('right')
-            <div class=" bg-giit px-7 shadow-lg rounded-lg w-full">
-                <x-form :data="loadJson('contact-form')"></x-form>
+            <div x-data="contactForm()" class=" px-7 shadow-lg rounded-lg w-full">
+                <x-contact-form />
             </div>
         @endslot
     </x-panel>
@@ -74,4 +75,44 @@
             </div>
         @endslot
     </x-panel>
+<script>
+    function contactForm() {
+        return {
+            form: {
+                name: '',
+                email: '',
+                subject: '',
+                message: ''
+            },
+            errors: {},
+            loading: false,
+            successMessage: '',
+
+            async submitForm() {
+                this.loading = true;
+                this.errors = {};
+                this.successMessage = '';
+
+                try {
+                    const response = await axios.post('{{ route('contact.submit') }}', this.form);
+                    this.successMessage = response.data.message;
+                    this.form = {
+                        name: '',
+                        email: '',
+                        subject: '',
+                        message: ''
+                    };
+                } catch (error) {
+                    if (error.response.status === 422) {
+                        this.errors = error.response.data.errors;
+                    } else {
+                        this.successMessage = 'An unexpected error occurred. Please try again.';
+                    }
+                }
+
+                this.loading = false;
+            }
+        }
+    }
+</script>
 </x-page>

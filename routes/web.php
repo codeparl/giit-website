@@ -11,25 +11,38 @@ Route::get('/link', function(){
  return 'links created!';
 });
 
-Route::get('/', [ pagesController::class,'home'])->name('home');
 
 
+    Route::controller(pagesController::class)->group(function(){
+    Route::get('/', 'home')->name('home');
+    Route::get('/giit-news/{title?}', 'news')->name('news');
+    Route::get('/application-form', 'application')->name('application');
+    Route::post('/application', 'application');
+    Route::post('/contact', 'contact')->name('contact.submit');
+});
 //register stroutes from the menu.js
+
+
 foreach (loadJson('menu')as $name => $menu)
     routesFromMenu($menu);
 
+
 Route::controller(adminController::class)->group(function () {
-    Route::get('/admin','admin')->name('dashboard');
-Route::middleware([AdministratorMiddleware::class])->group(function(){
-     Route::get('/admin/{post?}/{action?}', 'admin')->name('portal.admin');
-    Route::prefix('ajax/admin/')->group(function () {
-        Route::post('/{post}/{action}', 'handleAjaxRequest'); //->middleware(['post']);
+
+Route::middleware([AdministratorMiddleware::class, 'auth'])->group(function(){
+Route::get('/admin','admin')->name('dashboard');
+    Route::get('/admin/{post?}/{action?}', 'admin')->name('portal.admin');
+      Route::post('/admin/{group?}/{post?}/{action?}', 'handleAjaxRequest');
+      Route::prefix('admin/ajax/')->group(function () {
+        Route::post('{group}/{post}/{action}', 'handleAjaxRequest'); //->middleware(['post']);
         Route::delete('/{post}/delete', 'handleDeleteRequest');
-        Route::get('/{post}/{action}', 'handleAjaxRequest');
+        Route::get('/{group}/{post}/{action}', 'handleAjaxRequest');
     });
 
 });
 });
+
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

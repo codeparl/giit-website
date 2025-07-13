@@ -14,14 +14,21 @@
          {
             "author":"Muwonge Tomas",
             "text":"Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae dolor reiciendis fugiat magnam, vero suscipit ad illo ducimus odio tempora in minima impedit modi est, eius libero omnis? Vel, adipisci.",
-            "image":null,
+            "image":"students/ANUSHIKA.jpg",
             "title":"It lecturer at Gi-IT"
 
         },
         {
             "author":"Kajubi Mukene",
             "text":"Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae dolor reiciendis fugiat magnam, vero suscipit ad illo ducimus odio tempora in minima impedit modi est, eius libero omnis? Vel, adipisci.",
-            "image":null,
+            "image":"students/TAMBIZONI.jpg",
+            "title":"It lecturer at Gi-IT"
+
+        },
+          {
+            "author":"kakande Jeremaih",
+            "text":"Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae dolor reiciendis fugiat magnam, vero suscipit ad illo ducimus odio tempora in minima impedit modi est, eius libero omnis? Vel, adipisci.",
+            "image":"students/SERGE-ASAPH.jpg",
             "title":"It lecturer at Gi-IT"
 
         }

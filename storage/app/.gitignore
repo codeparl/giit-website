@@ -3,3 +3,4 @@
 !public/
 !private/json/
 !.gitignore
+!private/uploads/

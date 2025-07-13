@@ -1,0 +1,50 @@
+{
+    "title": "Add  Department",
+    "'button":"Add",
+    "fields": [
+        {
+            "name": "name",
+            "type": "text",
+            "label": "Name",
+            "placeholder": "Enter department name",
+            "required": true
+        },
+           {
+            "name": "description",
+            "type": "textarea",
+            "editor": false,
+            "placeholder": "Type the description ...",
+            "label": "Description",
+            "rows": 3,
+            "required": true
+        },
+          {
+            "name": "head",
+            "type": "select",
+            "options":[],
+            "label": "Department head",
+           "placeholder": "Select the HOD",
+            "required": false
+        },
+
+        {
+            "name": "content",
+            "type": "textarea",
+            "editor": true,
+            "placeholder": "Type the content ...",
+            "label": "Content (optional)",
+            "rows": 6,
+            "required": false
+        },
+
+
+        {
+            "name": "image",
+            "type": "file",
+            "mime": "image",
+            "label": "Image",
+            "required": false
+        }
+
+    ]
+}

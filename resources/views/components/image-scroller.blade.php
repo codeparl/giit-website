@@ -1,6 +1,6 @@
 @props([])
 <div class="scroller slider__container relative mx-auto w-full lg:w-[60%]">
-    <div class="heading py-10 text-3xl text-center w-full font-notobold">PROFESSIONAL MEMBERSHIP AND AFFLIATIONS</div>
+    <div class="heading py-10  text-center w-full font-notobold">PROFESSIONAL MEMBERSHIP AND AFFLIATIONS</div>
     <div class="slider__items">
         {{ $slot }}
     </div>

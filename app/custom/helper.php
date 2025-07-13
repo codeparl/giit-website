@@ -3,6 +3,7 @@
 use App\Http\Controllers\pagesController;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -311,14 +312,25 @@ function adminPath($path)
 
 
     $segments = array_slice(request()->segments(), 0);
-    if (isset($segments[0]) && $segments[0] == 'admin') {
+     if (isset($segments[1]) && $segments[1] == 'ajax') {
         return match ($path) {
             'portal' => 'admin',
             'dashboard' => 'admin',
-            'post' => $segments[1] ?? null,
-            'action' => $segments[2] ?? null,
+            'group' => $segments[2] ?? null,
+            'post' => $segments[3] ?? null,
+            'action' => $segments[4] ?? null,
         };
     }
+    else
+        return match ($path) {
+            'portal' => 'admin',
+            'dashboard' => 'admin',
+            'group' => $segments[1] ?? null,
+            'post' => $segments[2] ?? null,
+            'action' => $segments[3] ?? null,
+        };
+
+
 
     $index  =  array_search('portals', $segments);
     if ($index == false)
@@ -611,7 +623,7 @@ if (!function_exists('storeImage')) :
      * @param string  $codeID the inserted code id
      * @param string $name the code name for this uploaded file
      */
-    function storeImage(Request $request, $file, $hash_name = false,  $path = "assets/images/", $thumbnail = null)
+    function storeImage(Request $request, $file, $hash_name = false,  $path = "assets/images", $thumbnail = null)
     {
         if ($request->hasFile($file)) {
             //create a directory
@@ -642,7 +654,7 @@ if (!function_exists('storeImage')) :
             if ($thumbnail != null && $path != null) {
                 saveThumbnailImage($filepath, $thumbnail);
             }
-            return  Str::afterLast($path, '/');
+            return  $path;
         }
         return null;
     }
@@ -1044,15 +1056,27 @@ if (!function_exists('create_symbolic_links')) :
     function create_symbolic_links()
     {
         $paths  =  loadJson('symbolic');
-        foreach ($paths as $name => $paths):
+        foreach ($paths as $name => $pathItems):
             if (config('app.env') == 'local') {
-                //   if(File::exists(public_path('/'.$path)) ==  false){
+                //write code to create symbolic links
+                foreach ($pathItems as $key => $path) {
+                    //check if the path exists
+                    if (File::exists(storage_path('app/public/' . $path))) {
+                        //check if the symlink already exists
+                        if (File::exists(public_path('/' . $path))) {
+                            File::delete(public_path('/' . $path));
+                        }
+                    } else {
+                        //create the directory if it does not exist
+                        File::makeDirectory(storage_path('app/public/' . $path), 0755, true);
+                    }
+                    //create the symbolic link
+                    symlink(
+                        storage_path('app/public/' . $path),
+                        public_path('/' . $path)
+                    );
+                }
 
-                //     symlink(
-                //         storage_path('app/public/' . $path),
-                //         public_path('/'.$path)
-                //     );
-                //   }
 
 
             } else {

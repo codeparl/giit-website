@@ -1,0 +1,54 @@
+{
+    "title": "Create an Event",
+    "'button":"Create",
+    "fields": [
+        {
+            "name": "title",
+            "type": "text",
+            "label": "Event Title",
+            "placeholder": "Enter event title",
+            "required": true
+        },
+        {
+            "name": "location",
+            "type": "text",
+            "placeholder": "Event Location...",
+            "label": "Event Location",
+            "required": true
+        },
+        {
+            "name": "summary",
+            "type": "textarea",
+            "editor": false,
+            "placeholder": "Enter event description...",
+            "label": "Event Description",
+            "rows": 6,
+            "required": true
+        },
+        {
+            "type": "group",
+            "title":"Event Date",
+            "fields": [
+                {
+                    "name": "start",
+                    "type": "date",
+                    "label": "Start",
+                    "required": true
+                },
+                {
+                    "name": "end",
+                    "type": "date",
+                    "label": "End",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "name": "image",
+            "type": "file",
+            "mime": "image",
+            "label": "Event Image",
+            "required": true
+        }
+    ]
+}

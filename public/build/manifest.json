@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-6k-cWGzh.css",
+    "file": "assets/app-CUQXY8Z_.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
@@ -25,9 +25,18 @@
     "src": "resources/css/fonts/Noto_Sans/static/NotoSans-SemiBold.ttf"
   },
   "resources/js/app.js": {
-    "file": "assets/app-Bo-u61x1.js",
+    "file": "assets/app-D5dsOePS.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
+  },
+  "resources/js/gallery-uploader.js": {
+    "file": "assets/gallery-uploader-B9tdkBi7.js",
+    "name": "gallery-uploader",
+    "src": "resources/js/gallery-uploader.js",
+    "isEntry": true,
+    "css": [
+      "assets/gallery-uploader-DMfiGn2h.css"
+    ]
   }
 }

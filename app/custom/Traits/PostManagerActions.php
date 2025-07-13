@@ -19,7 +19,6 @@ trait PostManagerActions
         $image = $path.storeImage($this->request, $key, true, $path,$thumbnail);
         if ($image != null) {
             $imagePath = $this->model->getImagePath($key);
-            $thumbnail = $this->model->getThumbnailPath($key);
             $updated =  false;
             $updated =  $this->model->update([$key =>$image]);
             if ($updated) File::delete([$imagePath,$thumbnail]);
@@ -39,27 +38,11 @@ trait PostManagerActions
     public function   performAction()
     {
 
-        $data['action'] =  $this->action;
+        $data['action'] = adminPath('action');
+        $this->action = adminPath('action');
         $postBest =  bestPost();
         if ($this->action == null)
             $data[$postBest] = $this->getAll($this->action, $this->post);
-
-        if (in_array($this->action, ['create', 'edit'])   &&  $this->post == 'users') {
-            $data['roles'] =  Role::pluck('name');
-            $data['permissions'] = Permission::pluck('name');
-        }
-
-
-
-        if ($this->action == 'edit' && $this->post !=  'table-builders')
-            $data[Str::singular($postBest)] =  $this->model->find($this->request->id);
-
-
-            if ($this->action == 'edit'   &&  $this->post == 'students') {
-                $data[Str::singular($postBest)]->parent = $data[Str::singular($postBest)]->parent;  ;
-            }
-
-
 
         if (request()->isMethod('POST')  && $this->action == 'store') {
             //validate form fields and send back the errors
@@ -96,11 +79,9 @@ trait PostManagerActions
         if (request()->isMethod('GET') && $this->action == 'view')
             return $this->viewModel($this->action, $this->post);
 
-        if (request()->isMethod('GET') && request()->ajax()  && $this->action !=  null &&  !in_array($this->action,['create','edit'])){
-            return  $this->gatewayActions();
-        }
 
-        if (request()->isMethod('GET') && !request()->ajax()  && $this->action !=  null &&  !in_array($this->action,['create','edit'])){
+
+        if (request()->isMethod('GET') && request()->ajax()  && $this->action !=  null ){
             return $this->gatewayActions();
         }
         return  $data;
@@ -180,11 +161,11 @@ public static function getMethodName($action,$prefix="run"){
 
 
 public function gatewayActions(){
-             $method  = self::getMethodName($this->action);
+             $method  = self::getMethodName(adminPath('action'));
             if(method_exists($this,$method)){
                 return call_user_func( array( $this, $method ));
             }
-            return abort(301,__('messages.page.notallowed'));
+            return abort(301,__('Resource not found'));
 }
 
 }
