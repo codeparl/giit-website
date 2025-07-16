@@ -1,20 +1,19 @@
-name: Deploy python Project on push
-on:
-  push:
-    branches:
-      - main
+on: push
+name: Publish Website
 jobs:
   web-deploy:
-    name: Deploy
+    name: 🚀 Deploy Website Every Commit
     runs-on: ubuntu-latest
     steps:
-      - name: Get the latest code
-        uses: actions/checkout@v3
+    - name: 🚚 Get Latest Code
+      uses: actions/checkout@v3
 
-      - name: 📂 Sync files
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          username: ${{ secrets.FTP_USER }}
-          server: ${{ secrets.FTP_SERVER }}
-          password: ${{ secrets.FTP_PASSWORD }}
+    - name: 📂 Sync Files
+      uses: SamKirkland/web-deploy@v1
+      with:
+        source-path: ./website/ # Specify the local folder to deploy
+        target-server: ${{ secrets.SERVER }}
+        remote-user: ${{ secrets.USER_NAME }}
+        private-ssh-key: ${{ secrets.SSH_KEY }}
+        destination-path: ~/website/
 
