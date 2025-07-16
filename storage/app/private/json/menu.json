@@ -1,7 +1,7 @@
 {
     "primary": [
         {
-            "label": "Programs & Admissions",
+            "label": "Programs",
             "name": "menu.primary.programs",
             "route": "/programs",
             "action": "page",
@@ -69,122 +69,22 @@
                         "name": "menu.primary.career",
                         "route": "/career-courses",
                         "action": "page",
-                        "menu": [
-                            {
+                        "menu": {
+                            "1": {
+                                "label": "Software Engineering",
+                                "name": "menu.primary.career.SoftwareEngineering",
+                                "route": "/career-courses/{title?}",
+                                "action": "page",
+                                "url": "/career-courses/software-engineering?id=3"
+                            },
+                            "2": {
                                 "label": "Fashion & Design",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "Oil & Gas Management",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "Medical Records and Health Informatics",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "Film, Video & Audio Production",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "Computer Hardware and Networking",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "Multi-media and Animation",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "Software Engineering ",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "Procurement and Supply Chain ",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "Advanced Multi-Media Studies",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "Motor Vehicle Engineering ",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "Accounting and Finance",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "COSMETOLOGY & Beauty",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "BUSINESS Administration ",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "GRAPHICS And Animation ",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "ELECTRICAL Engineering & Installation ",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "HUMAN Resource Management ",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "INFORMATION Technology",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "JOURNALISM AND Mass Communication",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
-                            },
-                            {
-                                "label": "ELECTRONICS TECHNOLOGY (Radio, Phone and  TV)",
-                                "name": "menu.primary.career",
-                                "route": "/career-courses",
-                                "action": "page"
+                                "name": "menu.primary.career.FashionAndDesign",
+                                "route": "/career-courses/{title?}",
+                                "action": "page",
+                                "url": "/career-courses/fashion-and-design?id=2"
                             }
-                        ]
+                        }
                     },
                     {
                         "label": "Short Course Programs",
@@ -235,16 +135,15 @@
                                 "action": "page"
                             }
                         ]
-                    },
-                    {
-                        "label": "Admissions",
-                        "name": "menu.primary.admissions",
-                        "route": "/admissions",
-                        "action": "page",
-                        "menu": []
                     }
                 ]
             }
+        },
+        {
+            "label": "Admissions",
+            "name": "menu.primary.admissions",
+            "route": "/admissions",
+            "action": "admissions"
         },
         {
             "label": "Fees Structure",
@@ -262,7 +161,7 @@
                 "menu": [
                     {
                         "label": "Business Studies",
-                        "name": "menu.primary.departments.BusinessStudies",
+                        "name": "menu.primary.BusinessStudies",
                         "route": "/departments/{title?}",
                         "action": "departments",
                         "url": "/departments/business-studies?id=2"
@@ -271,10 +170,22 @@
             }
         },
         {
-            "label": "Products",
-            "name": "menu.primary.products",
-            "route": "/products",
-            "action": "page"
+            "label": "Skilling",
+            "name": "menu.primary.Skilling",
+            "route": "/skilling",
+            "action": "page",
+            "sub": {
+                "wide": false,
+                "menu": [
+                    {
+                        "label": "GLISS Projects",
+                        "name": "menu.primary.skilling.gliss",
+                        "route": "/skilling/{title?}",
+                        "action": "page",
+                        "url": "/skilling/gliss?id=2"
+                    }
+                ]
+            }
         },
         {
             "label": "Campus",
@@ -285,12 +196,18 @@
                 "wide": false,
                 "menu": [
                     {
+                        "label": "Products",
+                        "name": "menu.primary.products",
+                        "route": "/products",
+                        "action": "products"
+                    },
+                    {
                         "label": "Facilities",
                         "name": "menu.primary.facilities",
                         "route": "/Campus/facilities",
                         "action": "page"
                     },
-                     {
+                    {
                         "label": "Students Guild",
                         "name": "menu.primary.guild",
                         "route": "/Campus/guild",
@@ -302,7 +219,6 @@
                         "route": "/campus/gallery",
                         "action": "gallery"
                     }
-
                 ]
             }
         }

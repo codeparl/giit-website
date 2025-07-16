@@ -3,18 +3,18 @@
         "title":"Academic Programs",
         "image":"campus.jpg",
         "name":"menu.primary.career",
-        "text":"The competitiveness of businesses is vital to the growth and sustainability of any economy."
+        "text":"Comprehensive diploma and certificate programs designed to prepare students for academic excellence.."
     },
     "Career Programs":{
         "title":"Career Programs",
         "image":"comp.jpg",
         "name":"menu.primary.career",
-        "text":"The competitiveness of businesses is vital to the growth and sustainability of any economy."
+        "text":"Industry-aligned programs focusing on employable skills and real-world readiness."
     },
     "Short Course Programs":{
         "title":"Short Course Programs",
         "image":"Library1.jpg",
         "name":"menu.primary.career",
-        "text":"The competitiveness of businesses is vital to the growth and sustainability of any economy."
+        "text":"Flexible short-term courses for professionals and students to upgrade their tech skills.."
     }
 }

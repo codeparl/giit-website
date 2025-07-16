@@ -36,6 +36,8 @@
                         })
                         quill.setContents(delta, 'silent')
                     }
+                                    this.form.is_active= this.form.is_active == 1 ? true : false;
+
                 },
                 submit() {
                     let data = new FormData()

@@ -1,0 +1,370 @@
+{
+    "primary": [
+        {
+            "label": "Programs",
+            "name": "menu.primary.programs",
+            "route": "/programs",
+            "action": "page",
+            "sub": {
+                "wide": true,
+                "menu": [
+                    {
+                        "label": "Academic Programs",
+                        "name": "menu.primary.products",
+                        "route": "/products",
+                        "action": "page",
+                        "menu": [
+                            {
+                                "label": "Degree Programmes",
+                                "name": "menu.primary.programs",
+                                "route": "/programs",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Diploma Programmes",
+                                "name": "menu.primary.programs",
+                                "route": "/programs",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Certificate Programmes",
+                                "name": "menu.primary.programs",
+                                "route": "/programs",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Bridging Course (HEC)",
+                                "name": "menu.primary.programs",
+                                "route": "/programs",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Holiday/in-service schedule",
+                                "name": "menu.primary.programs",
+                                "route": "/programs",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Weekend Schedules",
+                                "name": "menu.primary.programs",
+                                "route": "/programs",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Day and Evening Schedules",
+                                "name": "menu.primary.programs",
+                                "route": "/programs",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Distance Learning",
+                                "name": "menu.primary.programs",
+                                "route": "/programs",
+                                "action": "page"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Career  Programs",
+                        "name": "menu.primary.career",
+                        "route": "/career-courses",
+                        "action": "page",
+                        "menu": [
+                            {
+                                "label": "Fashion & Design",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Oil & Gas Management",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Medical Records and Health Informatics",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Film, Video & Audio Production",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Computer Hardware and Networking",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Multi-media and Animation",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Software Engineering ",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Procurement and Supply Chain ",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Advanced Multi-Media Studies",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Motor Vehicle Engineering ",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Accounting and Finance",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "COSMETOLOGY & Beauty",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "BUSINESS Administration ",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "GRAPHICS And Animation ",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "ELECTRICAL Engineering & Installation ",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "HUMAN Resource Management ",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "INFORMATION Technology",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "JOURNALISM AND Mass Communication",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            },
+                            {
+                                "label": "ELECTRONICS TECHNOLOGY (Radio, Phone and  TV)",
+                                "name": "menu.primary.career",
+                                "route": "/career-courses",
+                                "action": "page"
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Short Course Programs",
+                        "name": "menu.primary.shortcourse",
+                        "route": "/short-course",
+                        "action": "page",
+                        "menu": [
+                            {
+                                "label": "Computer Applications (6 weeks)",
+                                "name": "menu.primary.shortcourse",
+                                "route": "/short-course#Computer_Applications",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Database Design (12 weeks)",
+                                "name": "menu.primary.shortcourse",
+                                "route": "/short-course",
+                                "action": "page"
+                            },
+                            {
+                                "label": "CISCO Networking (12 weeks)",
+                                "name": "menu.primary.shortcourse",
+                                "route": "/short-course",
+                                "action": "page"
+                            },
+                            {
+                                "label": "IT Essentials (6 weeks)",
+                                "name": "menu.primary.shortcourse",
+                                "route": "/short-course",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Web Design (8 weeks)",
+                                "name": "menu.primary.shortcourse",
+                                "route": "/short-course",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Graphic Design (6 weeks)",
+                                "name": "menu.primary.shortcourse",
+                                "route": "/short-course",
+                                "action": "page"
+                            },
+                            {
+                                "label": "Networking & System Admin",
+                                "name": "menu.primary.shortcourse",
+                                "route": "/short-course",
+                                "action": "page"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "label": "Admissions",
+            "name": "menu.primary.admissions",
+            "route": "/admissions",
+            "action": "admissions"
+        },
+        {
+            "label": "Fees Structure",
+            "name": "menu.primary.fees",
+            "route": "/fees-structure",
+            "action": "fees"
+        },
+        {
+            "label": "Departments",
+            "name": "menu.primary.departments",
+            "route": "/departments",
+            "action": "departments",
+            "sub": {
+                "wide": false,
+                "menu": [
+                    {
+                        "label": "Business Studies",
+                        "name": "menu.primary.departments.BusinessStudies",
+                        "route": "/departments/{title?}",
+                        "action": "departments",
+                        "url": "/departments/business-studies?id=2"
+                    }
+                ]
+            }
+        },
+        {
+            "label": "Skilling",
+            "name": "menu.primary.Skilling",
+            "route": "/skilling",
+            "action": "page",
+            "sub": {
+                "wide": false,
+                "menu": [
+                    {
+                        "label": "GLISS Projects",
+                        "name": "menu.primary.skilling.gliss",
+                        "route": "/skilling/{title?}",
+                        "action": "page",
+                        "url": "/skilling/gliss?id=2"
+                    }
+                ]
+            }
+        },
+        {
+            "label": "Campus",
+            "name": "menu.primary.campus",
+            "route": "/campus",
+            "action": "page",
+            "sub": {
+                "wide": false,
+                "menu": [
+                    {
+                        "label": "Products",
+                        "name": "menu.primary.products",
+                        "route": "/products",
+                        "action": "products"
+                    },
+                    {
+                        "label": "Facilities",
+                        "name": "menu.primary.facilities",
+                        "route": "/Campus/facilities",
+                        "action": "page"
+                    },
+                    {
+                        "label": "Students Guild",
+                        "name": "menu.primary.guild",
+                        "route": "/Campus/guild",
+                        "action": "page"
+                    },
+                    {
+                        "label": "Gallery",
+                        "name": "menu.primary.gallery",
+                        "route": "/campus/gallery",
+                        "action": "gallery"
+                    }
+                ]
+            }
+        }
+    ],
+    "top": [
+        {
+            "label": "GiIT News",
+            "name": "menu.top.giitnews",
+            "route": "/giit-news",
+            "action": "news"
+        },
+        {
+            "label": "About Us",
+            "name": "menu.top.about",
+            "route": "/about-us",
+            "action": "page"
+        },
+        {
+            "label": "Stories",
+            "name": "menu.top.stories",
+            "route": "/stories",
+            "action": "page"
+        },
+        {
+            "label": "Events",
+            "name": "menu.top.events",
+            "route": "/events",
+            "action": "events"
+        },
+        {
+            "label": "Contact",
+            "name": "menu.top.contact",
+            "route": "/contact",
+            "action": "page"
+        },
+        {
+            "label": "Alumni",
+            "name": "menu.top.alumni",
+            "route": "/alumni/{id?}",
+            "action": "alumni"
+        },
+        {
+            "label": "Our Blog",
+            "name": "menu.top.blog",
+            "route": "/posts/{slug?}",
+            "action": "posts"
+        }
+    ]
+}

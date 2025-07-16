@@ -6,6 +6,6 @@
 
 <script>
      $(function(){
-        initUppyGalleryUploader();
+        initUppyGalleryUploader(@js(__('school.categories.gallery')));
      })
 </script>

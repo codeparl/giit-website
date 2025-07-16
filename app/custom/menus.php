@@ -92,6 +92,16 @@ return [
                     "icon" => "users",
                     "url" => "/admin/website/posts",
                 ],
+                   "Products" => [
+                    'shade' => 'bg-green-600',
+                    'text' => 'text-green-600 hover:text-green-600 hover:underline',
+                    'summary' => 'Manage student information and tasks',
+                    'svg' => true,
+                    'active' => true,
+                    'can' => 'manage students',
+                    "icon" => "users",
+                    "url" => "/admin/website/products",
+                ],
                 "Staff" => [
                     'shade' => 'bg-green-600',
                     'text' => 'text-green-600 hover:text-green-600 hover:underline',
@@ -132,6 +142,16 @@ return [
                     'can' => 'manage students',
                     "icon" => "users",
                     "url" => "/admin/website/facilities",
+                ],
+                   "Guild Members" => [
+                    'shade' => 'bg-green-600',
+                    'text' => 'text-green-600 hover:text-green-600 hover:underline',
+                    'summary' => 'Manage student information and tasks',
+                    'svg' => true,
+                    'active' => true,
+                    'can' => 'manage students',
+                    "icon" => "users",
+                    "url" => "/admin/website/guild-members",
                 ],
             ],
         ]

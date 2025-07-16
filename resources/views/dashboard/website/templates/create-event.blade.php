@@ -2,6 +2,7 @@
  @php
     $data  = loadJson('forms/event');
     $data['title']  = 'Edit Event' ;
+
     @endphp
 <div x-data="eventData()" class="w-full ui segment raised  lg:w-[75%] !mx-auto !my-4">
     <x-form :data="$data" :css="['title' => 'text-giit', 'label' => '']">

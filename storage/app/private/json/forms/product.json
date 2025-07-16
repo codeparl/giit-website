@@ -1,0 +1,81 @@
+{
+  "title": "Add Student Product",
+  "button": "Add",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "label": "Product Title",
+      "placeholder": "Enter product name",
+      "required": true
+    },
+    {
+      "name": "category",
+      "type": "select",
+      "label": "Category",
+      "options": [
+        "Fashion & Design",
+        "Culinary Arts",
+        "ICT & Innovation",
+        "Crafts",
+        "Agriculture"
+      ],
+      "placeholder": "Select product category",
+      "required": true
+    },
+    {
+      "name": "description",
+      "type": "textarea",
+      "editor": false,
+      "label": "Product Description",
+      "placeholder": "Enter product description...",
+      "rows": 5,
+      "required": true
+    },
+
+    {
+      "name": "student_name",
+      "type": "text",
+      "label": "Student Name",
+      "placeholder": "Enter the name of the student or team",
+      "required": false
+    },
+    {
+      "name": "course",
+      "type": "select",
+      "label": "Course",
+      "placeholder": "Choose course",
+      "options":[],
+      "required": false
+    },
+    {
+      "name": "price",
+      "type": "number",
+      "label": "Price (Optional)",
+      "placeholder": "Enter price if this product is for sale",
+      "required": false
+    },
+    {
+      "name": "is_featured",
+      "type": "checkbox",
+      "label": "Mark as Featured",
+      "required": false
+    },
+     {
+      "name": "image",
+      "type": "file",
+      "mime": "image",
+      "label": "Product Image",
+      "required": true
+    },
+     {
+      "name": "content",
+      "type": "textarea",
+      "editor": true,
+      "label": "Product Page Content",
+      "placeholder": "Type product content...",
+      "rows": 5,
+      "required": false
+    }
+  ]
+}

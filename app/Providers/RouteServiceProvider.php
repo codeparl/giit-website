@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+
+class RouteServiceProvider extends ServiceProvider
+{
+    /**
+     * The path to the "home" route for your application.
+     */
+    public const HOME = '/';
+
+    /**
+     * Define your route model bindings, pattern filters, etc.
+     */
+    public function boot(): void
+    {
+        $this->configureRateLimiting();
+
+        $this->routes(function () {
+            // Load default Laravel routes
+            // Route::middleware('api')
+            //     ->prefix('api')
+            //     ->group(base_path('routes/api.php'));
+
+            Route::middleware('web')
+                ->group(base_path('routes/web.php'));
+
+            // Load dynamic menu routes
+            $this->registerDynamicMenuRoutes();
+        });
+    }
+
+    /**
+     * Register dynamic routes from menu.json
+     */
+    protected function registerDynamicMenuRoutes(): void
+    {
+        try {
+            if (Storage::disk('local')->exists('json/menu.json')) {
+                $menu = json_decode(Storage::disk('local')->get('json/menu.json'), true);
+
+                Route::middleware('web')->group(function () use ($menu) {
+                   registerMenuRoutes($menu['primary'] ?? []);
+                   registerMenuRoutes($menu['top'] ?? []);
+                });
+            }
+        } catch (\Exception $e) {
+            Log::error('Failed to load dynamic menu routes: '.$e->getMessage());
+        }
+    }
+
+
+
+    /**
+     * Configure the rate limiters for the application.
+     */
+    protected function configureRateLimiting(): void
+    {
+        RateLimiter::for('api', function (Request $request) {
+            return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
+        });
+    }
+}

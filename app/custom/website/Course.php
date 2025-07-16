@@ -18,13 +18,32 @@ class Course extends ModelManager
         $request =  request();
         $courseService  =  new CourseService;
         if ($request->has('id')):
-            $courseService->update($request,CoursePost::find($request->id));
+            $course  = CoursePost::find($request->id);
+            $prev_name = $course->title;
+            $courseService->update($request,$course);
+
+             $modified =  $this->updateMenu([
+                'name' => $course->title,
+                  'pl' => ['Programs', 'Career  Programs'],
+                'route_base' => 'career-courses',
+                'action' => 'page',
+                'id' => $course->id,
+                'old_name' =>$prev_name  // Only needed when renaming
+            ],'sub');
             return response()->json([
-                'message' => 'Course  updated successfully'
+                'message' => $course->title,
+                '$modified'=>$modified
             ], 201);
         endif;
 
-        $courseService->create($request);
+        $course = $courseService->create($request);
+         $modified =  $this->updateMenu([
+                'name' => $course->title,
+                'route_base' => 'career-courses',
+                'action' => 'page',
+                'id' => $course->id,
+                'old_name' => '', // Only needed when renaming
+            ],'sub');
         return response()->json([
             'message' => 'Course stored successfully'
         ], 201);
@@ -51,9 +70,20 @@ class Course extends ModelManager
     public function runDelete()
     {
 
-      ( new CourseService)->delete(CoursePost::find(request()->id));
+        $course = CoursePost::find(request()->id);
+     ( new CourseService)->delete($course);
 
-        return response()->json(['message' => 'Course deleted']);
+       $this->updateMenu([
+                'name' => $course->title,
+                'route_base' => 'career-courses',
+                'pl' => ['Programs', 'Career  Programs'],
+                'action' => 'page',
+                'delete'=>true,
+                'id' => $course->id,
+                'old_name' => $course->title,
+
+            ],'sub');
+        return response()->json(['message' => 'deleted']);
     }
 
     public function runEdit()

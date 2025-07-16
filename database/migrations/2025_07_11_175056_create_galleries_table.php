@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('filename');
             $table->string('url');
+            $table->string('category')->default('gallery');
             $table->string('caption')->default('');
             $table->dateTime('uploaded_at');
             $table->timestamps();

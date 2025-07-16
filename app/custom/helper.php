@@ -5,9 +5,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Symfony\Component\Process\Process;
 use Illuminate\Support\Facades\Storage;
@@ -34,8 +36,221 @@ function getDomain($withProtocal = false)
     return ($withProtocal ? $prot . '//' : '') . Str::before(Str::after($domain, '/'), '/');
 }
 
+function updateMenu($config, $func = 'top')
+{
+    if ($func == 'top') return updateTopLevelMenu($config);
+    else if ($func == 'sub') return updateSubMenu($config);
+}
 
 
+function updateTopLevelMenu($config)
+{
+    $defaults = [
+        'delete' => false,
+        'name' => null,
+        'route_base' => null,
+        'action' => null,
+        'id' => null,
+        'old_name' => null,
+        'name_prefix' => 'menu.',
+        'url_suffix' => '',
+        'slug_replace' => ['&' => 'and'],
+        'menu_section' => 'primary' // 'primary' or 'top'
+    ];
+
+    $config = array_merge($defaults, $config);
+
+    // Validate
+    if ($config['delete'] && empty($config['old_name'])) {
+        throw new InvalidArgumentException("For deletions, old_name is required");
+    } elseif (!$config['delete']) {
+        foreach (['name', 'route_base', 'action', 'id'] as $param) {
+            if (empty($config[$param])) {
+                throw new InvalidArgumentException("Missing required parameter: {$param}");
+            }
+        }
+    }
+
+    $menu = loadJson('menu');
+    if (!isset($menu[$config['menu_section']])) {
+        $menu[$config['menu_section']] = [];
+    }
+
+    $targetMenu = &$menu[$config['menu_section']];
+    $modified = false;
+
+    if ($config['delete']) {
+        $originalCount = count($targetMenu);
+        $targetMenu = array_values(array_filter(
+            $targetMenu,
+            fn($item) => strtolower(trim($item['label'])) !== strtolower(trim($config['old_name']))
+        ));
+        $modified = count($targetMenu) < $originalCount;
+    } else {
+        $newItem = [
+            'label' => $config['name'],
+            'name' => $config['name_prefix'] . Str::studly(strtr($config['name'], $config['slug_replace'])),
+            'route' => "/{$config['route_base']}/{title?}",
+            'action' => $config['action'],
+            'url' => "/{$config['route_base']}/" .
+                Str::slug(strtr($config['name'], $config['slug_replace'])) .
+                '?id=' . $config['id'] . $config['url_suffix']
+        ];
+
+        $existingIndex = null;
+        foreach ($targetMenu as $index => $item) {
+            if (strtolower(trim($item['label'])) === strtolower(trim($config['old_name'] ?? ''))) {
+                $existingIndex = $index;
+                break;
+            }
+        }
+
+        if ($existingIndex !== null) {
+            $targetMenu[$existingIndex] = $newItem;
+        } else {
+            $targetMenu[] = $newItem;
+        }
+        $modified = true;
+    }
+
+    if ($modified) {
+        Storage::disk('local')->put(
+            'json/menu.json',
+            json_encode($menu, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT)
+        );
+    }
+
+    return $modified;
+}
+
+function updateSubMenu($config)
+{
+    $defaults = [
+        'delete' => false,
+        'name' => null,
+        'pl' => ['Programs', 'Career Programs'],
+        'route_base' => null,
+        'action' => null,
+        'id' => null,
+        'old_name' => null,
+        'name_prefix' => 'menu.',
+        'url_suffix' => '',
+        'slug_replace' => ['&' => 'and'],
+        'ms' => 'primary' // menu_section
+    ];
+
+    $config = array_merge($defaults, $config);
+    $menu = loadJson('menu');
+    $modified = false;
+
+    foreach ($menu[$config['ms']] as $k1 => &$item) {
+        if ($item['label'] !== $config['pl'][0]) {
+            continue;
+        }
+
+        foreach ($item['sub']['menu'] as $k2 => &$subMenuItem) {
+            if (($config['pl'][1] ?? '') !== $subMenuItem['label']) {
+                continue;
+            }
+
+            $routeName = $subMenuItem['name'];
+            $menuItems = &$subMenuItem['menu'];
+
+            // Filter out the old item if it exists (for both update and delete cases)
+            $menuItems = array_filter($menuItems, function ($item) use ($config) {
+                return strtolower(trim($item['label'])) !== strtolower(trim($config['old_name']));
+            });
+
+            $modified = true;
+
+            // If not deleting, add the new item
+            if (!$config['delete']) {
+                $menuItems[] = createMenuItem($config, $routeName);
+            }
+
+            break 2; // Exit both loops once we've found and processed our target
+        }
+    }
+
+    if ($modified) {
+        Storage::disk('local')->put(
+            'json/menu.json',
+            json_encode($menu, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT)
+        );
+
+        try {
+            Artisan::call('route:clear');
+            if (App::environment('production')) {
+                Artisan::call('route:cache');
+            }
+                 registerMenuRoutes($menu);
+        } catch (\Exception $e) {
+            Log::error('Route cache clear failed: '.$e->getMessage());
+        }
+    }
+
+    return $modified;
+}
+
+ function createMenuItem($config, $routeName)
+{
+    return [
+        "label" => $config['name'],
+        "name" => $routeName . '.' . Str::studly(strtr($config['name'], $config['slug_replace'])),
+        'route' => "/{$config['route_base']}/{title?}",
+        'action' => $config['action'],
+        'url' => "/{$config['route_base']}/" .
+            Str::slug(strtr($config['name'], $config['slug_replace'])) .
+            '?id=' . $config['id'] . $config['url_suffix']
+    ];
+}
+
+
+function deleteAndUpdateMenu($name, $remove, $id, $delete = false,)
+{
+
+    $menu  = loadJson('menu');
+
+    foreach ($menu as $key => $items) {
+        foreach ($items as $x => $sub) {
+            if ($sub['label'] == 'Programs') {
+                if ($delete) {
+                    $menu[$key][$x]['sub']['menu'] = array_filter($menu[$key][$x]['sub']['menu'], function ($value) use ($remove) {
+                        return $value['label'] != $remove;
+                    });
+                    break;
+                }
+                $item = Arr::first($menu[$key][$x]['sub']['menu'], function ($value) use ($remove) {
+                    return $value['label'] == $remove;
+                });
+                if ($item == null) {
+                    $menu[$key][$x]['sub']['menu'][] = [
+                        "label" => $name,
+                        "name" => "menu.primary.departments." . Str::studly($name),
+                        "route" => "/departments/{title?}",
+                        "action" => "departments",
+                        "url" => "/departments/" . Str::slug(str_replace('&', 'and', $name)) . '?id=' . $id
+                    ];
+                } else {
+                    //remove the menu items if exists
+                    $menu[$key][$x]['sub']['menu'] = array_filter($menu[$key][$x]['sub']['menu'], function ($value) use ($remove) {
+                        return $value['label'] != $remove;
+                    });
+                    $menu[$key][$x]['sub']['menu'][] = [
+                        "label" => $name,
+                        "name" => "menu.primary.departments." . Str::studly(str_replace('&', 'and', $name)),
+                        "route" => "/departments/{title?}",
+                        "action" => "departments",
+                        "url" => "/departments/" . Str::slug(str_replace('&', 'and', $name)) . '?id=' . $id
+                    ];
+                }
+                break;
+            }
+        }
+    }
+
+    Storage::disk('local')->put('json/menu.json', json_encode($menu, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT,));
+}
 
 
 function afterDigit($str)
@@ -312,7 +527,7 @@ function adminPath($path)
 
 
     $segments = array_slice(request()->segments(), 0);
-     if (isset($segments[1]) && $segments[1] == 'ajax') {
+    if (isset($segments[1]) && $segments[1] == 'ajax') {
         return match ($path) {
             'portal' => 'admin',
             'dashboard' => 'admin',
@@ -320,8 +535,7 @@ function adminPath($path)
             'post' => $segments[3] ?? null,
             'action' => $segments[4] ?? null,
         };
-    }
-    else
+    } else
         return match ($path) {
             'portal' => 'admin',
             'dashboard' => 'admin',
@@ -1076,9 +1290,6 @@ if (!function_exists('create_symbolic_links')) :
                         public_path('/' . $path)
                     );
                 }
-
-
-
             } else {
                 foreach ($paths as $path)
                     executeCommand($name, $path);
@@ -1104,22 +1315,38 @@ function executeCommand($name, $path)
 }
 
 if (!function_exists('fileExists')) :
-    function fileExists($path){
+    function fileExists($path)
+    {
         return !is_dir($path) && file_exists($path);
     }
 endif;
 
-function  routesFromMenu($menu){
-    //check if the route already exists
-    //if it does, skip it
-        foreach ($menu as $key => $items) {
-            if(Route::has($items['name']) )
-             continue;
 
-            Route::get($items['route'], [ pagesController::class,$items['action']])
-                ->name($items['name']);
+function registerMenuRoutes($menu)
+{
+    foreach ($menu as $item) {
+        try {
+            // Skip if route name already exists or required fields are missing
+            if (Route::has($item['name'] ?? '') ||
+                empty($item['route']) ||
+                empty($item['action'])) {
+                continue;
+            }
 
-            if(isset($items['sub']))
-              routesFromMenu($items['sub']['menu']);
+            // Register the route
+            Route::get($item['route'], [PagesController::class, $item['action']])
+                ->name($item['name']);
+
+            // Recursively register submenu routes
+            if (isset($item['sub']['menu'])) {
+                registerMenuRoutes($item['sub']['menu']);
+            }
+            if (isset($item['menu'])) {
+                registerMenuRoutes($item['menu']);
+            }
+
+        } catch (\Exception $e) {
+            Log::error("Failed to register route {$item['name']}: ".$e->getMessage());
         }
+    }
 }

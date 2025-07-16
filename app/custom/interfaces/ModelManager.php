@@ -108,4 +108,9 @@ abstract class ModelManager
 	{
 		// Implement the logic to update data by ID
 	}
+
+public  function updateMenu($config,$func='top')
+    {
+       return  updateMenu($config,$func);
+    }
 }

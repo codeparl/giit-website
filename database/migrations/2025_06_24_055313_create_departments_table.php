@@ -36,6 +36,7 @@ return new class extends Migration
             $table->string('image')->nullable(); // Optional course image
             $table->string('duration')->nullable(); // Duration of the course (e.g., 3 months)
             $table->enum('level', ['short course', 'certificate', 'diploma'])->default('diploma'); // Course difficulty level
+            $table->string('menu_group'); // Course menu group
             $table->boolean('is_active')->default(true); // Status of the course
             $table->integer('capacity')->nullable(); // Maximum number of students
             $table->decimal('fee', 10, 2)->nullable(); // Course fee

@@ -16,7 +16,7 @@ class CourseService
     public function create(Request $request): Course
     {
         $data = $this->validate($request);
-        $data['is_active'] = (int) $request->input('is_active');
+        $data['is_active'] =  $request->boolean('is_active');
 
         if ($request->hasFile('image')) {
             $data['image'] = storeImage($request, 'image', true, 'assets/images/courses');
@@ -31,7 +31,7 @@ class CourseService
     public function update(Request $request, Course $course): Course
     {
         $data = $this->validate($request, $course->id);
-        $data['is_active'] = (int) $request->input('is_active');
+        $data['is_active'] =  $request->boolean('is_active');
         if ($request->hasFile('image')) {
             // Delete old image if it exists
             if ($course->image && File::exists(storage_path('app/public/' . $course->image))) {
@@ -71,6 +71,7 @@ class CourseService
             'department_id' => 'nullable|exists:departments,id',
             'duration' => 'nullable|string|max:100',
             'level' => 'required',
+            'menu_group'=>'required',
             'is_active' => 'required',
             'capacity' => 'nullable|integer|min:1',
             'fee' => 'nullable|numeric|min:0',

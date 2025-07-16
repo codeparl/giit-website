@@ -23,7 +23,7 @@ $imageLink = filter_var($image, FILTER_VALIDATE_URL) ? $image : asset('images/' 
 @endphp
 
 <section style="background-image: url({{ $imageLink  }})"
-id="page_header" class="h-[40vh] overlay bg-cover bg-no-repeat text-white ">
+id="page_header" class="h-[40vh] overlay bg-top bg-cover bg-no-repeat text-white ">
     <div class="underlay flex flex-col justify-center w-full h-full">
     <header class="text-center w-full">
         <h1 class="heading font-notobold text-4xl text-white">{{ $title }}</h1>

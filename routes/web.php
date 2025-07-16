@@ -4,7 +4,20 @@ use App\Http\Controllers\adminController;
 use App\Http\Controllers\pagesController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\AdministratorMiddleware;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+
+
+
+// Load and register menu routes
+try {
+    $menuData = json_decode(Storage::disk('local')->get('json/menu.json'), true);
+    registerMenuRoutes($menuData['primary'] ?? []);
+    registerMenuRoutes($menuData['top'] ?? []);
+} catch (\Exception $e) {
+    Log::error('Menu route registration failed: '.$e->getMessage());
+}
 
 Route::get('/link', function(){
  create_symbolic_links();
@@ -20,11 +33,6 @@ Route::get('/link', function(){
     Route::post('/application', 'application');
     Route::post('/contact', 'contact')->name('contact.submit');
 });
-//register stroutes from the menu.js
-
-
-foreach (loadJson('menu')as $name => $menu)
-    routesFromMenu($menu);
 
 
 Route::controller(adminController::class)->group(function () {

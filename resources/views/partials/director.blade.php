@@ -7,6 +7,8 @@
             <p class="font-notoligter text-xl !leading-10  lg:text-3xl wow fadeInUp !text-white">
               Join the Global Institute of Information Technology and unlock your potential with cutting-edge skills, innovative learning, and limitless opportunities. The future of technology starts here—are you ready?
             </p>
+          <x-button url="{{ route('application') }}" text="Join Today" classes="hover:!text-giit" class="justify-center font-notomedium !text-left" />
+
 
         </div>
     </div>

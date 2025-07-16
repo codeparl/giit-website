@@ -28,8 +28,11 @@ class Department extends ModelManager
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // image validation
         ]);
 
-        if ($request->has('id'))
+        if ($request->has('id')){
             $departmentPost  =  DepartmentPost::find($request->id);
+            $prev_name  =  $departmentPost->name;
+        }
+
         else
             $departmentPost = new DepartmentPost();
         // Handle image upload
@@ -40,7 +43,6 @@ class Department extends ModelManager
                 File::delete(storage_path('app/public/' . $departmentPost->image));
         }
 
-        // Store the AlumnusPost
 
         $departmentPost->name = $validated['name'];
         $departmentPost->description = $validated['description'];
@@ -49,20 +51,33 @@ class Department extends ModelManager
 
 
         if ($request->has('id')):
-            $prev_name  =  $departmentPost->name;
             $departmentPost->image = $imagePath ?? $departmentPost->image;
             $departmentPost->update();
+          $modified =   $this->updateMenu([
+                'name' => $departmentPost->name,
+                'route_base' => 'departments',
+                'parent_label' => 'Departments',
+                'action' => 'departments',
+                'id' => $departmentPost->id,
+                'old_name' => $prev_name // Only needed when renaming
+            ]);
             return response()->json([
-                'message' => 'department  updated successfully',
-                'department' => $this->deleteAndUpdateMenu($departmentPost->name, $prev_name,$departmentPost->id)
+                '$prev_name'=>$prev_name,
+                '$modified'=>$modified,
+                'message' => 'department  updated successfully'
             ], 201);
         endif;
         $departmentPost->image = $imagePath ?? null;
         $departmentPost->save();
 
+         $this->updateMenu([
+                'name' => $departmentPost->name,
+                'route_base' => 'departments',
+                'action' => 'departments',
+                'id' => $departmentPost->id
+            ]);
         return response()->json([
-            'message' => 'department stored successfully',
-            'department' => $this->deleteAndUpdateMenu($departmentPost->name,'',$departmentPost->id)
+            'message' => 'department stored successfully'
         ], 201);
     }
 
@@ -84,60 +99,18 @@ class Department extends ModelManager
     }
 
 
-
-    private function deleteAndUpdateMenu($name, $remove,$id, $delete=false,)
-    {
-
-        $menu  = loadJson('menu');
-        foreach ($menu as $key => $items) {
-            foreach ($items as $x => $sub) {
-                if ($sub['label'] == 'Departments') {
-                    if($delete){
-                          $menu[$key][$x]['sub']['menu'] = array_filter($menu[$key][$x]['sub']['menu'], function ($value) use ($remove) {
-                            return $value['label'] != $remove;
-                        });
-                        break;
-                    }
-                $item = Arr::first($menu[$key][$x]['sub']['menu'], function ($value) use ($remove) {
-                        return $value['label'] == $remove;
-                    });
-                    if ($item == null) {
-                        $menu[$key][$x]['sub']['menu'][] = [
-                            "label" => $name,
-                            "name" => "menu.primary.departments." . Str::studly($name),
-                            "route" => "/departments/{title?}",
-                            "action" => "departments",
-                            "url" => "/departments/".Str::slug(str_replace('&', 'and', $name)).'?id='.$id
-                        ];
-                    }else{
-                       //remove the menu items if exists
-                        $menu[$key][$x]['sub']['menu'] = array_filter($menu[$key][$x]['sub']['menu'], function ($value) use ($remove) {
-                            return $value['label'] != $remove;
-                        });
-                        $menu[$key][$x]['sub']['menu'][] = [
-                            "label" => $name,
-                            "name" => "menu.primary.departments." . Str::studly(str_replace('&', 'and', $name)),
-                            "route" => "/departments/{title?}",
-                            "action" => "departments",
-                            "url" => "/departments/".Str::slug(str_replace('&', 'and', $name)).'?id='.$id
-                        ];
-                    }
-                    break;
-                }
-            }
-        }
-
-      Storage::disk('local')->put('json/menu.json', json_encode($menu,JSON_UNESCAPED_SLASHES|JSON_PRETTY_PRINT,));
-    }
-
     public function runDelete()
     {
 
         $department  =  DepartmentPost::find(request()->id);
-        $this->deleteAndUpdateMenu($department->name, $department->name,true);
+        $menu =   $this->updateMenu([
+                'delete'=>true,
+                'parent_labels' => ['Departments'],
+                'old_name' => $department->name
+            ]);
         if ($department) $department->delete();
 
-        return response()->json(['message' => 'event deleted']);
+        return response()->json(['message' => ' deleted','menu'=>$menu]);
     }
 
     public function runEdit()

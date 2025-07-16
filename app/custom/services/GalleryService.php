@@ -21,6 +21,7 @@ class GalleryService
       $entry = [
         'filename' => $filename,
         'url' => asset($filename),
+        'category'=>$data['category'],
         'caption' =>$data['caption'] ?? '',
         'uploaded_at' => now()->toDateTimeString(),
     ];
@@ -66,6 +67,7 @@ class GalleryService
         $rules = [
         'image' => 'required|image|max:2048',
         'caption' => 'nullable|string|max:255',
+        'category' => 'nullable|string|max:255',
         ];
 
         $validator = Validator::make($request->all(), $rules);

@@ -11,6 +11,7 @@ use App\Models\Gallery;
 use App\Models\NewsItem;
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -48,10 +49,9 @@ class pagesController extends Controller
     public function gallery()
     {
 
-
         $galleries  =  Gallery::latest()->get();
         if ($galleries->count() == 0) {
-               return view('pages.gallery')->with('galleryItems',[]);
+            return view('pages.gallery')->with('galleryItems', []);
         }
 
         $galleryItems = $galleries->map(function ($item) {
@@ -62,9 +62,11 @@ class pagesController extends Controller
             $responsive = $baseUrl . '?w=480 480, ' . $baseUrl . '?w=800 800';
             $thumb = $baseUrl . '?w=240';
 
-            return [
+            return  (object) [
                 'src' => $imageUrl,
                 'responsive' => $responsive,
+                'caption'=>$item['caption'] ?? 'Gallery Image',
+                'category'=>$item['category'] ?? 'gallery',
                 'thumb' => $thumb,
                 'subHtml' => '<div class="lightGallery-captions">
                             <h4>' . e($item['caption'] ?? 'Gallery Image') . '</h4>
@@ -73,9 +75,8 @@ class pagesController extends Controller
             ];
         });
 
-      return view('pages.gallery')
-      ->with('galleryItems',$galleryItems);
 
+        return view('pages.gallery')->with('gallery', $galleryItems);
     }
 
     public function news($title = null)
@@ -96,6 +97,11 @@ class pagesController extends Controller
         return view('pages.fees-structure', ['pdfPath' => url('js/pdf/web/viewer.html?file=' . asset('assets/pdf/fees.pdf'))]);
     }
 
+       public function products()
+    {
+        return view('pages.products', ['products' => Product::get()]);
+    }
+
     public function alumni($id = null)
     {
 
@@ -103,6 +109,11 @@ class pagesController extends Controller
             return view('pages.alumnus')->with('alumnus', Alumnus::find(request()->id));
 
         return view('pages.alumni')->with('alumni', Alumnus::paginate(10));
+    }
+
+    public function admissions($id = null){
+
+        return view('pages.admissions');
     }
 
     public function posts($id = null)

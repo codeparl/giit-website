@@ -154,3 +154,11 @@ background-image: url("data:image/svg+xml,<svg id='patternId' width='100%' heigh
        .uppy-Dashboard-poweredBy {
     display: none !important;
 }
+
+.letter-spacing-transition {
+  transition: letter-spacing 0.3s ease-in-out;
+}
+
+.group:hover .group-hover-letter-spacing-wide {
+  letter-spacing: 0.1em;
+}

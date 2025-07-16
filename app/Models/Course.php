@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Course extends Model
 {
     protected  $guarded = [];
-    protected  $casts = ['is_active'=>'integer'];
+    protected  $casts = [];
 
 public function getImageAttribute($val){
 

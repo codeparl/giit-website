@@ -77,20 +77,24 @@
                         style="background-image: url({{ asset('images/' . $slide['image']) }})">
                     </div>
 
-                    <div
-                        class="w-full before-pattern-bg
+                    <div style="background-image: url({{ asset('images/temple.svg') }})"
+                        class="w-full  shadow-[-10px_0_20px_#481a568b]
 
-                    z-0 before:w-full before:hidden lg:before:block
+                    z-0 before:w-full before:bg-giit-600 before:opacity-90  lg:before:block
                     before:absolute before:top-0 before:bottom-0
-                    absolute h-full lg:h-auto lg:relative lg:w-[50%] px-3 bg-black/50 lg:bg-giit text-white flex flex-col space-y-10 items-center justify-center">
-                        <div class="z-[1] ">
+                    absolute h-full lg:h-auto lg:relative lg:w-[50%] px-3 bg-black/50 lg:bg-giit-600 text-white flex flex-col space-y-10 items-center justify-center
+
+                    after:absolute after:w-full after:h-full after:bottom-0  after:z-[1]
+                   after:bg-gradient-to-b after:from-[#73298a] after:to-[#481a5661]
+                    ">
+                        <div class="z-[2] ">
 
 
                             <h1
                                 class="text-xl  md:text-3xl lg:px-5 uppercase text-center w-full text-white lg:text-orange-300 font-notobold">
                                 {!! $slide['title'] !!}</h1>
                             <p
-                                class="lg:text-xl min-w-full lg:px-5 py-5 lg:py-11 prose text-center text-white leading-snug font-notoligter ">
+                                class="lg:text-xl min-w-full prose lg:px-5 py-5 lg:py-11  text-center text-white leading-snug font-notoligter ">
                                 {!! $slide['text'] !!}</p>
 
 
@@ -125,8 +129,8 @@
     </div>
 
     <div id="whoweare" style="background-image: url({{ asset('images/map-dotted.png') }}); "
-        class="bg-giit-orange  bg-opacity-20 relative
-        before:absolute before:bg-giit-orange/20 h-full before:z-[1] before:w-full before:top-0 before:h-full   before:bottom-0
+        class="bg-giit/10  bg-opacity-20 relative
+        before:absolute before:bg-giit-orange/5 h-full before:z-[1] before:w-full before:top-0 before:h-full   before:bottom-0
          ">
         <div
             class="md:pt-[100px] pb-[50px] z-[1] flex flex-col sm:px-7 px-3 lg:px-0 items-start lg:items-center justify-center relative  text-left lg:text-center mx-auto w-full lg:w-[75%] xxl:w-[50%]">
@@ -156,7 +160,7 @@
                     Light Arcade Plot 80, Main Street.
                 </p>
 
-                <x-button url="{{ route('application') }}" text="Apply Now" classes="hover:!text-giit" class="justify-start !text-left" />
+                <x-button url="{{ route('application') }}" text="Apply Now" classes="hover:!text-giit" class="justify-start  font-notomedium !text-left" />
             </div>
         </div>
         <div style="background-image: url({{ asset('images/bg/global.jpg') }})"
@@ -206,6 +210,7 @@
     @include('partials.stories')
 
     @include('partials.director')
+   @include('partials.fan-fact')
 
     @include('partials.news')
 

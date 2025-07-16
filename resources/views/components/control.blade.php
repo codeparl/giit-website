@@ -11,22 +11,22 @@
     @switch($data['type'])
         @case('text')
         @case('email')
-            <x-text-input :required="$required" x-model="form.{{ $data['name'] }}" :placeholder="$data['placeholder']" :name="$data['name']"
+            <x-text-input id="{{ $data['name'] }}" :required="$required" x-model="form.{{ $data['name'] }}" :placeholder="$data['placeholder']" :name="$data['name']"
                 :type="$data['type']" />
         @break
 
         @case('number')
-            <x-text-input :required="$required" x-model="form.{{ $data['name'] }}" :placeholder="$data['placeholder']" :name="$data['name']"
+            <x-text-input id="{{ $data['name'] }}" :required="$required" x-model="form.{{ $data['name'] }}" :placeholder="$data['placeholder']" :name="$data['name']"
                 :type="$data['type']" max="{{ $data['max'] ?? 100000000 }}"  min="{{ $data['min'] ?? 1 }}" />
         @break
 
         @case('tel')
-            <x-text-input :required="$required" x-model="form.{{ $data['name'] }}" :placeholder="$data['placeholder']" :name="$data['name']"
+            <x-text-input id="{{ $data['name'] }}" :required="$required" x-model="form.{{ $data['name'] }}" :placeholder="$data['placeholder']" :name="$data['name']"
                 :type="$data['type']" />
         @break
 
         @case('date')
-            <x-text-input :required="$required" x-model="form.{{ $data['name'] }}" :placeholder="$data['placeholder'] ?? ''" :name="$data['name']"
+            <x-text-input id="{{ $data['name'] }}" :required="$required" x-model="form.{{ $data['name'] }}" :placeholder="$data['placeholder'] ?? ''" :name="$data['name']"
                 :type="$data['type']" />
         @break
 
@@ -34,7 +34,7 @@
             @if (isset($data['editor']) && $data['editor'])
                 <x-controls.quill-editor :data="$data" />
             @else
-                <textarea @required($required) class="rounded-md" x-model="form.{{ $data['name'] }}" name="{{ $data['name'] }}"
+                <textarea id="{{ $data['name'] }}" @required($required) class="rounded-md" x-model="form.{{ $data['name'] }}" name="{{ $data['name'] }}"
                     placeholder="{{ $data['placeholder'] }}" rows="{{ $data['rows'] ?? 3 }}"></textarea>
             @endif
         @break
@@ -81,7 +81,7 @@
 
         @case('checkbox')
             <div class="ui checkbox big ">
-                <x-text-input :required="$required" type="checkbox"
+                <x-text-input id="{{ $data['name'] }}" :required="$required" type="checkbox"
                                     x-model="form.{{ $data['name'] }}" name="{{ $data['name'] }}" />
                 <label class="">{{ $data['text'] ?? $data['label']  }}</label>
             </div>
@@ -109,7 +109,7 @@
                     $data['options'] = $options[$data['name']] ?? [];
                 }
             @endphp
-            <select x-model="form.{{ $data['name'] }}" name="{{ $data['name'] }}" placeholder="{{ $data['placeholder'] }}"
+            <select x-model="form.{{ $data['name'] }}" id="{{ $data['name'] }}" name="{{ $data['name'] }}" placeholder="{{ $data['placeholder'] }}"
                 class="class' => 'border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                 <option value="" disabled selected> Choose</option>
                 @foreach ($data['options'] as $name => $value)

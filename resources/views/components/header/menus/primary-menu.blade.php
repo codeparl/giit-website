@@ -7,7 +7,7 @@
                 @if (isset($items['sub']))
                 @click.prevent="open = ! open"
                 @endif
-                class=" block relative uppercase p-2 lg:p-0 border-b border-dotted border-giit-800 lg:border-0 lg:py-[10px] xl:py-[32px] font-notomedium lg:text-sm xxl:text-base " href="{{ route($items['name']) }}">{{ $items['label'] }}
+                class=" block relative uppercase p-2 lg:p-0 border-b border-dotted border-giit-800 lg:border-0 lg:py-[10px] xl:py-[32px] font-notomedium  xxl:text-sm " href="{{ route($items['name']) }}">{{ $items['label'] }}
                 @isset($items['sub'])
                 <span class="inline-block pl-1"> <i class="fas fa-angle-down    "></i> </span>
                 @endisset

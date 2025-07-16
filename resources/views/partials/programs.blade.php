@@ -1,5 +1,5 @@
 <div>
-<div class=" w-full mt-5  mx-auto text-center z-[1] ">
+<div class=" w-full !mt-10  mx-auto text-center z-[1] ">
     <h1 class="heading text-lg md:text-3xl font-notobold flex justify-center items-center wow fadeInUp  mb-6  text-giit">
         <span> Explore our programs </span>
     </h1>

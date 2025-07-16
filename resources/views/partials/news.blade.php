@@ -1,4 +1,4 @@
-<div class="p-0 bg-giit/35 relative">
+<div class="p-0 bg-giit/10 relative">
     <div class="text-giit w-full pt-20 mx-auto  my-0 text-center relative ">
         <h6 class=" font-notolight uppercase wow fadeInUp text-lg lg:text-3xl">Featured News</h6>
         <h2 class="heading  font-notobold text-3xl lg:text-5xl wow fadeInUp">What’s Happening at

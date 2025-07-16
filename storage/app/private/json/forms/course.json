@@ -43,9 +43,17 @@
         {
             "name": "level",
             "type": "select",
-            "options": ["Short course", "Certificate", "Diploma"],
+            "options": ["Short course", "Certificate", "Diploma","Career Program","Short Course Program"],
             "label": "Level",
             "placeholder": "Select course level",
+            "required": true
+        },
+        {
+            "name": "menu_group",
+            "type": "select",
+            "options": ["Career Programs","Short Course Programs"],
+            "label": "Menu Group",
+            "placeholder": "Choose Group",
             "required": true
         },
         {
