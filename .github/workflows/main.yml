@@ -18,5 +18,5 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp  # Explicitly set protocol
-          log-level: debug  # Enable verbose logging
+          log-level: verbose  # Enable verbose logging
           dangerous-clean-slate: true
