@@ -7,7 +7,12 @@ jobs:
     steps:
     - name: 🚚 Get Latest Code
       uses: actions/checkout@v3
-
+    - name: Add SSH Key
+      run: |
+        mkdir -p ~/.ssh
+        echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_rsa
+        chmod 600 ~/.ssh/id_rsa
+        ssh-keygen -lf ~/.ssh/id_rsa
     - name: 📂 Sync Files
       uses: SamKirkland/web-deploy@v1
       with:
@@ -17,10 +22,4 @@ jobs:
         private-ssh-key: ${{ secrets.SSH_KEY }}
         ssh-port: 4242
         destination-path: ~/website/
-    - name: Add SSH Key
-      run: |
-        mkdir -p ~/.ssh
-        echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_rsa
-        chmod 600 ~/.ssh/id_rsa
-        # Verify key
-        ssh-keygen -lf ~/.ssh/id_rsa
+
