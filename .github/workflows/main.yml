@@ -17,4 +17,10 @@ jobs:
         private-ssh-key: ${{ secrets.SSH_KEY }}
         ssh-port: 4242
         destination-path: ~/website/
-
+    - name: Add SSH Key
+      run: |
+        mkdir -p ~/.ssh
+        echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_rsa
+        chmod 600 ~/.ssh/id_rsa
+        # Verify key
+        ssh-keygen -lf ~/.ssh/id_rsa
