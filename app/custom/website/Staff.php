@@ -40,8 +40,12 @@ class Staff extends ModelManager
         $photoPath = null;
         if ($request->hasFile('photo')) {
             $photoPath = storeImage($request, 'photo', true, 'assets/images/Staff');
-            if ($request->has('id') && $StaffPost->photo)
-                File::delete(storage_path('app/public/' . $StaffPost->photo));
+            if ($request->has('id') && $StaffPost->photo) {
+                $filePath = storage_path('app/public/' . $StaffPost->photo);
+                if (file_exists($filePath)) {
+                    File::delete($filePath);
+                }
+            }
         }
 
         // Store the StaffPost

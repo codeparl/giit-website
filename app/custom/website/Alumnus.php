@@ -33,8 +33,12 @@ class Alumnus extends ModelManager
         $imagePath = null;
         if ($request->hasFile('image')) {
             $imagePath = storeImage($request, 'image', true, 'assets/images/alumni');
-            if ($request->has('id') && $AlumnusPost->image)
-                File::delete(storage_path('app/public/' . $AlumnusPost->image));
+            if ($request->has('id') && $AlumnusPost->image) {
+                $filePath = storage_path('app/public/' . $AlumnusPost->image);
+                if (file_exists($filePath)) {
+                    File::delete($filePath);
+                }
+            }
         }
 
         // Store the AlumnusPost

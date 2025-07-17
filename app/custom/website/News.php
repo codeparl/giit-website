@@ -42,8 +42,12 @@ class News extends ModelManager
     $imagePath = null;
     if ($request->hasFile('image')) {
         $imagePath = storeImage($request,'image',true,'assets/images/news');
-        if($request->has('id') && $newsItem->image)
-            File::delete(storage_path('app/public/'.$newsItem->image));
+        if($request->has('id') && $newsItem->image) {
+            $filePath = storage_path('app/public/'.$newsItem->image);
+            if (file_exists($filePath)) {
+                File::delete($filePath);
+            }
+        }
     }
 
     $newsItem->title = $validated['title'];

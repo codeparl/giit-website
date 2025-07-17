@@ -34,8 +34,12 @@ class Post extends ModelManager
         $imagePath = null;
         if ($request->hasFile('image')) {
             $imagePath = storeImage($request, 'image', true, 'assets/images/PostItems');
-            if ($request->has('id') && $PostItem->image)
-                File::delete(storage_path('app/public/' . $PostItem->image));
+            if ($request->has('id') && $PostItem->image) {
+                $filePath = storage_path('app/public/' . $PostItem->image);
+                if (file_exists($filePath)) {
+                    File::delete($filePath);
+                }
+            }
         }
 
         // Store the PostItem
