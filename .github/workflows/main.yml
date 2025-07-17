@@ -15,6 +15,6 @@ jobs:
         target-server: ${{ secrets.SERVER }}
         remote-user: ${{ secrets.USER_NAME }}
         private-ssh-key: ${{ secrets.SSH_KEY }}
-        ssh-port: 2222
+        ssh-port: 4242
         destination-path: ~/website/
 
