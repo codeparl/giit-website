@@ -1317,7 +1317,24 @@ if (!function_exists('create_symbolic_links')) :
     }
 endif;
 
-function executeCommand($type, $path)
+function executeCommand($name, $path)
+{
+    switch ($name):
+        case 'public':
+            $cmd = 'ln -s ' . public_path($path);
+            break;
+        case 'storage':
+            $cmd = 'ln -s ' . storage_path('app/' . $path);
+            break;
+
+    endswitch;
+
+    $cmd .= ' ' . $_SERVER['DOCUMENT_ROOT'] . '/';
+    $process = Process::fromShellCommandline($cmd);
+    $process->run();
+}
+
+function executeCommand2($type, $path)
 {
     try {
         $path = rtrim($path, '/');
