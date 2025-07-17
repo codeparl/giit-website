@@ -70,13 +70,7 @@
                         "route": "/career-courses",
                         "action": "page",
                         "menu": {
-                            "1": {
-                                "label": "Software Engineering",
-                                "name": "menu.primary.career.SoftwareEngineering",
-                                "route": "/career-courses/{title?}",
-                                "action": "page",
-                                "url": "/career-courses/software-engineering?id=3"
-                            },
+
                             "2": {
                                 "label": "Fashion & Design",
                                 "name": "menu.primary.career.FashionAndDesign",
