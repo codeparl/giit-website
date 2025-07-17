@@ -866,7 +866,7 @@ if (!function_exists('storeImage')) :
             $path  = $request->file($file)->storeAs($path, $fileName, 'public');
             optimizeThis($path); //optimize the stored image
             if ($thumbnail != null && $path != null) {
-                saveThumbnailImage($filepath, $thumbnail);
+               // saveThumbnailImage($filepath, $thumbnail);
             }
             return  $path;
         }
@@ -876,7 +876,7 @@ endif;
 
 function optimizeThis($path)
 {
-    app(Spatie\ImageOptimizer\OptimizerChain::class)->optimize($path);
+   // app(Spatie\ImageOptimizer\OptimizerChain::class)->optimize($path);
 }
 
 
