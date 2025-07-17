@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             UsersTableSeeder::class,
+             DepartmentsTableSeeder::class,
             StoriesTableSeeder::class,
             StaffTableSeeder::class,
             ProductsTableSeeder::class,
@@ -25,7 +26,6 @@ class DatabaseSeeder extends Seeder
             GuildMembersTableSeeder::class,
             GalleriesTableSeeder::class,
             FacilitiesTableSeeder::class,
-            DepartmentsTableSeeder::class,
             AlumniTableSeeder::class,
             CoursesTableSeeder::class,
             EventItemsTableSeeder::class,
