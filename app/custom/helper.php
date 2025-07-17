@@ -1269,49 +1269,93 @@ endif;
 if (!function_exists('create_symbolic_links')) :
     function create_symbolic_links()
     {
-        $paths  =  loadJson('symbolic');
-        foreach ($paths as $name => $pathItems):
-            if (config('app.env') == 'local') {
-                //write code to create symbolic links
-                foreach ($pathItems as $key => $path) {
-                    //check if the path exists
-                    if (File::exists(storage_path('app/public/' . $path))) {
-                        //check if the symlink already exists
-                        if (File::exists(public_path('/' . $path))) {
-                            File::delete(public_path('/' . $path));
+        $paths = loadJson('symbolic');
+
+        foreach ($paths['public'] as $path) {
+            try {
+                if (config('app.env') == 'local') {
+                    // Local environment handling
+                    $targetPath = storage_path('app/public' . $path);
+                    $linkPath = public_path($path);
+
+                    // Clean path by removing trailing slashes
+                    $path = rtrim($path, '/');
+
+                    // Remove existing link/file if it exists
+                    if (File::exists($linkPath)) {
+                        if (is_link($linkPath)) {
+                            unlink($linkPath);
+                        } elseif (is_dir($linkPath)) {
+                            File::deleteDirectory($linkPath);
+                        } else {
+                            File::delete($linkPath);
                         }
-                    } else {
-                        //create the directory if it does not exist
-                        File::makeDirectory(storage_path('app/public/' . $path), 0755, true);
                     }
-                    //create the symbolic link
-                    symlink(
-                        storage_path('app/public/' . $path),
-                        public_path('/' . $path)
-                    );
+
+                    // Ensure target directory exists in storage
+                    if (!File::exists($targetPath)) {
+                        File::ensureDirectoryExists($targetPath, 0755, true);
+                    }
+
+                    // Create the symlink (relative path works better across environments)
+                    $relativeTarget = '../storage/app/public' . $path;
+                    symlink($relativeTarget, $linkPath);
+
+                } else {
+                    // Production environment handling
+                    executeCommand('public', $path);
                 }
-            } else {
-                foreach ($paths as $path)
-                    executeCommand($name, $path);
+
+            } catch (\Exception $e) {
+                logger()->error("Failed to create public symlink for {$path}: " . $e->getMessage());
+                continue;
             }
-        endforeach;
+        }
     }
 endif;
-function executeCommand($name, $path)
+
+function executeCommand($type, $path)
 {
-    switch ($name):
-        case 'public':
-            $cmd = 'ln -s ' . public_path($path);
-            break;
-        case 'storage':
-            $cmd = 'ln -s ' . storage_path('app/' . $path);
-            break;
+    try {
+        $path = rtrim($path, '/');
+        $documentRoot = rtrim($_SERVER['DOCUMENT_ROOT'], '/');
 
-    endswitch;
+        $target = $documentRoot . '/../storage/app/public' . $path;
+        $link = $documentRoot . $path;
 
-    $cmd .= ' ' . $_SERVER['DOCUMENT_ROOT'] . '/';
-    $process = Process::fromShellCommandline($cmd);
-    $process->run();
+        // Remove existing link if it exists
+        if (file_exists($link)) {
+            if (is_link($link)) {
+                unlink($link);
+            } else {
+                // For safety, we won't automatically delete non-link files in production
+                throw new \RuntimeException("Target path {$link} exists and is not a symlink");
+            }
+        }
+
+        // Create parent directory for the link if needed
+        if (!File::exists(dirname($link))) {
+            File::makeDirectory(dirname($link), 0755, true);
+        }
+
+        // Use relative path for better portability
+        $relativeTarget = '../storage/app/public' . $path;
+
+        // Execute the command
+        $cmd = "ln -snf " . escapeshellarg($relativeTarget) . " " . escapeshellarg($link);
+        $process = Process::fromShellCommandline($cmd);
+        $process->run();
+
+        if (!$process->isSuccessful()) {
+            throw new \RuntimeException("Symlink command failed: " . $process->getErrorOutput());
+        }
+
+        return true;
+
+    } catch (\Exception $e) {
+        logger()->error("Failed to execute {$type} symlink command for {$path}: " . $e->getMessage());
+        throw $e;
+    }
 }
 
 if (!function_exists('fileExists')) :
