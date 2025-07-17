@@ -1273,15 +1273,19 @@ if (!function_exists('create_symbolic_links')) :
 
         foreach ($paths['public'] as $path) {
             try {
+                $path = rtrim($path, '/');
+
                 if (config('app.env') == 'local') {
                     // Local environment handling
                     $targetPath = storage_path('app/public' . $path);
                     $linkPath = public_path($path);
 
-                    // Clean path by removing trailing slashes
-                    $path = rtrim($path, '/');
+                    // Ensure target directory exists in storage
+                    if (!File::exists($targetPath)) {
+                        File::makeDirectory($targetPath, 0755, true);
+                    }
 
-                    // Remove existing link/file if it exists
+                    // Remove existing link/file/directory if it exists
                     if (File::exists($linkPath)) {
                         if (is_link($linkPath)) {
                             unlink($linkPath);
@@ -1292,14 +1296,13 @@ if (!function_exists('create_symbolic_links')) :
                         }
                     }
 
-                    // Ensure target directory exists in storage
-                    if (!File::exists($targetPath)) {
-                        File::ensureDirectoryExists($targetPath, 0755, true);
+                    // Create parent directory for the symlink if needed
+                    if (!File::exists(dirname($linkPath))) {
+                        File::makeDirectory(dirname($linkPath), 0755, true);
                     }
 
-                    // Create the symlink (relative path works better across environments)
-                    $relativeTarget = '../storage/app/public' . $path;
-                    symlink($relativeTarget, $linkPath);
+                    // Create the directory symlink
+                    symlink($targetPath, $linkPath);
 
                 } else {
                     // Production environment handling
@@ -1323,26 +1326,29 @@ function executeCommand($type, $path)
         $target = $documentRoot . '/../storage/app/public' . $path;
         $link = $documentRoot . $path;
 
+        // Ensure target is a directory
+        if (!is_dir($target)) {
+            File::makeDirectory($target, 0755, true);
+        }
+
         // Remove existing link if it exists
         if (file_exists($link)) {
             if (is_link($link)) {
                 unlink($link);
+            } elseif (is_dir($link)) {
+                File::deleteDirectory($link);
             } else {
-                // For safety, we won't automatically delete non-link files in production
-                throw new \RuntimeException("Target path {$link} exists and is not a symlink");
+                File::delete($link);
             }
         }
 
-        // Create parent directory for the link if needed
+        // Create parent directory for the symlink if needed
         if (!File::exists(dirname($link))) {
             File::makeDirectory(dirname($link), 0755, true);
         }
 
-        // Use relative path for better portability
-        $relativeTarget = '../storage/app/public' . $path;
-
-        // Execute the command
-        $cmd = "ln -snf " . escapeshellarg($relativeTarget) . " " . escapeshellarg($link);
+        // Create the directory symlink
+        $cmd = "ln -sfn " . escapeshellarg($target) . " " . escapeshellarg($link);
         $process = Process::fromShellCommandline($cmd);
         $process->run();
 
