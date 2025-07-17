@@ -22,7 +22,6 @@
     <link rel="stylesheet" href="js/semantic/semantic.min.css">
     <script src="js/jquery.js"></script>
     <script src="js/semantic/semantic.min.js"></script>
-    @vite(['resources/css/editor.css'])
     <link rel="stylesheet" href="{{ asset('js/quill.css') }}">
     <link rel="stylesheet" href="{{ asset('js/quill-better-table.css') }}">
 <script src="{{ asset('js/quill.js') }}"></script>
