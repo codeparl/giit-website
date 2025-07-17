@@ -1,25 +1,20 @@
-on: push
-name: Publish Website
+name: Deploy python Project on push
+on:
+  push:
+    branches:
+      - main
 jobs:
   web-deploy:
-    name: 🚀 Deploy Website Every Commit
+    name: Deploy
     runs-on: ubuntu-latest
     steps:
-    - name: 🚚 Get Latest Code
-      uses: actions/checkout@v3
-    - name: Add SSH Key
-      run: |
-        mkdir -p ~/.ssh
-        echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_rsa
-        chmod 600 ~/.ssh/id_rsa
-        ssh-keygen -lf ~/.ssh/id_rsa
-    - name: 📂 Sync Files
-      uses: SamKirkland/web-deploy@v1
-      with:
-        source-path: ./website/ # Specify the local folder to deploy
-        target-server: ${{ secrets.SERVER }}
-        remote-user: ${{ secrets.USER_NAME }}
-        private-ssh-key: ${{ secrets.SSH_KEY }}
-        ssh-port: 4242
-        destination-path: ~/website/
+      - name: Get the latest code
+        uses: actions/checkout@v4
+
+      - name: 📂 Sync files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          username: ${{ secrets.FTP_USER }}
+          server: ${{ secrets.FTP_SERVER }}
+          password: ${{ secrets.FTP_PASSWORD }}
 
