@@ -18,7 +18,7 @@
     @stack('admin.head.styles')
     @stack('admin.head.styles.general')
 
-    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/custom.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="js/semantic/semantic.min.css">
     <script src="js/jquery.js"></script>
     <script src="js/semantic/semantic.min.js"></script>
