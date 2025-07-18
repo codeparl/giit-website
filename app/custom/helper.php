@@ -856,18 +856,11 @@ if (!function_exists('storeImage')) :
             $fileName .= '.' . strtolower($request->file($file)->getClientOriginalExtension());
 
             $filepath  = $path . $fileName;
-
-            //when updating assets, first delete the old asset
-            //and store a new one
-            //$img = Image::make($request->file('photo')->getRealPath());
             if (Storage::exists(storage_path('app/public/' . $filepath))) {
                 Storage::delete(storage_path('app/public/' . $filepath));
             }
             $path  = $request->file($file)->storeAs($path, $fileName, 'public');
-            optimizeThis($path); //optimize the stored image
-            if ($thumbnail != null && $path != null) {
-               // saveThumbnailImage($filepath, $thumbnail);
-            }
+
             return  $path;
         }
         return null;
@@ -1269,51 +1262,23 @@ endif;
 if (!function_exists('create_symbolic_links')) :
     function create_symbolic_links()
     {
-        $paths = loadJson('symbolic');
+        $paths  =  loadJson('symbolic');
+        foreach ($paths as $name => $paths):
+            if (config('app.env') == 'local') {
+                //   if(File::exists(public_path('/'.$path)) ==  false){
 
-        foreach ($paths['public'] as $path) {
-            try {
-                $path = rtrim($path, '/');
+                //     symlink(
+                //         storage_path('app/public/' . $path),
+                //         public_path('/'.$path)
+                //     );
+                //   }
 
-                if (config('app.env') == 'local') {
-                    // Local environment handling
-                    $targetPath = storage_path('app/public' . $path);
-                    $linkPath = public_path($path);
 
-                    // Ensure target directory exists in storage
-                    if (!File::exists($targetPath)) {
-                        File::makeDirectory($targetPath, 0755, true);
-                    }
-
-                    // Remove existing link/file/directory if it exists
-                    if (File::exists($linkPath)) {
-                        if (is_link($linkPath)) {
-                            unlink($linkPath);
-                        } elseif (is_dir($linkPath)) {
-                            File::deleteDirectory($linkPath);
-                        } else {
-                            File::delete($linkPath);
-                        }
-                    }
-
-                    // Create parent directory for the symlink if needed
-                    if (!File::exists(dirname($linkPath))) {
-                        File::makeDirectory(dirname($linkPath), 0755, true);
-                    }
-
-                    // Create the directory symlink
-                    symlink($targetPath, $linkPath);
-
-                } else {
-                    // Production environment handling
-                    executeCommand('public', $path);
-                }
-
-            } catch (\Exception $e) {
-                logger()->error("Failed to create public symlink for {$path}: " . $e->getMessage());
-                continue;
+            } else {
+                foreach ($paths as $path)
+                    executeCommand($name, $path);
             }
-        }
+        endforeach;
     }
 endif;
 
