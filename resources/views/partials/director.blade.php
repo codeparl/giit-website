@@ -1,5 +1,5 @@
 <div
-    class=" flex justify-between md:mt-[100px] flex-wrap items-center lg:p-[50px] before:z-[1]  lg:mb-[100px] mb-[100px] before:bg-white before:w-full before:lg:w-[12.5%] before:md:h-[150px] lg:before:h-[100%] before:left-auto before:right-0 relative bg-gray-800 before:absolute before:top-0 ">
+    class=" flex justify-between md:mt-[100px] flex-wrap items-center lg:p-[50px] before:z-[1]  lg:mb-[100px]  before:bg-white before:w-full before:lg:w-[12.5%] before:md:h-[150px] lg:before:h-[100%] before:left-auto before:right-0 relative bg-gray-800 before:absolute before:top-0 ">
 
     <div class=" relative w-full  md:mt-[20%] py-3 lg:mt-0 lg:py-0 overflow-hidden lg:w-[calc(50%_-_40px)]">
         <div class=" text-white w-full text-left md:text-center px-4 md:px-0 mx-auto ">
