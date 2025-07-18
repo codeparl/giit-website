@@ -2,7 +2,8 @@
     "marquee":"Admission for setptember intake open, next semester starts 1st November 2025",
     "page":{
         "default_image":"bg/books.jpg"
-    }
+    },
+    "theme":"#8B4389"
 
 
 }

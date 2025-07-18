@@ -77,16 +77,15 @@
                         style="background-image: url({{ asset('images/' . $slide['image']) }})">
                     </div>
 
-                    <div style="background-image: url({{ asset('images/temple.svg') }})"
-                        class="w-full  shadow-[-10px_0_20px_#481a568b]
-
-                    z-0 before:w-full before:bg-giit-600 before:opacity-90  lg:before:block
+                    <div class="w-full shadow-[-10px_0_20px_#481a568b]
+                    z-0 before:w-full  before:hidden  before:bg-giit-600 before:opacity-90  lg:before:block
                     before:absolute before:top-0 before:bottom-0
                     absolute h-full lg:h-auto lg:relative lg:w-[50%] px-3 bg-black/50 lg:bg-giit-600 text-white flex flex-col space-y-10 items-center justify-center
 
-                    after:absolute after:w-full after:h-full after:bottom-0  after:z-[1]
+                    after:absolute after:w-full after:hidden lg:after:block after:h-full after:bottom-0  after:z-[1]
                    after:bg-gradient-to-b after:from-[#73298a] after:to-[#481a5661]
                     ">
+                    <div    class="absolute hidden opacity-20 lg:block bottom-0 top-0 w-full h-full" style="background-image: url({{ asset('images/temple.svg') }})"></div>
                         <div class="z-[2] ">
 
 
@@ -133,14 +132,14 @@
         before:absolute before:bg-giit-orange/5 h-full before:z-[1] before:w-full before:top-0 before:h-full   before:bottom-0
          ">
         <div
-            class="md:pt-[100px] pb-[50px] z-[1] flex flex-col sm:px-7 px-3 lg:px-0 items-start lg:items-center justify-center relative  text-left lg:text-center mx-auto w-full lg:w-[75%] xxl:w-[50%]">
-            <h2 class="text-2xl shadow-inner font-notobold py-7 text-giit uppercase lg:text-6xl">Who we are</h2>
+            class="md:pt-[100px] text-center pb-[50px] z-[1] flex flex-col sm:px-7 px-3 lg:px-0 items-start lg:items-center justify-center relative  md:text-left lg:text-center mx-auto w-full lg:w-[75%] xxl:w-[50%]">
+            <h2 class="text-2xl w-full text-center md:text-left shadow-inner font-notobold py-7 text-giit uppercase lg:text-6xl">Who we are</h2>
             <p class="font-notolight lg:px-3 text-lg lg:text-xl leading-9">
                 Gi-IT is a leading talent development institution, building skilled manpower pool for national and
                 global industry requirements. Gi-IT is among Kampala’s leading talent development companies offering
                 learning solutions to individuals, enterprises and institutions across the nation.
             </p>
-            <x-button text="Find out more" classes="  !border-giit !bg-giit  hover:!bg-giit cliped !text-white" />
+            <x-button text="Find out more" class="text-center md:text-left " classes=" !border-giit !bg-giit  hover:!bg-giit cliped !text-white" />
         </div>
     </div>
 

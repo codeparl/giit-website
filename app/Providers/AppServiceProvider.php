@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\custom\OpenGraph;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
@@ -29,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
         view()->composer(['layouts.header', 'layouts.footer'], function ($view) {
             $view->with('menu', loadJson('menu'));
         });
+        view()->share('og', new OpenGraph());
 
         //share site data stored in json to all views
         View::share('siteData', loadJson('data'));
