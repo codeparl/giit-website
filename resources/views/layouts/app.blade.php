@@ -102,8 +102,7 @@
     @stack('scripts')
 
 <a href="https://wa.me/{{ __('school.whatsApp') }}" class="whatsapp-btn top-[90%] md:top-[70%]" target="_blank">
-        {{-- <img src="{{ asset('images/WhatsApp.svg') }}"
-         alt="WhatsApp Logo"> --}}
+
          <i class="fab fa-whatsapp fa-lg px-2  "></i>
         Chat with Us
     </a>
