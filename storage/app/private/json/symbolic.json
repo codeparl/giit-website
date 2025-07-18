@@ -1,5 +1,5 @@
 {
     "public":["/build"],
-    "storage":[ "/assets"]
+    "storage":[ "public/assets"]
 }
 
