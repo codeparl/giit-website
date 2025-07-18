@@ -20,9 +20,9 @@
             class="w-full bg-cover rounded-t-lg bg-center h-[250px] border-b-[5px] border-giit"
             >
             </div>
-            <div class="py-5 px-3 text-left">
+            <div class="py-5 px-3 text-center w-full md:text-left">
               <h2 class="heading text-lg">{{$course['title']}}</h2>
-              <p class="text-justify">{{$course['text']}}</p>
+              <p class=" text-center md:text-left">{{$course['text']}}</p>
             </div>
             <div>
                 <x-button url="{{ route($course['name']) }}" classes="!bg-giit hover:!text-giit hover:!bg-transparent text-white border-0" />

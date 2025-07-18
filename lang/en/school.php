@@ -3,6 +3,7 @@ return [
 
     "name" => "School Website Project",
     "start" => 1994,
+    "whatsApp"=>"25672516354",
     "scroll" => 'Welcome to School Website Project, 2024 applications are now open!',
     "contacts" => [
         "phone" => "<div class='uppercase font-notoligter'>Telephone</div>(256) 702|772 516 354",

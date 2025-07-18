@@ -3,7 +3,7 @@
         color:#8B4389 !important;
      }
 </style>
-<section class="w-full my-20">
+<section class="w-full my-20 px-3 sm:p-0">
 
     <div class="w-full lg:w-[80%] mx-auto">
 

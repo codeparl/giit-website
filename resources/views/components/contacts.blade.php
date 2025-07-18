@@ -10,7 +10,7 @@
                     class="fas fa-{{$icon}}  "></i></span>
             @endif
 
-            <span class="inline-block ml-2 text-badge1">{!! $contact !!}</span>
+            <span class="inline-block ml-2 text-white/75">{!! $contact !!}</span>
         </span>
 
         @else

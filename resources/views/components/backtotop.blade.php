@@ -1,4 +1,4 @@
-<a href="#site_header" id="back-to-top" class="fixed z-[999] bottom-[5px] right-[5px] block bg-orange-500 p-4   text-white "
+<a href="#section_1" id="back-to-top" class="fixed hidden opacity-0 md:opacity-100 md:block z-[999] bottom-[5px] right-[5px]  bg-orange-500 p-4   text-white "
     role="button">
     <i class="fas fa-chevron-up"></i>
 </a>

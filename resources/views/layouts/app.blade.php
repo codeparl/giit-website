@@ -38,9 +38,41 @@
     @stack('head.styles.accordion')
     @stack('head.styles.calender')
 
+     <style>
+
+        .whatsapp-btn {
+            position: fixed;
+            z-index: 9999999999;
+            right: -50px;
+
+            transform: translateY(-50%) rotate(-90deg);
+            background-color: {{ $siteData['theme'] }};
+            color: white;
+            padding: 10px 15px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .whatsapp-btn:hover {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+            background-color: {{ $siteData['theme'] }};
+        }
+
+        .whatsapp-btn img {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+    </style>
 </head>
 
-<body class="font-sans antialiased overflow-y-auto">
+<body id="section_1" class="font-sans antialiased overflow-y-auto">
     @stack('head.js')
     @stack('head.js.slick')
 
@@ -49,7 +81,7 @@
 
         <!-- Page Heading -->
         @isset($header)
-            <header class="bg-white shadow">
+            <header id="site_header" class="bg-white shadow">
                 <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
                     {{ $header }}
                 </div>
@@ -69,7 +101,12 @@
     @stack('footer.js.owl')
     @stack('scripts')
 
-
+<a href="https://wa.me/{{ __('school.whatsApp') }}" class="whatsapp-btn top-[90%] md:top-[70%]" target="_blank">
+        {{-- <img src="{{ asset('images/WhatsApp.svg') }}"
+         alt="WhatsApp Logo"> --}}
+         <i class="fab fa-whatsapp fa-lg px-2  "></i>
+        Chat with Us
+    </a>
 
 </body>
 
