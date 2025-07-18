@@ -1,7 +1,7 @@
    <template x-if="successMessage">
             <div class="mb-4 p-4 text-green-800 bg-green-100 rounded-lg" x-text="successMessage"></div>
         </template>
-<form @submit.prevent="submitForm" class="space-y-4 p-4 bg-white rounded-lg border shadow-xl">
+<form @submit.prevent="submitForm" class="space-y-4 p-4 bg-white rounded-lg border md:shadow-xl">
             <h3 class="heading text-2xl p-2">Leave a message</h3>
             <div>
                 <label class="block text-sm font-medium text-gray-700">Name</label>
@@ -47,4 +47,4 @@
                 </button>
             </div>
         </form>
-        {{-- Alpine + Axios --}}
+

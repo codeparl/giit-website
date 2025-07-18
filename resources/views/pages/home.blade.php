@@ -132,14 +132,14 @@
         before:absolute before:bg-giit-orange/5 h-full before:z-[1] before:w-full before:top-0 before:h-full   before:bottom-0
          ">
         <div
-            class="md:pt-[100px] text-center pb-[50px] z-[1] flex flex-col sm:px-7 px-3 lg:px-0 items-start lg:items-center justify-center relative  md:text-left lg:text-center mx-auto w-full lg:w-[75%] xxl:w-[50%]">
-            <h2 class="text-2xl w-full text-center  shadow-inner font-notobold py-7 text-giit uppercase lg:text-6xl">Who we are</h2>
-            <p class="font-notolight   lg:px-3 text-lg lg:text-xl leading-10">
+            class="md:pt-[100px]  pb-[50px] z-[1] flex flex-col sm:px-7 px-3 lg:px-0 items-start lg:items-center lg:justify-center relative  text-left lg:text-center mx-auto w-full lg:w-[75%] xxl:w-[50%]">
+            <h2 class="text-2xl w-full lg:text-center  shadow-inner font-notobold py-7 text-giit uppercase lg:text-6xl">Who we are</h2>
+            <p class="font-notolight   lg:px-3 text-lg lg:text-xl leading-8">
                 Gi-IT is a leading talent development institution, building skilled manpower pool for national and
                 global industry requirements. Gi-IT is among Kampala’s leading talent development companies offering
                 learning solutions to individuals, enterprises and institutions across the nation.
             </p>
-            <x-button text="Find out more" class="text-center md:text-left " classes=" !border-giit !bg-giit  hover:!bg-giit cliped !text-white" />
+            <x-button text="Find out more" class="lg:text-center justify-start lg:justify-center " classes=" !border-giit  !bg-giit  hover:!bg-giit cliped !text-white" />
         </div>
     </div>
 
