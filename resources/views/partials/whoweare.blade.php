@@ -3,17 +3,17 @@
         <!-- Image Section -->
 
         <div
-            class="relative w-full lg:w-1/2 h-[550px]
-            before:content-[''] before:w-[85%] before:block before:absolute before:inset-0
-             before:z-0 before:border-[30px] before:border-giit
+            class="relative w-full lg:w-1/2 md:h-[550px]
+            before:content-[''] before:w-[85%] before:md:block before:absolute before:inset-0
+             before:z-0 before:border-[30px] before:hidden before:border-giit
         ">
 
 
             <!-- Image itself -->
             <div
-                class="relative w-[95%] bg-transparent flex h-[550px] flex-col items-center justify-center z-[1] -right-[50px]   rounded-xl overflow-hidden ">
+                class="relative w-full md:w-[95%] bg-transparent flex md:h-[550px] flex-col items-center justify-center z-[1] md:-right-[50px]   rounded-xl overflow-hidden ">
                 <img src="{{ asset('images/bg/ready2.jpg') }}" alt="Image"
-                    class="w-full h-auto object-cover rounded-sm block">
+                    class="w-full h-auto object-cover rounded-md block">
             </div>
         </div>
 

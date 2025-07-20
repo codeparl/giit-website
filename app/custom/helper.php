@@ -128,9 +128,9 @@ function updateSubMenu($config)
     $defaults = [
         'delete' => false,
         'name' => null,
-        'pl' => ['Programs', 'Career Programs'],
+        'pl' => ['Programs'],
         'route_base' => null,
-        'action' => null,
+        'action' => 'page',
         'id' => null,
         'old_name' => null,
         'name_prefix' => 'menu.',
@@ -148,11 +148,12 @@ function updateSubMenu($config)
             continue;
         }
 
+
         foreach ($item['sub']['menu'] as $k2 => &$subMenuItem) {
             if (($config['pl'][1] ?? '') !== $subMenuItem['label']) {
                 continue;
             }
-
+            $config['route_base'] = str_replace('/','',$subMenuItem['route']);
             $routeName = $subMenuItem['name'];
             $menuItems = &$subMenuItem['menu'];
 
@@ -177,16 +178,6 @@ function updateSubMenu($config)
             'json/menu.json',
             json_encode($menu, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT)
         );
-
-        try {
-            Artisan::call('route:clear');
-            if (App::environment('production')) {
-                Artisan::call('route:cache');
-            }
-                 registerMenuRoutes($menu);
-        } catch (\Exception $e) {
-            Log::error('Route cache clear failed: '.$e->getMessage());
-        }
     }
 
     return $modified;
@@ -194,14 +185,16 @@ function updateSubMenu($config)
 
  function createMenuItem($config, $routeName)
 {
+   $route= "/{$config['route_base']}/" .
+            Str::slug(strtr($config['name'], $config['slug_replace'])) .
+            '?id=' . $config['id'] . $config['url_suffix'];
     return [
         "label" => $config['name'],
         "name" => $routeName . '.' . Str::studly(strtr($config['name'], $config['slug_replace'])),
-        'route' => "/{$config['route_base']}/{title?}",
+        'route' =>'/'. $config['route_base'].'/{title?}',
+        'dynamic'=>true,
         'action' => $config['action'],
-        'url' => "/{$config['route_base']}/" .
-            Str::slug(strtr($config['name'], $config['slug_replace'])) .
-            '?id=' . $config['id'] . $config['url_suffix']
+        'url' => $route
     ];
 }
 

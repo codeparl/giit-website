@@ -43,7 +43,7 @@
         {
             "name": "level",
             "type": "select",
-            "options": ["Short course", "Certificate", "Diploma","Career Program","Short Course Program"],
+            "options": ["Short course", "Certificate", "Diploma"],
             "label": "Level",
             "placeholder": "Select course level",
             "required": true

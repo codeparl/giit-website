@@ -30,7 +30,7 @@
     @stack('head.styles.slick')
 
 
-    {{-- <link rel="stylesheet" href="js/semantic/semantic.min.css"> --}}
+    <link rel="stylesheet" href="js/semantic/semantic.min.css"> 
     @stack('head.styles.owl')
     @stack('head.styles.general')
     @vite(['resources/css/app.css', 'resources/js/app.js'])

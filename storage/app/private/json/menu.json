@@ -65,69 +65,52 @@
                         ]
                     },
                     {
-                        "label": "Career  Programs",
+                        "label": "Career Programs",
                         "name": "menu.primary.career",
                         "route": "/career-courses",
-                        "action": "page",
+                        "action": "courses",
                         "menu": {
-
-                            "2": {
+                            "5": {
+                                "label": "Software Engineering",
+                                "name": "menu.primary.career.SoftwareEngineering",
+                                "route": "/career-courses/{title?}",
+                                "dynamic": true,
+                                "action": "courses",
+                                "url": "/career-courses/software-engineering?id=3"
+                            },
+                            "6": {
                                 "label": "Fashion & Design",
                                 "name": "menu.primary.career.FashionAndDesign",
                                 "route": "/career-courses/{title?}",
-                                "action": "page",
+                                "dynamic": true,
+                                "action": "courses",
                                 "url": "/career-courses/fashion-and-design?id=2"
                             }
+
                         }
                     },
                     {
                         "label": "Short Course Programs",
                         "name": "menu.primary.shortcourse",
-                        "route": "/short-course",
-                        "action": "page",
+                        "route": "/short-courses",
+                        "action": "short_courses",
                         "menu": [
                             {
-                                "label": "Computer Applications (6 weeks)",
-                                "name": "menu.primary.shortcourse",
-                                "route": "/short-course#Computer_Applications",
-                                "action": "page"
+                                "label": "BUSINESS Administration",
+                                "name": "menu.primary.shortcourse.BUSINESSAdministration",
+                                "route": "/short-courses/{title?}",
+                                "dynamic": true,
+                                "action": "courses",
+                                "url": "/short-courses/business-administration?id=4"
                             },
-                            {
-                                "label": "Database Design (12 weeks)",
-                                "name": "menu.primary.shortcourse",
-                                "route": "/short-course",
-                                "action": "page"
-                            },
-                            {
-                                "label": "CISCO Networking (12 weeks)",
-                                "name": "menu.primary.shortcourse",
-                                "route": "/short-course",
-                                "action": "page"
-                            },
-                            {
-                                "label": "IT Essentials (6 weeks)",
-                                "name": "menu.primary.shortcourse",
-                                "route": "/short-course",
-                                "action": "page"
-                            },
-                            {
-                                "label": "Web Design (8 weeks)",
-                                "name": "menu.primary.shortcourse",
-                                "route": "/short-course",
-                                "action": "page"
-                            },
-                            {
-                                "label": "Graphic Design (6 weeks)",
-                                "name": "menu.primary.shortcourse",
-                                "route": "/short-course",
-                                "action": "page"
-                            },
-                            {
-                                "label": "Networking & System Admin",
-                                "name": "menu.primary.shortcourse",
-                                "route": "/short-course",
-                                "action": "page"
+                            {  "label": "Computer labrary",
+                                "name": "menu.primary.shortcourse.ComputerLabrary",
+                                "route": "/short-courses/{title?}",
+                                "dynamic": true,
+                                "action": "short_courses",
+                                "url": "/short-courses/computer-labrary?id=8"
                             }
+
                         ]
                     }
                 ]

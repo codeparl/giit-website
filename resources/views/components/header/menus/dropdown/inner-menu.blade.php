@@ -4,7 +4,7 @@
 <ul class="relative">
     @foreach ($menu['menu'] as $sub)
     <li class="py-0">
-     <a class="text-giit-800 hover:underline" href="{{ route($sub['name']) }}">{{ $sub['label'] }}</a>
+     <a class="text-giit-800 hover:underline" href="{{ $sub['dynamic'] ?? false ? $sub['url'] ?? '#' : route($sub['name'])  }}">{{ $sub['label'] }}</a>
     </li>
     @endforeach
 </ul>

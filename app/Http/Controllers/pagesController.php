@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\custom\website\Application;
 use App\Models\Alumnus;
 use App\Models\AppForm;
+use App\Models\Course;
 use App\Models\Department;
 use App\Models\EventItem;
 use App\Models\Gallery;
@@ -65,8 +66,8 @@ class pagesController extends Controller
             return  (object) [
                 'src' => $imageUrl,
                 'responsive' => $responsive,
-                'caption'=>$item['caption'] ?? 'Gallery Image',
-                'category'=>$item['category'] ?? 'gallery',
+                'caption' => $item['caption'] ?? 'Gallery Image',
+                'category' => $item['category'] ?? 'gallery',
                 'thumb' => $thumb,
                 'subHtml' => '<div class="lightGallery-captions">
                             <h4>' . e($item['caption'] ?? 'Gallery Image') . '</h4>
@@ -97,7 +98,7 @@ class pagesController extends Controller
         return view('pages.fees-structure', ['pdfPath' => url('js/pdf/web/viewer.html?file=' . asset('assets/pdf/fees.pdf'))]);
     }
 
-       public function products()
+    public function products()
     {
         return view('pages.products', ['products' => Product::get()]);
     }
@@ -111,7 +112,8 @@ class pagesController extends Controller
         return view('pages.alumni')->with('alumni', Alumnus::paginate(10));
     }
 
-    public function admissions($id = null){
+    public function admissions($id = null)
+    {
 
         return view('pages.admissions');
     }
@@ -124,6 +126,53 @@ class pagesController extends Controller
 
         return view('pages.posts')->with('posts', Post::orderBy('updated_at', 'desc')->paginate(10));
     }
+
+
+    public function courses($id = null)
+    {
+      if ($id) {
+            $course  = Course::find(request()->id);
+            $relatedCourses = Course::where('department_id', $course->department_id)
+                ->where('id', '!=', $course->id) // Exclude current course
+                ->where('is_active', true)
+                ->inRandomOrder()
+                ->limit(3)
+                ->get();
+                 return view('pages.courses')
+            ->with('course', $course)->with('relatedCourses', $relatedCourses);
+
+        }
+
+        return view('pages.courses')
+            ->with(
+                'courses',
+                Course::where('menu_group', 'NOT LIKE', '%short%')
+                    ->orderBy('updated_at', 'desc')
+                    ->paginate(10)
+            );
+    }
+
+    public function short_courses($id = null)
+    {
+        if ($id) {
+            $course  = Course::find(request()->id);
+            $relatedCourses = Course::where('department_id', $course->department_id)
+                ->where('id', '!=', $course->id) // Exclude current course
+                ->where('is_active', true)
+                ->inRandomOrder()
+                ->limit(3)
+                ->get();
+                 return view('pages.courses')
+            ->with('course', $course)->with('relatedCourses', $relatedCourses);
+
+        }
+
+        return view('pages.courses')
+            ->with('courses', Course::where('menu_group', 'NOT LIKE', '%career%')
+                ->orderBy('updated_at', 'desc')
+                ->paginate(10));
+    }
+
 
 
     public function departments($title = null)

@@ -71,7 +71,7 @@ class CourseService
             'department_id' => 'nullable|exists:departments,id',
             'duration' => 'nullable|string|max:100',
             'level' => 'required',
-            'menu_group'=>'required',
+            'menu_group'=>'required|string',
             'is_active' => 'required',
             'capacity' => 'nullable|integer|min:1',
             'fee' => 'nullable|numeric|min:0',

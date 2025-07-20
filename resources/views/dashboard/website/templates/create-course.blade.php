@@ -26,6 +26,7 @@
             return {
                 form: @json($course),
                 init() {
+                    console.log(this.form)
                     document.getElementById('image-thumbnail')
                         .src = this.form.image
 

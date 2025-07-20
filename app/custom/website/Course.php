@@ -21,15 +21,7 @@ class Course extends ModelManager
             $course  = CoursePost::find($request->id);
             $prev_name = $course->title;
             $courseService->update($request,$course);
-
-             $modified =  $this->updateMenu([
-                'name' => $course->title,
-                  'pl' => ['Programs', 'Career  Programs'],
-                'route_base' => 'career-courses',
-                'action' => 'page',
-                'id' => $course->id,
-                'old_name' =>$prev_name  // Only needed when renaming
-            ],'sub');
+             $modified =  $this->updateMenuItem($course,$prev_name);
             return response()->json([
                 'message' => $course->title,
                 '$modified'=>$modified
@@ -37,18 +29,24 @@ class Course extends ModelManager
         endif;
 
         $course = $courseService->create($request);
-         $modified =  $this->updateMenu([
-                'name' => $course->title,
-                'route_base' => 'career-courses',
-                'action' => 'page',
-                'id' => $course->id,
-                'old_name' => '', // Only needed when renaming
-            ],'sub');
+        $modified =  $this->updateMenuItem($course);
         return response()->json([
             'message' => 'Course stored successfully'
         ], 201);
     }
 
+    public function updateMenuItem($course,$old='',$delete=false){
+            $action  = str_contains(strtolower($course->menu_group), 'career');
+            return   $this->updateMenu([
+                'name' => $course->title,
+                'pl' => ['Programs',  $course->menu_group],
+                'delete'=>$delete,
+                'id' => $course->id,
+                'action'=> $action ? 'courses' : 'short_courses',
+                'old_name' => $old, // Only needed when renaming
+            ],'sub');
+
+    }
     public function runCreate()
     {
 
@@ -72,18 +70,9 @@ class Course extends ModelManager
 
         $course = CoursePost::find(request()->id);
      ( new CourseService)->delete($course);
+    $modified =  $this->updateMenuItem($course,delete:true);
 
-       $this->updateMenu([
-                'name' => $course->title,
-                'route_base' => 'career-courses',
-                'pl' => ['Programs', 'Career  Programs'],
-                'action' => 'page',
-                'delete'=>true,
-                'id' => $course->id,
-                'old_name' => $course->title,
-
-            ],'sub');
-        return response()->json(['message' => 'deleted']);
+        return response()->json(['message' => 'deleted','menu deleted'=>$modified]);
     }
 
     public function runEdit()

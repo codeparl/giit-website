@@ -111,6 +111,7 @@ abstract class ModelManager
 
 public  function updateMenu($config,$func='top')
     {
+
        return  updateMenu($config,$func);
     }
 }
