@@ -3,7 +3,7 @@
 namespace App\custom\website;
 
 use App\custom\interfaces\ModelManager;
-use App\custom\Services\CourseService;
+use App\custom\services\CourseService;
 use App\custom\Traits\PostManagerActions;
 use App\Models\Course as CoursePost;
 use Illuminate\Support\Facades\File;
