@@ -29,9 +29,8 @@ class Course extends ModelManager
         endif;
 
         $course = $courseService->create($request);
-        $modified =  $this->updateMenuItem($course);
         return response()->json([
-            'message' => 'Course stored successfully'
+            'message' => 'Course stored successfully',
         ], 201);
     }
 
@@ -43,7 +42,7 @@ class Course extends ModelManager
                 'delete'=>$delete,
                 'id' => $course->id,
                 'action'=> $action ? 'courses' : 'short_courses',
-                'old_name' => $old, // Only needed when renaming
+                'old_name' => $old,
             ],'sub');
 
     }
@@ -70,9 +69,8 @@ class Course extends ModelManager
 
         $course = CoursePost::find(request()->id);
      ( new CourseService)->delete($course);
-    $modified =  $this->updateMenuItem($course,delete:true);
 
-        return response()->json(['message' => 'deleted','menu deleted'=>$modified]);
+        return response()->json(['message' => 'deleted']);
     }
 
     public function runEdit()

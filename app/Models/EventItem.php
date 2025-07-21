@@ -10,8 +10,23 @@ use Illuminate\Notifications\Notifiable;
 class EventItem extends Model
 {
     use HasFactory, Notifiable;
-    protected  $guarded = [];
-    protected  $casts = ['start'=>'datetime', 'end'=>'datetime'];
+
+ protected  $guarded = [];
+    protected $appends  = [];
+    protected  $casts = [];
+    protected static function boot()
+    {
+        parent::boot();
+        static::deleting(function ($eventItem) {
+            if (!empty($eventItem->image)) {
+                $imagePath = storage_path('app/public/assets/' . \Illuminate\Support\Str::after($eventItem->image, 'assets/'));
+                if (file_exists($imagePath)) {
+                    @unlink($imagePath);
+                }
+            }
+        });
+    }
+
 
     public function getImageAttribute($image){
         if($image == null)

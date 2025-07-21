@@ -10,4 +10,7 @@ use Illuminate\Notifications\Notifiable;
 class Post extends Model
 {
     use HasFactory, Notifiable;
+     protected  $guarded = [];
+    protected $appends  = [];
+    protected  $casts = [];
 }

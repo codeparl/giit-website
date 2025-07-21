@@ -70,14 +70,6 @@
                         "route": "/career-courses",
                         "action": "courses",
                         "menu": {
-                            "5": {
-                                "label": "Software Engineering",
-                                "name": "menu.primary.career.SoftwareEngineering",
-                                "route": "/career-courses/{title?}",
-                                "dynamic": true,
-                                "action": "courses",
-                                "url": "/career-courses/software-engineering?id=3"
-                            },
                             "6": {
                                 "label": "Fashion & Design",
                                 "name": "menu.primary.career.FashionAndDesign",
@@ -86,7 +78,6 @@
                                 "action": "courses",
                                 "url": "/career-courses/fashion-and-design?id=2"
                             }
-
                         }
                     },
                     {
@@ -94,24 +85,7 @@
                         "name": "menu.primary.shortcourse",
                         "route": "/short-courses",
                         "action": "short_courses",
-                        "menu": [
-                            {
-                                "label": "BUSINESS Administration",
-                                "name": "menu.primary.shortcourse.BUSINESSAdministration",
-                                "route": "/short-courses/{title?}",
-                                "dynamic": true,
-                                "action": "courses",
-                                "url": "/short-courses/business-administration?id=4"
-                            },
-                            {  "label": "Computer labrary",
-                                "name": "menu.primary.shortcourse.ComputerLabrary",
-                                "route": "/short-courses/{title?}",
-                                "dynamic": true,
-                                "action": "short_courses",
-                                "url": "/short-courses/computer-labrary?id=8"
-                            }
-
-                        ]
+                        "menu": []
                     }
                 ]
             }
@@ -138,10 +112,11 @@
                 "menu": [
                     {
                         "label": "Business Studies",
-                        "name": "menu.primary.BusinessStudies",
+                        "name": "Departments.BusinessStudies",
                         "route": "/departments/{title?}",
-                        "action": "departments",
-                        "url": "/departments/business-studies?id=2"
+                        "dynamic": true,
+                        "action": "Departments",
+                        "url": "/departments/business-studies?id=11"
                     }
                 ]
             }

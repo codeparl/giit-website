@@ -109,9 +109,10 @@
                     $data['options'] = $options[$data['name']] ?? [];
                 }
             @endphp
-            <select x-model="form.{{ $data['name'] }}" id="{{ $data['name'] }}" name="{{ $data['name'] }}" placeholder="{{ $data['placeholder'] }}"
+            <select x-model="form.{{ $data['name'] }}"
+            id="{{ $data['name'] }}" name="{{ $data['name'] }}" placeholder="{{ $data['placeholder'] }}"
                 class="class' => 'border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
-                <option  disabled selected> Choose</option>
+                <option value="" > Choose</option>
                 @foreach ($data['options'] as $name => $value)
                     @if (Arr::isAssoc($data['options']))
                         <option value="{{ $value }}">{{ $name }}</option>

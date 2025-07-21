@@ -28,12 +28,10 @@ class Department extends ModelManager
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // image validation
         ]);
 
-        if ($request->has('id')){
+        if ($request->has('id')) {
             $departmentPost  =  DepartmentPost::find($request->id);
             $prev_name  =  $departmentPost->name;
-        }
-
-        else
+        } else
             $departmentPost = new DepartmentPost();
         // Handle image upload
         $imagePath = null;
@@ -57,32 +55,29 @@ class Department extends ModelManager
         if ($request->has('id')):
             $departmentPost->image = $imagePath ?? $departmentPost->image;
             $departmentPost->update();
-          $modified =   $this->updateMenu([
-                'name' => $departmentPost->name,
-                'route_base' => 'departments',
-                'parent_label' => 'Departments',
-                'action' => 'departments',
-                'id' => $departmentPost->id,
-                'old_name' => $prev_name // Only needed when renaming
-            ]);
+            $modified =   $this->updateMenuItem($departmentPost, $prev_name);
             return response()->json([
-                '$prev_name'=>$prev_name,
-                '$modified'=>$modified,
+                '$prev_name' => $prev_name,
+                '$modified' => $modified,
                 'message' => 'department  updated successfully'
             ], 201);
         endif;
         $departmentPost->image = $imagePath ?? null;
         $departmentPost->save();
-
-         $this->updateMenu([
-                'name' => $departmentPost->name,
-                'route_base' => 'departments',
-                'action' => 'departments',
-                'id' => $departmentPost->id
-            ]);
         return response()->json([
             'message' => 'department stored successfully'
         ], 201);
+    }
+
+    public function updateMenuItem($department, $old = '', $delete = false)
+    {
+        return   $this->updateMenu([
+            'name' => $department->name,
+            'delete' => $delete,
+            'id' => $department->id,
+            'action' => 'Departments',
+            'old_name' => $old, // Only needed when renaming
+        ]);
     }
 
     public function runCreate()
@@ -107,14 +102,10 @@ class Department extends ModelManager
     {
 
         $department  =  DepartmentPost::find(request()->id);
-        $menu =   $this->updateMenu([
-                'delete'=>true,
-                'parent_labels' => ['Departments'],
-                'old_name' => $department->name
-            ]);
-        if ($department) $department->delete();
+        if ($department)
+            $department->delete();
 
-        return response()->json(['message' => ' deleted','menu'=>$menu]);
+        return response()->json(['message' => ' deleted']);
     }
 
     public function runEdit()

@@ -10,8 +10,41 @@ use Illuminate\Notifications\Notifiable;
 class Course extends Model
 {
     use HasFactory, Notifiable;
-    protected  $guarded = [];
+
+ protected  $guarded = [];
+    protected $appends  = [];
     protected  $casts = [];
+    protected static function boot()
+    {
+        parent::boot();
+        static::deleting(function ($course) {
+            if (!empty($course->image)) {
+                $imagePath = storage_path('app/public/assets/' . \Illuminate\Support\Str::after($course->image, 'assets/'));
+                if (file_exists($imagePath)) {
+                    @unlink($imagePath);
+                }
+            }
+            updateMenu([
+                'name' => $course->title,
+                'pl' => ['Programs',  $course->menu_group],
+                'delete'=>true,
+            ],'sub');
+
+
+        });
+
+        static::creating(function ($course) {
+            //update menu
+        $action  = str_contains(strtolower($course->menu_group), 'career');
+            updateMenu([
+                'name' => $course->title,
+                'pl' => ['Programs',  $course->menu_group],
+                'id' => $course->id,
+                'action'=> $action ? 'courses' : 'short_courses',
+            ],'sub');
+        });
+    }
+
 
     public function getImageAttribute($val){
         if($val) return $val;

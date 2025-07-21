@@ -10,4 +10,37 @@ use Illuminate\Notifications\Notifiable;
 class Department extends Model
 {
 	use HasFactory, Notifiable;
+ protected  $guarded = [];
+    protected $appends  = [];
+    protected  $casts = [];
+     protected static function boot()
+    {
+        parent::boot();
+        static::deleting(function ($eventItem) {
+            if (!empty($eventItem->image)) {
+                $imagePath = storage_path('app/public/assets/' . \Illuminate\Support\Str::after($eventItem->image, 'assets/'));
+                if (file_exists($imagePath)) {
+                    @unlink($imagePath);
+                }
+            }
+
+            $config =   ['name' => $eventItem->name,
+            'delete' => true,
+            'id' => $eventItem->id,
+            'action' => 'Departments',
+        ];
+            updateMenu($config,'top');
+        });
+
+
+        //update menu when adding department
+        static::creating(function($department){
+             updateMenu([
+            'name' => $department->name,
+            'id' => $department->id,
+            'action' => 'Departments',
+        ]);
+
+        });
+    }
 }

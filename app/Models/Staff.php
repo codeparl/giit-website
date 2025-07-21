@@ -10,9 +10,23 @@ use Illuminate\Notifications\Notifiable;
 class Staff extends Model
 {
     use HasFactory, Notifiable;
-    protected  $guarded = [];
-    protected $appends  = ['fullname'];
-    protected  $casts = ['hire_date'=>'datetime'];
+
+ protected  $guarded = [];
+    protected $appends  = [];
+    protected  $casts = [];
+    protected static function boot()
+    {
+        parent::boot();
+        static::deleting(function ($staff) {
+            if (!empty($staff->image)) {
+                $imagePath = storage_path('app/public/assets/' . \Illuminate\Support\Str::after($staff->image, 'assets/'));
+                if (file_exists($imagePath)) {
+                    @unlink($imagePath);
+                }
+            }
+        });
+    }
+
 
     public function getFullnameAttribute() {
         return $this->first_name .' '. $this->last_name;
