@@ -12,7 +12,7 @@ class Alumnus extends Model
     use HasFactory, Notifiable;
     protected  $guarded = [];
     protected $appends  = [];
-    protected  $casts = [];
+    protected  $casts = ['year'=>'datetime'];
 
     protected static function boot()
     {

@@ -1,16 +1,16 @@
 
-   <div class="w-[75%]  mx-auto py-5 min-h-[200px]">
+   <div class="w-full lg:w-[75%]  mx-auto py-5 min-h-[200px]">
             <header class="py-5">
                 <h2 class="!text-giit !uppercase ui header dividing  text-3xl">{{ $department->name  }}</h2>
 
             </header>
-            <x-panel class=" w-full !justify-between">
+            <x-panel class=" !w-full !justify-between">
 
                 @slot('left')
                     <div class="w-full pl-0 py-5">
-                        <p class="prose w-full !text-left">{{ $department->description }}</p>
+                        <p class=" w-full !text-left">{{ $department->description }}</p>
                     </div>
-                    <div class="content prose editor">
+                    <div class="content  max-w-full prose editor">
                         {!! $department->content ?? '' !!}
                     </div>
                 @endslot

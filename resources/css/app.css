@@ -79,7 +79,7 @@
     @apply !bg-giit
 }
 .editor p{
-@apply  !leading-tight my-2  text-pretty
+@apply  !leading-tight my-2  text-pretty break-words
 }
 }
 @tailwind utilities;
@@ -123,14 +123,19 @@ background-image: url("data:image/svg+xml,<svg id='patternId' width='100%' heigh
 .editor *{
     text-wrap: inherit;
     word-wrap: break-word;
+    overflow-wrap: break-word !important;
 
 }
 .editor p{
     max-width: 100% !important;
     width: 100% !important;
+      word-wrap: break-word;
+    overflow-wrap: break-word !important;
 }
 .editor.prose{
  max-width: 100% !important;
+   word-wrap: break-word;
+    overflow-wrap: break-word !important;
 
 }
 

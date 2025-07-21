@@ -2,6 +2,7 @@
 !.gitignore
 !/json/*
 !/json/*
+/json/menu.json
 !/json/slides/*
 !/json/pages/*
 !/json/forms/*

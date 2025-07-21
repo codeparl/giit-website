@@ -3,7 +3,9 @@
         $data = loadJson('pages/contact');
     @endphp
 
-    <x-panel class="py-10 bg-gray-50 shadow-sm ">
+<section class="w-full">
+
+    <x-panel class="py-10 w-full lg:w-[80%] mx-auto bg-gray-50 shadow-sm ">
 
         @slot('left')
             <div class="w-full">
@@ -27,7 +29,7 @@
         @endslot
     </x-panel>
 
-    <x-panel class="my-10">
+    <x-panel class="my-10 w-full lg:w-[80%] mx-auto">
 
         @slot('left')
         <h2 class="heading text-2xl">Find us on Map</h2>
@@ -75,6 +77,7 @@
             </div>
         @endslot
     </x-panel>
+    </section>
 <script>
     function contactForm() {
         return {
