@@ -43,4 +43,13 @@ class Department extends Model
 
         });
     }
+
+    public function courses(){
+        return $this->hasMany(Course::class, 'department_id');
+    }
+
+    public function staff()
+    {
+        return $this->hasMany(Staff::class, 'department_id');
+    }
 }

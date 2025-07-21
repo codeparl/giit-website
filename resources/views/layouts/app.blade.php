@@ -43,7 +43,7 @@
     @stack('gsap')
     @stack('head.styles.accordion')
     @stack('head.styles.calender')
-
+    @stack('swiper')
      <style>
 
         .whatsapp-btn {

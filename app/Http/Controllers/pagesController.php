@@ -178,7 +178,7 @@ class pagesController extends Controller
     public function departments($title = null)
     {
 
-        if ($title)
+        if (request()->has('id'))
             return view('pages.departments')->with('department', Department::find(request()->id));
 
         return view('pages.departments')

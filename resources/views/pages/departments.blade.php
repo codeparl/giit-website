@@ -1,3 +1,10 @@
+@push('swiper')
+    <!-- Swiper CSS -->
+<link rel="stylesheet" href="{{ asset('js/swiper-bundle.min.css') }}">
+
+<!-- Swiper JS -->
+<script src="{{ asset('js/swiper-bundle.min.js') }}"></script>
+@endpush
 <x-page page="department">
 
     <section class="">

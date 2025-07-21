@@ -50,4 +50,9 @@ class Course extends Model
         if($val) return $val;
         else return 'images/phd/image.jpg';
     }
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class, 'department_id');
+    }
 }

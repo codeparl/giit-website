@@ -13,7 +13,7 @@ class Staff extends Model
 
  protected  $guarded = [];
     protected $appends  = [];
-    protected  $casts = [];
+    protected  $casts = ['hire_date'=>'datetime'];
     protected static function boot()
     {
         parent::boot();
