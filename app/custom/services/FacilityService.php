@@ -1,6 +1,6 @@
 <?php
 
-namespace App\custom\Services;
+namespace App\custom\services;
 
 use App\Models\Facility;
 use Illuminate\Http\Request;

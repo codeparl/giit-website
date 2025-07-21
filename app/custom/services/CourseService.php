@@ -1,6 +1,6 @@
 <?php
 
-namespace App\custom\Services;
+namespace App\custom\services;
 
 use App\Models\Course;
 use Illuminate\Http\Request;
