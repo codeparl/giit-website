@@ -64,6 +64,11 @@ class Department extends ModelManager
         endif;
         $departmentPost->image = $imagePath ?? null;
         $departmentPost->save();
+            updateMenu([
+            'name' => $departmentPost->name,
+            'id' => $departmentPost->id,
+            'action' => 'Departments',
+        ]);
         return response()->json([
             'message' => 'department stored successfully'
         ], 201);

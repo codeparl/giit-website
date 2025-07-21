@@ -33,15 +33,7 @@ class Department extends Model
         });
 
 
-        //update menu when adding department
-        static::creating(function($department){
-             updateMenu([
-            'name' => $department->name,
-            'id' => $department->id,
-            'action' => 'Departments',
-        ]);
 
-        });
     }
 
     public function courses(){

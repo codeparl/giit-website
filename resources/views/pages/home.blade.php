@@ -104,7 +104,7 @@
                                 <a class="button basic w-[250px] lg:w-auto text-center py-2 text-sm  border-white "
                                     href="#">Find your program</a>
                                 <a class="button basic w-[250px] lg:w-auto text-center py-2 text-sm  border-white  "
-                                    href="#">Apply Now</a>
+                                    href="{{ route('application') }}">Apply Now</a>
 
                             </div>
                         </div>
