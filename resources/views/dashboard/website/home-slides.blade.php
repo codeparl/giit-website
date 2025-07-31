@@ -7,7 +7,7 @@
 
             </div>
         </div>
-        
+
         <div id="content" class="w-full"> </div>
 
 
