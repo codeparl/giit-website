@@ -1,0 +1,48 @@
+{
+    "title": "Add  Slide",
+    "'button": "Update",
+    "fields": [
+        {
+            "name": "title",
+            "type": "text",
+            "label": "Title",
+            "placeholder": "Enter slide title",
+            "required": true
+        },
+        {
+            "name": "text",
+            "type": "textarea",
+            "label": "Slide Summary ",
+            "placeholder": "The  slide summary",
+            "required": true
+        },
+        {
+            "name": "active",
+            "type": "checkbox",
+            "label": "Active",
+            "placeholder": "Status",
+            "required": false
+        },
+        {
+            "name": "url",
+            "type": "text",
+            "label": "Link/URL",
+            "placeholder": "Enter Slide URL",
+            "required": true
+        },
+        {
+            "name": "url_text",
+            "type": "text",
+            "label": "Link/URL text",
+            "placeholder": "Enter Slide URL text",
+            "required": true
+        },
+        {
+            "name": "image",
+            "type": "file",
+            "mime": "image",
+            "label": "Image",
+            "required": false
+        }
+    ]
+}

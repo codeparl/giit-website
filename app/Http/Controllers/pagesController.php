@@ -195,4 +195,8 @@ class pagesController extends Controller
         }
         return view('pages.application-form');
     }
+
+    public function programs(){
+        return view('pages.academic-programs');
+    }
 }

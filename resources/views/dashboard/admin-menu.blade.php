@@ -37,10 +37,10 @@
                 $actIcon = 'up';
             }
 
-            if ($cPage == url('portals/admin/') && $group == 'School Management') {
+
                 $actAccor = 'active';
                 $actIcon = 'up';
-            }
+
 
         @endphp
 {{-- render modules --}}
@@ -64,7 +64,7 @@
         <div class="content {{ $actAccor }} px-0">
 
             @if (is_array($menu))
-                <ul>
+                <ul class="pl-4">
                     @foreach ($menu as $name => $item)
                         @if (is_array($item))
                             @php
@@ -76,7 +76,7 @@
                             @if ($item['active'])
                             <li class="my-2">
 
-                                <a class=" border-gray-400 flex flex-col justify-center  items-center  whitespace-normal {{ $activePage }}  !text-sm space-y-0  group  hover:bg-bloo-100 block py-1     "
+                                <a class=" border-gray-400 flex flex-col justify-start  items-start  whitespace-normal {{ $activePage }}  !text-sm space-y-0  group  hover:bg-bloo-100 block py-1     "
                                     href="{{ url($item['url']) }}" title="{{$name}}">
                                     @if ($item['svg'])
                                     <i data-lucide="{{ $item['icon']  }}"></i>

@@ -26,6 +26,7 @@ class adminController extends Controller
         }
 
 
+
     }
 
     public function admin($group=null,$post=null, $action=null)
@@ -81,12 +82,18 @@ class adminController extends Controller
 
 
 
-    public function  handleAjaxRequest($group, $post, $action)
+    public function  handleAjaxRequest($group=null, $post=null, $action=null)
     {
 
         if ($this->module != null && request()->ajax()) {
             return    $this->module->performAction($action, $post);
         }
+
+      $the_post =   adminPath('group');
+        if($this->module == null){
+            return response($the_post);
+        }
+
         return abort(403, 'Access denied on this route!');
     }
 }
