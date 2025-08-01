@@ -3,5 +3,6 @@
 !public/
 !private/json/
 private/json/menu.json
+private/json/slides/header.json
 !.gitignore
 !private/uploads/
