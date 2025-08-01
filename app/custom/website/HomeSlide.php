@@ -9,30 +9,39 @@ use Illuminate\Support\Facades\Validator;
 
 class HomeSlide extends ModelManager
 {
- use PostManagerActions;
+    use PostManagerActions;
+    // Path to your JSON file (adjust as needed)
+    public function __construct(private $filePath  = null)
+    {
+        $this->filePath = storage_path('app/private/json/slides/header.json');
+    }
+    public function runCreate()
+    {
 
-     public function runCreate(){
-
-       $view  =  view('dashboard.website.templates.create-slide')->render();
-        return response()->json(['view'=>$view]);
+        $view  =  view('dashboard.website.templates.create-slide')->render();
+        return response()->json(['view' => $view]);
     }
 
-  public function runList(){
-       $view  =  view('dashboard.website.templates.all-slides',
-       ['slides'=>loadjson('slides/header')])->render();
-        return response()->json(['view'=>$view]);
+    public function runList()
+    {
+        $view  =  view(
+            'dashboard.website.templates.all-slides',
+            ['slides' => loadjson('slides/header')]
+        )->render();
+        return response()->json(['view' => $view]);
     }
 
-    public function runSubmit(){
-    $request =  request();
+    public function runSubmit()
+    {
+        $request =  request();
 
-         // Validate the incoming request
+        // Validate the incoming request
         $validator = Validator::make($request->all(), [
             'title' => 'required|string',
-         'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // image validation
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // image validation
             'text' => 'required|string',
             'url' => 'required|string',
-            'active'=>"required",
+            'active' => "required",
             'url_text' => 'required',
 
         ]);
@@ -44,13 +53,12 @@ class HomeSlide extends ModelManager
             ], 422);
         }
 
-        // Path to your JSON file (adjust as needed)
-        $filePath = storage_path('app/private/json/slides/header.json');
+
 
         // Read existing slides or create empty array if file doesn't exist
         $slides = [];
-        if (File::exists($filePath)) {
-            $slides = json_decode(File::get($filePath), true);
+        if (File::exists($this->filePath)) {
+            $slides = json_decode(File::get($this->filePath), true);
             if (json_last_error() !== JSON_ERROR_NONE) {
                 return response()->json([
                     'success' => false,
@@ -59,34 +67,48 @@ class HomeSlide extends ModelManager
             }
         }
         $imagePath  = '';
-         if ($request->hasFile('image')) {
+        if ($request->hasFile('image')) {
             $imagePath = storeImage($request, 'image', true, 'assets/images/slides');
-            if ($request->has('update')) {
-                $filePath = storage_path('app/public/');
-                if (file_exists($filePath)) {
-                    File::delete($filePath);
+            if ($request->has('id')) {
+                $path  = storage_path('app/public/' . $slides[$request->id]['image']);
+                if (file_exists($path)) {
+                    File::delete($path);
                 }
             }
         }
         // Create new slide data
+
         $newSlide = [
             'title' => $request->input('title'),
-            'image' => $imagePath ,
             'text' => $request->input('text'),
-            'active'=>$request->boolean('active'),
+            'active' => $request->boolean('active'),
             'action' => [
-                'text' => $request->input('url_text'),
+                'url_text' => $request->input('url_text'),
                 'url' => $request->input('url'),
                 'name' => 'view',
             ]
         ];
 
-        // Add the new slide to the array
-        $slides[] = $newSlide;
+        //make sure image key available
+        if (!$request->has('id')  && !$request->hasFile('image'))
+            $newSlide['image'] = '';
+
+        if ($request->hasFile('image'))
+            $newSlide['image'] = $imagePath;
+
+        if ($request->has('id')) {
+            //get prev image
+            if (!$request->hasFile('image'))
+                $newSlide['image'] = $slides[$request->id]['image'];
+            //update this slide
+            $slides[$request->id]  = $newSlide;
+        } else
+            // Add the new slide to the array
+            $slides[] = $newSlide;
 
         // Save back to the JSON file
         try {
-            File::put($filePath, json_encode($slides,JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+            File::put($this->filePath, json_encode($slides, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
 
             return response()->json([
                 'success' => true,
@@ -101,37 +123,46 @@ class HomeSlide extends ModelManager
         }
 
 
-    return response()->json([
-        'message' => 'News  stored successfully',
+        return response()->json([
+            'message' => 'News  stored successfully',
 
-    ], 201);
-
+        ], 201);
     }
 
 
-    public function runDelete(){
+    public function runDelete()
+    {
 
-  // if($event) $event->delete();
+        $slides =    loadJson('slides/header');
+        unset($slides[request()->id]);
+        try {
+            File::put($this->filePath, json_encode($slides, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
 
-        return response()->json(['message'=>'News deleted']);
+            return response()->json([
+                'success' => true,
+                'message' => 'Slide deleted successfully',
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to delete slide: ' . $e->getMessage()
+            ], 500);
+        }
+
+
+        return response()->json(['message' => 'News deleted']);
     }
 
-    public function runEdit(){
+    public function runEdit()
+    {
 
-     $data =    loadJson('slides/header');
-     $slide = null;
-     foreach($data as $key => $_slide){
-    if(strtolower(trim($_slide['title'])) == strtolower(trim(request()->id)) )
-        $slide  =  $_slide;
-        break;
-     }
-
-
-
-$view  =  view('dashboard.website.templates.create-slide',['slide'=>$slide])
-->render();
-return response()->json(['view'=>$view]);
-
+        $data =    loadJson('slides/header');
+        $slide = $data[request()->id];
+        $slide['id']  = request()->id;
+        $slide['url'] = $slide['action']['url'];
+        $slide['url_text'] = $slide['action']['url_text'];
+        $view  =  view('dashboard.website.templates.create-slide', ['slide' => $slide])
+            ->render();
+        return response()->json(['view' => $view]);
     }
-
 }

@@ -13,7 +13,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($slides as $slide)
+                @foreach ($slides as $id=> $slide)
                     <tr class="border-b hover:bg-gray-50">
                         <td class="px-4 py-2">
                             <img src="{{ asset($slide['image']) }}" alt="Image" class="w-10 h-10 rounded-full object-cover">
@@ -33,7 +33,7 @@
                                 loading: false,
                                 editItem() {
                                     this.loading = true;
-                                    axios.post('admin/website/home-slides/edit?id={{ $slide['title'] }}')
+                                    axios.post('admin/website/home-slides/edit?id={{ $id }}')
                                         .then((res) => {
                                             //remove class loading from the button
                                             $('#content').html(res.data.view)
@@ -55,7 +55,7 @@
                                 deleteItem() {
                                     if (confirm('Are you sure you want to delete this slide?')) {
                                         this.loading = true;
-                                        axios.post('admin/website/slides/delete?id={{ $slide['title'] }}').then(response => {
+                                        axios.post('admin/website/home-slides/delete?id={{ $id }}').then(response => {
                                             document.querySelectorAll('.all-slides').forEach(button => {
                                                 button.click();
                                             });

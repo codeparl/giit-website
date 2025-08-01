@@ -1,3 +1,5 @@
+!/json/slides/*
+/json/slides/header.json
 
 !.gitignore
 !/json/*

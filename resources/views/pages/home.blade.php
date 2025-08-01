@@ -74,7 +74,7 @@
                 <div class="content flex  space-x-0  items-stretch justify-between  absolute top-0 bottom-0 w-full">
 
                     <div class=" w-full lg:w-[50%]  bg-cover bg-no-repeat"
-                        style="background-image: url({{ asset('images/' . $slide['image']) }})">
+                        style="background-image: url({{ asset($slide['image']) }})">
                     </div>
 
                     <div class="w-full shadow-[-10px_0_20px_#481a568b]
@@ -100,7 +100,7 @@
                             <div
                                 class="flex flex-col lg:flex-row text-white items-center mt-7 justify-center space-y-5 lg:space-y-0 lg:space-x-6  w-full ">
                                 <a class="button basic w-[250px] lg:w-auto text-center py-2 text-sm border-white"
-                                    href="{{ $slide['action']['url'] }}">{{ $slide['action']['text'] }}</a>
+                                    href="{{ $slide['action']['url'] }}">{{ $slide['action']['url_text'] }}</a>
                                 <a class="button basic w-[250px] lg:w-auto text-center py-2 text-sm  border-white "
                                     href="#">Find your program</a>
                                 <a class="button basic w-[250px] lg:w-auto text-center py-2 text-sm  border-white  "
