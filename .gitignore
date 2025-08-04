@@ -5,6 +5,7 @@
 /storage/*.key
 /storage/pail
 /storage/app/private/json/menu.json
+/storage/app/private/json/slides/header.json
 /vendor
 .env
 .editorconfig

@@ -96,7 +96,6 @@
                                 class="lg:text-xl min-w-full prose lg:px-5 py-5 lg:py-11  text-center text-white leading-snug font-notoligter ">
                                 {!! $slide['text'] !!}</p>
 
-
                             <div
                                 class="flex flex-col lg:flex-row text-white items-center mt-7 justify-center space-y-5 lg:space-y-0 lg:space-x-6  w-full ">
                                 <a class="button rounded-md basic w-[250px] lg:w-auto text-center py-2 text-sm border-white"
