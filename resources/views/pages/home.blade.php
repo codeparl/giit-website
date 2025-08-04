@@ -99,11 +99,10 @@
 
                             <div
                                 class="flex flex-col lg:flex-row text-white items-center mt-7 justify-center space-y-5 lg:space-y-0 lg:space-x-6  w-full ">
-                                <a class="button basic w-[250px] lg:w-auto text-center py-2 text-sm border-white"
+                                <a class="button rounded-md basic w-[250px] lg:w-auto text-center py-2 text-sm border-white"
                                     href="{{ $slide['action']['url'] }}">{{ $slide['action']['url_text'] }}</a>
-                                <a class="button basic w-[250px] lg:w-auto text-center py-2 text-sm  border-white "
-                                    href="#">Find your program</a>
-                                <a class="button basic w-[250px] lg:w-auto text-center py-2 text-sm  border-white  "
+
+                                <a class="button font-notobold basic text-giit rounded-md bg-orange-300  w-[250px] lg:w-auto text-center py-2 text-sm  border-white  "
                                     href="{{ route('application') }}">Apply Now</a>
 
                             </div>

@@ -4,8 +4,8 @@
         "text": "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quaerat totam.",
         "active": true,
         "action": {
-            "url_text": "Career Courses",
-            "url": "#",
+            "url_text": "find your program",
+            "url": "academic-programs",
             "name": "view"
         },
         "image": "assets/images/slides/39ea5b4e7c110f4d3b01050a6c83ec7e.png"
