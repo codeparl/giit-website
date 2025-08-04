@@ -11,13 +11,14 @@ $('#'+@js($id)).slick($.extend({
     slidesToShow:1,
     slidesToScroll:1,
     dots:true,
+    pauseOnHover:true,
     speed:300,
     adaptiveHeight:true,
     fade:false,
     arrows:false,
     centerMode:false,
     cssEase:'linear',
-    autoplaySpeed:5000,
+    autoplaySpeed:7000,
     responsive:[
 
        {
