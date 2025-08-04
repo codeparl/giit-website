@@ -1,6 +1,6 @@
 <x-app-layout>
    @section('title')
-     {{ config('app.name', 'giit') }}
+     {{ config('app.name', 'giit') }} |  {{ config('app.title', 'giit') }}
    @endsection
     @push('head.styles')
         <style>
