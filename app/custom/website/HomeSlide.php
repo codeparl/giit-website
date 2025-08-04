@@ -57,6 +57,11 @@ class HomeSlide extends ModelManager
 
         // Read existing slides or create empty array if file doesn't exist
         $slides = [];
+        if (!File::exists($this->filePath)){
+            //create the file
+            File::put($this->filePath, json_encode($slides, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+        }
+
         if (File::exists($this->filePath)) {
             $slides = json_decode(File::get($this->filePath), true);
             if (json_last_error() !== JSON_ERROR_NONE) {
