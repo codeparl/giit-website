@@ -73,11 +73,11 @@
             <div class="header-slide-{{ $loop->index + 1 }} w-full my-0 py-0  h-[71vh] relative  overflow-hidden">
                 <div class="content flex  space-x-0  items-stretch justify-between  absolute top-0 bottom-0 w-full">
 
-                    <div class=" w-full lg:w-[50%]  bg-cover bg-no-repeat"
+                    <div class=" w-full lg:w-[50%]   bg-cover bg-no-repeat"
                         style="background-image: url({{ asset($slide['image']) }})">
                     </div>
 
-                    <div class="w-full shadow-[-10px_0_20px_#481a568b]
+                    <div class="w-full  shadow-[-10px_0_20px_#481a568b]
                     z-0 before:w-full  before:hidden  before:bg-giit-600 before:opacity-90  lg:before:block
                     before:absolute before:top-0 before:bottom-0
                     absolute h-full lg:h-auto lg:relative lg:w-[50%] px-3 bg-black/50 lg:bg-giit-600 text-white flex flex-col space-y-10 items-center justify-center
