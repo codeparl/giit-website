@@ -1,10 +1,8 @@
-!/json/slides/*
-/json/slides/header.json
-
 !.gitignore
 !/json/*
 !/json/*
 /json/menu.json
+/json/slides/header.json
 !/json/slides/*
 !/json/pages/*
 !/json/forms/*
