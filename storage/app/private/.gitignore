@@ -2,12 +2,12 @@
 !/json/*
 !/json/*
 /json/menu.json
-/json/slides/header.json
+storage/app/private/json/slides/header.json
 !/json/slides/*
 !/json/pages/*
 !/json/forms/*
 !/uploads/*
-
+storage/app/private/uploads/
 
 
 
