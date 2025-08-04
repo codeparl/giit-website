@@ -6,13 +6,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
 class Course extends Model
 {
     use HasFactory, Notifiable;
 
- protected  $guarded = [];
-    protected $appends  = [];
+ protected  $guarded = ['url'];
+    protected $appends  = ['url'];
     protected  $casts = [];
     protected static function boot()
     {
@@ -45,14 +46,26 @@ class Course extends Model
         });
     }
 
+    public function getUrlAttribute(){
+
+        $group  = str_contains(strtolower($this->menu_group), 'career');
+        $page  =  $group ? 'career-courses' : 'short-courses' ;
+        return url($page.'/'.Str::slug($this->title) . '?id=' . $this->id );
+
+    }
+
 
     public function getImageAttribute($val){
         if($val) return $val;
         else return 'images/phd/image.jpg';
     }
+public function scopeFeatured($query)
+{
+    return $query->where('is_featured', true)->get();
+}
 
-    public function department()
-    {
-        return $this->belongsTo(Department::class, 'department_id');
-    }
+public function department()
+{
+    return $this->belongsTo(Department::class, 'department_id');
+}
 }

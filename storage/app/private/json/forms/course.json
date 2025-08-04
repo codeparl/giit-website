@@ -79,6 +79,14 @@
             "required": false
         },
         {
+            "name": "is_featured",
+            "type": "checkbox",
+            "label": "Featured Course",
+            "text":"Is Featured",
+            "placeholder": "",
+            "required": false
+        },
+        {
             "name": "department_id",
             "type": "select",
             "options": [],

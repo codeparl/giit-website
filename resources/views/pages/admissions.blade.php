@@ -85,7 +85,7 @@
                         <div class="w-full sm:w-1/2 p-4 space-y-2">
                             <h3 class="text-base sm:text-lg font-bold text-gray-800">{{ $course['title'] }}</h3>
                             <p class="text-xs sm:text-sm text-gray-600">{{ $course['text'] }}</p>
-                            <a href="{{ route($course['name']) }}"
+                            <a href="{{ url($course['url']) }}"
                                 class="inline-flex items-center px-0 py-2 sm:py-3 news-read-more uppercase text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 ease-in-out group hover:translate-x-1">
                                 <span class="letter-spacing-transition group-hover-letter-spacing-wide">
                                     {{ __('Learn More') }}

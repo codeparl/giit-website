@@ -17,6 +17,7 @@ class CourseService
     {
         $data = $this->validate($request);
         $data['is_active'] =  $request->boolean('is_active');
+        $data['is_featured'] =  $request->boolean('is_featured');
 
         if ($request->hasFile('image')) {
             $data['image'] = storeImage($request, 'image', true, 'assets/images/courses');
@@ -32,6 +33,7 @@ class CourseService
     {
         $data = $this->validate($request, $course->id);
         $data['is_active'] =  $request->boolean('is_active');
+         $data['is_featured'] =  $request->boolean('is_featured');
         if ($request->hasFile('image')) {
             // Delete old image if it exists
             if ($course->image && File::exists(storage_path('app/public/' . $course->image))) {
@@ -73,6 +75,7 @@ class CourseService
             'level' => 'required',
             'menu_group'=>'required|string',
             'is_active' => 'required',
+            'is_featured' => 'required',
             'capacity' => 'nullable|integer|min:1',
             'fee' => 'nullable|numeric|min:0',
             'image' => 'nullable|image|max:2048'

@@ -62,7 +62,7 @@
                                 <div class="flex justify-between items-center">
                                     <span class="ui teal label">UGX {{ number_format($course->fee) }}</span>
 
-                                    <a href="{{ '#' }}"
+                                    <a href="{{ $course->url }}"
                                         class="ui primary button text-sm px-4 py-2 rounded hover:bg-blue-600 transition">
                                         View Details
                                     </a>

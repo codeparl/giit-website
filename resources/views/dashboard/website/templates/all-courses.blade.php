@@ -10,6 +10,7 @@
                     <th class="px-4 py-3">Level</th>
                     <th class="px-4 py-3">Fee</th>
                     <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3">Featured</th>
                     <th class="px-4 py-3">Actions</th>
                 </tr>
             </thead>
@@ -33,6 +34,12 @@
                             <span
                                 class="px-2 py-1 text-xs rounded-full {{ $course->is_active ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
                                 {{ $course->is_active ? 'Active' : 'Inactive' }}
+                            </span>
+                        </td>
+                        <td>
+                            <span
+                                class="px-2 py-1 text-xs rounded-full {{ $course->is_featured ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
+                                {{ $course->is_featured ? 'YES' : 'NO' }}
                             </span>
                         </td>
                         <td class="px-4 py-2 space-x-1">

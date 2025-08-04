@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\custom\OpenGraph;
+use App\Models\Course;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
@@ -34,6 +36,16 @@ class AppServiceProvider extends ServiceProvider
 
         //share site data stored in json to all views
         View::share('siteData', loadJson('data'));
+
+        view()->composer(['components.image-box'], function ($view)  {
+            $featured_courses = Cache::get('featured_courses');;
+            if(!$featured_courses):
+                $featured_courses = Course::featured();
+                Cache::put('featured_courses',$featured_courses);
+            endif;
+
+            $view->with('featuredCourses',$featured_courses);
+        });
 
         view()->composer(['dashboard.index'], function ($view) use ($adminMenu) {
             $view->with('menuLinks', $adminMenu['dashboard']);

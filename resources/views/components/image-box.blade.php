@@ -37,17 +37,19 @@
         margin-right: 0;
     }
 </style>
+
 @endpush
+
 <div class="prog-wrapper">
-    <div id="programs-slide" class="programs-slide  py-0 owl-carousel relative owl-theme   w-full mx-auto">
-        @foreach (loadJson('programs') as $name => $program)
-        <div class="program-item pr-[10px] rounded-xl wow fadeInUp  shadow-lg  mt-[40px]  ">
+    <div id="courses-slide" class="courses-slide  py-0 owl-carousel relative owl-theme   w-full mx-auto">
+        @foreach ($featuredCourses as $name => $course)
+        <div class="course-item pr-[10px] rounded-xl wow fadeInUp  shadow-lg  mt-[40px]  ">
             <a class="pb-[75%] group rounded-xl shadow-[inset_0_-2px_4px_rgba(0,0,0,0.6)] hover:translate-y-[-10px] transition-all duration-500  bg-gray-300 bg-center block bg-cover bg-no-repeat w-full  box-border relative"
-                href="{{route($program['name'])}}"
-                style="background-image: url({{asset('images/programs/'. $program['image'])}})">
+                href="{{ $course->url  }}"
+                style="background-image: url({{ $course->image}})">
                 <h6
                     class="w-full rounded-b-xl uppercase font-bold font-trade transition-all group-hover:text-orange-300 text-lg absolute bottom-0 text-white py-2 bg-giit-800/85 lg:bg-gray-800/85">
-                    {{$name}} <i class="fas fa-angle-right fa-xs  "></i> </h6>
+                    {{$course->title}} <i class="fas fa-angle-right fa-xs  "></i> </h6>
             </a>
         </div>
         @endforeach
@@ -65,8 +67,8 @@
 <script>
     $(function(){
 
-    $('#programs-slide').owlCarousel({
-    //center: true,
+    $('#courses-slide').owlCarousel({
+    center: true,
     loop:true,
     navContainer: '.owl-buttons',
     stageOuterClass:"owl-wrapper-outer",
