@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class Course extends Model
@@ -44,6 +45,11 @@ class Course extends Model
                 'action'=> $action ? 'courses' : 'short_courses',
             ],'sub');
         });
+
+        //clear the cache whenever these events are fired
+        static::deleted(fn($c)=> Cache::forget('featured_courses'));
+        static::created(fn($c)=> Cache::forget('featured_courses'));
+        static::updated(fn($c)=> Cache::forget('featured_courses'));
     }
 
     public function getUrlAttribute(){
@@ -61,7 +67,9 @@ class Course extends Model
     }
 public function scopeFeatured($query)
 {
-    return $query->where('is_featured', true)->get();
+    return $query->where('is_featured', true)
+    ->where('is_active', true)
+    ->get();
 }
 
 public function department()
