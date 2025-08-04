@@ -41,6 +41,7 @@ class AppServiceProvider extends ServiceProvider
             $featured_courses = Cache::get('featured_courses');;
             if(!$featured_courses):
                 $featured_courses = Course::featured();
+                if($featured_courses->count() > 0)
                 Cache::put('featured_courses',$featured_courses);
             endif;
 
