@@ -17,5 +17,5 @@ jobs:
           username: ${{ secrets.FTP_USER }}
           server: ${{ secrets.FTP_SERVER }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: /home1/giit/webiste/
+      
 
