@@ -1,19 +1,19 @@
 {
     "Academic Programs":{
         "title":"Academic Programs",
-        "image":"campus.jpg",
+        "image":"bg/global2.jpg",
         "url":"/academic-programs",
         "text":"Comprehensive diploma and certificate programs designed to prepare students for academic excellence.."
     },
     "Career Programs":{
         "title":"Career Programs",
-        "image":"comp.jpg",
+        "image":"bg/business.jpg",
         "url":"/career-courses",
         "text":"Industry-aligned programs focusing on employable skills and real-world readiness."
     },
     "Short Course Programs":{
         "title":"Short Course Programs",
-        "image":"Library1.jpg",
+        "image":"bg/web-design.jpg",
         "url":"/short-courses",
         "text":"Flexible short-term courses for professionals and students to upgrade their tech skills.."
     }
