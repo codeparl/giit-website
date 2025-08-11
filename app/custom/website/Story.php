@@ -3,7 +3,7 @@
 namespace App\custom\website;
 
 use App\custom\interfaces\ModelManager;
-use App\custom\Services\StoryService;
+use App\custom\services\StoryService;
 use App\custom\Traits\PostManagerActions;
 use App\Models\Story as StoryPost;
 use Illuminate\Support\Facades\File;
