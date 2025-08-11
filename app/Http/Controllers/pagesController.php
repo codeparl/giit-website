@@ -13,6 +13,7 @@ use App\Models\NewsItem;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Product;
+use App\custom\services\ContactFormService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -27,7 +28,15 @@ class pagesController extends Controller
     {
         return view('pages.home');
     }
-    public function contact() {}
+    public function contact() {
+
+        if(request()->method() == 'POST') {
+            (new ContactFormService)->handle(request()->all());
+            return response()->json(['message' => 'message sent successfully', ]);
+        }
+
+
+    }
 
     public function  page($page = '')
     {

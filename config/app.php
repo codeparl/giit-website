@@ -15,6 +15,7 @@ return [
 
     'name' => env('APP_NAME', 'Gi-IT'),
     'title' => env('APP_TITLE', 'Gi-IT'),
+    'contact_admin'=>env('APP_CONTACT_EMAIL', 'info@giit.ac.ug'),
 
     /*
     |--------------------------------------------------------------------------
