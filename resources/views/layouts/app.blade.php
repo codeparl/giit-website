@@ -107,7 +107,7 @@
     @stack('footer.js.owl')
     @stack('scripts')
 
-<a href="https://wa.me/{{ __('school.whatsApp') }}" class="whatsapp-btn top-[90%] md:top-[70%]" target="_blank">
+<a href="https://wa.me/{{ __('school.whatsApp') }}" class="whatsapp-btn top-[80%] md:top-[70%]" target="_blank">
 
          <i class="fab fa-whatsapp fa-lg px-2  "></i>
         Chat with Us

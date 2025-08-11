@@ -32,6 +32,8 @@ Route::get('/link', function(){
     Route::get('/application-form', 'application')->name('application');
     Route::post('/application', 'application');
     Route::post('/contact', 'contact')->name('contact.submit');
+    Route::post('/subscribe', 'subscribe')->name('subscribe');
+     Route::get('/search', 'search')->name('search');
 });
 
 

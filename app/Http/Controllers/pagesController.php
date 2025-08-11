@@ -14,6 +14,7 @@ use App\Models\Page;
 use App\Models\Post;
 use App\Models\Product;
 use App\custom\services\ContactFormService;
+use App\custom\services\SubscriptionService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
@@ -28,14 +29,48 @@ class pagesController extends Controller
     {
         return view('pages.home');
     }
-    public function contact() {
 
-        if(request()->method() == 'POST') {
+    public function subscribe()
+    {
+
+        if (request()->method() == 'POST' && request()->ajax()) {
+
+            $response = (new SubscriptionService)->subscribe(request()->all());
+
+            if ($response['success']) {
+                return back()->with('success', $response['message']);
+            } else {
+                return back()->withErrors($response['errors'])->withInput();
+            }
+        }
+    }
+    public function contact()
+    {
+
+        if (request()->method() == 'POST') {
             (new ContactFormService)->handle(request()->all());
-            return response()->json(['message' => 'message sent successfully', ]);
+            return response()->json(['message' => 'message sent successfully',]);
+        }
+    }
+
+    public function search()
+    {
+        $query = request()->input('q');
+
+        // If no search term, redirect back
+        if (!$query) {
+            return redirect()->back()->with('error', 'Please enter a search term.');
         }
 
+        // Search courses by name or description
+        $courses = Course::where('title', 'LIKE', "%{$query}%")
+            ->orWhere('description', 'LIKE', "%{$query}%")
+            ->get();
 
+        return view('pages.results', [
+            'courses' => $courses,
+            'searchTerm' => $query
+        ]);
     }
 
     public function  page($page = '')
@@ -139,7 +174,7 @@ class pagesController extends Controller
 
     public function courses($id = null)
     {
-      if ($id) {
+        if ($id) {
             $course  = Course::find(request()->id);
             $relatedCourses = Course::where('department_id', $course->department_id)
                 ->where('id', '!=', $course->id) // Exclude current course
@@ -147,9 +182,8 @@ class pagesController extends Controller
                 ->inRandomOrder()
                 ->limit(3)
                 ->get();
-                 return view('pages.courses')
-            ->with('course', $course)->with('relatedCourses', $relatedCourses);
-
+            return view('pages.courses')
+                ->with('course', $course)->with('relatedCourses', $relatedCourses);
         }
 
         return view('pages.courses')
@@ -171,9 +205,8 @@ class pagesController extends Controller
                 ->inRandomOrder()
                 ->limit(3)
                 ->get();
-                 return view('pages.courses')
-            ->with('course', $course)->with('relatedCourses', $relatedCourses);
-
+            return view('pages.courses')
+                ->with('course', $course)->with('relatedCourses', $relatedCourses);
         }
 
         return view('pages.courses')
@@ -205,7 +238,8 @@ class pagesController extends Controller
         return view('pages.application-form');
     }
 
-    public function programs(){
+    public function programs()
+    {
         return view('pages.academic-programs');
     }
 }

@@ -27,7 +27,7 @@
                 class="buttons text-giit lg:text-white w-full  relative order-1 flex justify-end lg:justify-center pr-2 lg:pr-0 lg:w-[25%] space-x-4 items-center">
                 <button @click="toggleMenu = false " class="absolute  left-2 top-2 text-2xl lg:hidden"> <i class="fas fa-times    "></i> </button>
                 <button @click="search = true " class="icon  button"> <i class="fas fa-search    "></i> </button>
-                <x-header.search placeholder="Search {{ config('app.name') }}..." />
+                <x-header.search placeholder="Search courses..." />
                 @auth
                     <button @click="open = ! open" class="button relative text-sm basic p-1 border-0">Logout <i
                             class="fas fa-angle-down "></i>
