@@ -75,7 +75,7 @@
                 global industry requirements. Gi-IT is among Kampala’s leading talent development companies offering
                 learning solutions to individuals, enterprises and institutions across the nation.
             </p>
-            <x-button text="Explore Academic Programs" classes="  !border-giit !bg-giit  hover:!bg-giit  !text-white" />
+            <x-button url="{{ url('academic-programs') }}" text="Explore Academic Programs" classes="  !border-giit !bg-giit  hover:!bg-giit  !text-white" />
         </div>
     </div>
 
