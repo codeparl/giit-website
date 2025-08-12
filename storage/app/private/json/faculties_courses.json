@@ -1,0 +1,95 @@
+{
+    "Faculty of Business and Management": {
+        "Degree Programmes": [
+            "Bachelor of Human Resource Management (BHRM)",
+            "Bachelor of Management Science (BMS)",
+            "Bachelor of Science in Accounting and Finance (BSAF)",
+            "Bachelor of Procurement and Logistics Management (BPLM)",
+            "Bachelor of Business Administration (BBA)",
+            "Bachelor of Records Management and Informatics (BRMI)",
+            "Bachelor of Administrative and Secretarial Practice (BASP)",
+            "Bachelor of Arts in Economics (BAE)"
+        ],
+        "Diploma Programmes": [
+            "Diploma in Accounting and Finance (DAF)",
+            "Diploma of Business Administration (DBA)",
+            "Diploma in Administrative and Secretarial Practice (DASP)",
+            "Diploma in Procurement and Logistics Management (DPLM)",
+            "Diploma in Oil and Gas Management (DOGM)",
+            "Diploma in Catering and Hotel Management (DCHM)",
+            "Diploma in Tourism and Travel Management",
+            "Diploma in Fashion and Design (DFD)",
+            "Diploma in Cosmetology (DC)"
+        ],
+        "Certificate Programmes": [
+            "Certificate in Fashion and Design (CFD)",
+            "Certificate in Cosmetology (CC)"
+        ]
+    },
+    "Faculty of Education": {
+        "Degree Programmes": [
+            "Bachelor of Arts with Education--Secondary (BAE)",
+            "Bachelor of Business Studies with Education (BBSE)",
+            "Bachelor of Education--Primary (BEP)",
+            "Bachelor of Early Childhood Care and Education (BECCE)",
+            "Bachelor of Science with Education (BSE)"
+        ],
+        "Diploma Programmes": [
+            "Diploma in Education--Primary (DEP)",
+            "Diploma in Early Childhood Care and Education (DECCE)"
+        ],
+        "Certificate Programmes": [
+            "Certificate in Nursery Teaching (CNT)",
+            "Certificate in Early Childhood Care and Education (CECE)"
+        ]
+    },
+    "Faculty of Applied Sciences": {
+        "Degree Programmes": [
+            "Bachelor of Science in Computer Science (BSCS)",
+            "Bachelor of Information Technology (BIT)",
+            "Bachelor of Science in Public Health (BSPH)",
+            "Bachelor of Environment Sciences (BES)",
+            "Bachelor of Agriculture and Community Development (BACD)"
+        ],
+        "Diploma Programmes": [
+            "Diploma in Public Health (DPH)",
+            "Diploma in Information Technology (DIT)",
+            "Diploma in Agriculture and Community Development (DACD)",
+            "Diploma in Medical Records and Health Informatics (DMRHI)"
+        ],
+        "Certificate Programmes": [
+            "Certificate in Medical Records and Health Informatics (CMRHI)",
+            "Certificate in Agriculture (CA)"
+        ]
+    },
+    "Faculty of Social Sciences": {
+        "Degree Programmes": [
+            "Bachelor of Arts in Journalism and Mass Communication (BAJMC)",
+            "Bachelor of Public Administration and Management (BPAM)",
+            "Bachelor of Social Work and Social Administration (DSWSA)"
+        ],
+        "Diploma Programmes": [
+            "Diploma in Journalism and Communication (DJC)",
+            "Diploma in Cinematography and Videography (DCV)",
+            "Diploma in Journalism and Multi-Media Communication (DJMMC)",
+            "Diploma in Audio Production and Management (DAPM)"
+        ],
+        "Certificate Programmes": []
+    },
+    "Bridging Programmes": {
+        "Foundation": [
+            "Higher Education Certificate (HEC) – Foundation Programme"
+        ]
+    },
+    "Holiday / In-Service Schedule": {
+        "Degree Programmes": [
+            "Bachelor of Education--Primary (BEP)",
+            "Bachelor of Early Childhood Care and Education (BECCE)"
+        ],
+        "Diploma Programmes": [
+            "Diploma in Education--Primary (DEP)",
+            "Diploma in Early Childhood Care and Education (DECCE)"
+        ],
+        "Certificate Programmes": []
+    }
+}
