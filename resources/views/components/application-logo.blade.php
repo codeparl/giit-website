@@ -7,7 +7,7 @@
         @break
     @case('footer')
     <a href="{{ route('home') }}" class="flex items-center">
-        <img width="150" class="w-[70px]" src="{{ asset('images/giit-logo.gif') }}" alt="Giit Logo" >
+        <img width="150" class="w-[70px]" src="{{ asset('images/logo2.png') }}" alt="Giit Logo" >
     </a>
         @break
 @endswitch
