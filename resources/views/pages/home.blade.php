@@ -210,6 +210,7 @@
    @include('partials.fan-fact')
 
     @include('partials.news')
+    @include('partials.featured-events')
 
       @include('pages.partials.contact')
 

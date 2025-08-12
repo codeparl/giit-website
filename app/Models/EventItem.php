@@ -13,7 +13,7 @@ class EventItem extends Model
 
  protected  $guarded = [];
     protected $appends  = [];
-    protected  $casts = [];
+    protected  $casts = ['start'=>'datetime', 'end'=>'datetime'];
     protected static function boot()
     {
         parent::boot();

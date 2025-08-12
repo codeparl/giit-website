@@ -2,7 +2,7 @@
 {{-- Overlay Background --}}
     <div class="absolute inset-0 bg-white opacity-85 z-0"></div>
 
-<div class="max-w-6xl relative z-[1]  mx-auto px-2 md:px-6 py-12 bg-transparent  mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-start"
+<div class="w-full lg:w-[75%] relative z-[1]  mx-auto px-2 md:px-6 py-12 bg-transparent  mt-10 grid grid-cols-1 md:grid-cols-2 gap-16 items-start"
     x-data="contactForm()">
 
     {{-- Teaser Section --}}

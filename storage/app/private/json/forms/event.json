@@ -48,7 +48,7 @@
             "type": "file",
             "mime": "image",
             "label": "Event Image",
-            "required": true
+            "required": false
         }
     ]
 }

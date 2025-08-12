@@ -134,7 +134,7 @@ class pagesController extends Controller
 
     public function events()
     {
-        return view('pages.events', ['events' => EventItem::paginate(3)]);
+        return view('pages.events', ['events' => EventItem::orderBy('start', 'desc')->paginate(10)]);
     }
 
     public function fees()
