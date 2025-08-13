@@ -1,0 +1,25 @@
+{
+    "Entry Requirements": {
+        "Bachelors": {
+            "Uganda": [
+                "At least 2 principal passes and a subsidiary at A-Level."
+            ],
+            "Kenya": [
+                "Direct entry: At least C+ secondary qualification (qualifying students study for 4 years).",
+                "Kenyan students with at least a D Grade are required to undertake a bridging course."
+            ],
+            "International": [
+                "Advanced Level equivalent.",
+                "International students with no A-Level are required to undertake a bridging course."
+            ]
+        },
+        "Diplomas": [
+            "A-Level holders with at least a Principal pass and a subsidiary.",
+            "A bridging programme certificate (Higher Education Certificate--HEC).",
+            "A UBTEB certificate in a relevant field."
+        ],
+        "Certificates": [
+            "At least five passes at O-Level."
+        ]
+    }
+}

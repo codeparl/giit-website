@@ -1,0 +1,29 @@
+{
+    "Fees Structure 2025/2026 (Excludes Functional Fees)": {
+        "Undergraduate Programmes (Bachelors)": {
+            "UGX per Semester": "1,400,000",
+            "KSHS per Semester": "47,000",
+            "USD per Semester": "400"
+        },
+        "Diploma Programmes": {
+            "UGX per Semester": "800,000",
+            "KSHS per Semester": "27,000",
+            "USD per Semester": "216"
+        },
+        "Certificate Programmes": {
+            "UGX per Semester": "700,000",
+            "KSHS per Semester": "24,000",
+            "USD per Semester": "190"
+        }
+    },
+    "Application Fees": {
+        "UGX": "50,000",
+        "KSHS": "1,700",
+        "USD": "14"
+    },
+    "Bridging (Foundation Programmes - HEC)": {
+        "UGX": "900,000",
+        "KSHS": "30,000",
+        "USD": "243"
+    }
+}

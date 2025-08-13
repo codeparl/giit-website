@@ -28,7 +28,7 @@
             @endforeach
 
             <!-- Distance Learning (Collapsible) -->
-            <div x-data="{ open: 1 }" class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+            <div x-data="{ open: 0 }" class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                 <button
 
                     @click="open = !open"

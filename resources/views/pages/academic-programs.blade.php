@@ -93,5 +93,26 @@
             @endpush
 
         </div>
-       @include('pages.partials.learning-option')
+        <div class=" w-full lg:w-[85%] mx-auto my-6 grid grid-cols-1 lg:grid-cols-2 gap-3">
+ @include('pages.partials.learning-option')
+       @include('pages.partials.entry-requirements')
+        </div>
+
+<div class="w-full mx-auto  lg:p-6 p-4 shadow-xl border-2 border-giit text-white relative overflow-hidden"
+     style="background-image:url({{ asset('images/bg/global2.jpg') }})">
+          <div    style="background-image:
+            radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.2) 2px, transparent 0),
+            linear-gradient(135deg, #8b4389db,#8b4389b3, #622260);
+          background-size: 40px 40px, auto;"
+          class="absolute top-0 bottom-0 right-0 left-0 h-full w-full"
+          >
+
+          </div>
+
+    <div class="relative z-[1]">
+        @include('pages.partials.fees-structure')
+    </div>
+</div>
+
+
 </x-page>
