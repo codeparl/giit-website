@@ -53,14 +53,15 @@
 
     </section>
 
+    <script src="{{ asset('js/select2.min.js') }}"></script>
     <script src="js/semantic/semantic.min.js"></script>
-       <script src="{{ asset('js/select2.min.js') }}"></script>
+
     <script>
         function applicationData() {
             return {
                 form: {},
                 init() {
-                    $(document).ready(function() {
+                    $(function() {
                         $('.ui.checkbox.radio').checkbox()
                          $('select').each(function() {
                             $($(this)).select2()
