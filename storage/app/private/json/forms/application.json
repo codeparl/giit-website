@@ -150,7 +150,7 @@
                     "error_message": ""
                 },
                 {
-                    "name": "Session_of_study",
+                    "name": "session_of_study",
                     "type": "radio",
                     "label": "Session Of Study (Tick where appropriate)",
                     "placeholder": "Session Of Study ",
