@@ -44,15 +44,27 @@
                 $courses = array_merge($courses, $curseItem);
             }
         }
-        $options = ['first_choice' => $courses,'second_choice' => $courses];
+        $options = ['first_choice' => $courses, 'second_choice' => $courses];
     @endphp
 
-    <section x-data="applicationData()" class="w-full lg:!w-[80%] !mx-auto !py-5 !my-5 ui segment raised">
+    <section id="formsection" x-data="applicationData()" class="w-full lg:!w-[80%] !mx-auto !py-5 !my-5 ui segment raised">
         <x-step-form :options="$options" :data="$data" id="application-step-form" :css="['title' => 'text-giit', 'label' => '']" />
+        <div id="responseModal" class="ui modal">
+            <div class="header"></div>
+            <div class="content scrolling">
+                <div class="ui success message" style="display:none;"></div>
+                <div class="ui error message" style="display:none;">
+                    <ul class="list  text-lg"></ul>
+                </div>
+            </div>
+            <div class="actions">
+                <div class="ui approve button">OK</div>
+            </div>
+        </div>
+        >
 
 
     </section>
-
     <script src="{{ asset('js/select2.min.js') }}"></script>
     <script src="js/semantic/semantic.min.js"></script>
 
@@ -63,9 +75,9 @@
                 init() {
                     $(function() {
                         $('.ui.checkbox.radio').checkbox()
-                         $('select').each(function() {
+                        $('select').each(function() {
                             $($(this)).select2()
-                         })
+                        })
                     });
 
                 },
@@ -95,12 +107,64 @@
                     axios.post('application', data)
                         .then((res) => {
                             button.classList.remove('loading');
-                        }).catch(() => {
+                            showResponseModal({
+                                title: 'Application Submitted',
+                                success: 'Your application was submitted successfully!'
+                            });
+                        }).catch((err) => {
+                            button.classList.remove('loading');
+                            showResponseModal({
+                                title: 'Form Submission Failed',
+                                 errors: err.response.data.errors
+
+                            });
 
                         })
                 }
             }
 
+        }
+
+
+        function showResponseModal(data) {
+            $('#responseModal')
+                .modal({
+                    onShow: function() {
+                        const modal = $(this);
+
+                        // Set the header
+                        modal.find('.header').text(data.title || '');
+
+                        // Reset content
+                        modal.find('.success.message').hide();
+                        modal.find('.error.message').hide();
+                        modal.find('.error.message .list').empty();
+
+                        // If success message
+                        if (data.success) {
+                            modal.find('.success.message')
+                                .text(data.success)
+                                .show();
+                        }
+
+                        // If error messages (array or object)
+                        if (data.errors) {
+                            const $list = modal.find('.error.message .list');
+
+                            if (Array.isArray(data.errors)) {
+                                data.errors.forEach(err => $list.append(`<li>${err}</li>`));
+                            } else {
+                                // If errors is an object {field: [messages]}
+                                Object.values(data.errors).forEach(errArr => {
+                                    errArr.forEach(err => $list.append(`<li>${err}</li>`));
+                                });
+                            }
+
+                            modal.find('.error.message').show();
+                        }
+                    }
+                })
+                .modal('show');
         }
     </script>
 
