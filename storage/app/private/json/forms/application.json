@@ -14,10 +14,10 @@
                     "placeholder": "Study Program Applied for ",
                     "required": true,
                     "items": [
-                        "Diploma",
-                        "Certificate",
                         "Foundation Certificate",
-                        "Other"
+                        "Certificate Program",
+                        "Diploma Program",
+                        "Degree Program"
                     ]
                 },
                 {

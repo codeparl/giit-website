@@ -3,10 +3,12 @@
 @endphp
 @push('step-form')
     <link href="{{ asset('js/semantic/semantic.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('js/select2.min.css') }}" rel="stylesheet" type="text/css" />
 
     <script src="{{ asset('js/jquery.js') }}"></script>
     <link href="{{ asset('animate.min.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('js/smart_wizard_all.min.css') }}" rel="stylesheet" type="text/css" />
+
     <style>
         :root {
             --sw-border-color: #eeeeee;
@@ -34,22 +36,37 @@
 @endPush
 <x-page page="application">
 
+    @php
+        $f_courses = loadJson('faculties_courses');
+        $courses = \App\Models\Course::pluck('title')->toArray();
+        foreach ($f_courses as $key => $list) {
+            foreach ($list as $curseItem) {
+                $courses = array_merge($courses, $curseItem);
+            }
+        }
+        $options = ['first_choice' => $courses,'second_choice' => $courses];
+    @endphp
 
     <section x-data="applicationData()" class="w-full lg:!w-[80%] !mx-auto !py-5 !my-5 ui segment raised">
-        <x-step-form :data="$data" id="application-step-form" :css="['title' => 'text-giit', 'label' => '']" />
+        <x-step-form :options="$options" :data="$data" id="application-step-form" :css="['title' => 'text-giit', 'label' => '']" />
 
 
     </section>
 
     <script src="js/semantic/semantic.min.js"></script>
+       <script src="{{ asset('js/select2.min.js') }}"></script>
     <script>
         function applicationData() {
             return {
                 form: {},
                 init() {
-                    $(function() {
+                    $(document).ready(function() {
                         $('.ui.checkbox.radio').checkbox()
-                    })
+                         $('select').each(function() {
+                            $($(this)).select2()
+                         })
+                    });
+
                 },
                 submit() {
                     let data = new FormData()
@@ -61,7 +78,7 @@
                     if (this.$refs.passport_photo.files[0])
                         data.append('passport_photo', this.$refs.passport_photo.files[0])
 
-                        if (this.$refs.id_proof.files[0])
+                    if (this.$refs.id_proof.files[0])
                         data.append('id_proof', this.$refs.id_proof.files[0])
 
                     if (this.$refs.uce.files[0])
@@ -69,7 +86,7 @@
                     if (this.$refs.uace.files[0])
                         data.append('uace', this.$refs.uace.files[0])
 
-                         if (this.$refs.transcript.files[0])
+                    if (this.$refs.transcript.files[0])
                         data.append('transcript', this.$refs.transcript.files[0])
 
                     const button = document.querySelector('.submit')

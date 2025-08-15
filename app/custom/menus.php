@@ -12,16 +12,7 @@ return [
                 'icon' => 'school2',
                 'summary' => 'Manage school information and operations',
                 'url' => '/admin/website/',
-                "Pages" => [
-                    'shade' => 'bg-green-600',
-                    'text' => 'text-green-600 hover:text-green-600 hover:underline',
-                    'summary' => 'Manage student information and tasks',
-                    'svg' => true,
-                    'active' => true,
-                    'can' => 'manage students',
-                    "icon" => "users",
-                    "url" => "/admin/website/pages",
-                ],
+
                 "News" => [
                     'shade' => 'bg-green-600',
                     'text' => 'text-green-600 hover:text-green-600 hover:underline',

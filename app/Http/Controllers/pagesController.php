@@ -232,7 +232,7 @@ class pagesController extends Controller
 
         if (request()->method() == 'POST') {
 
-            $data =   (new Application())->handle(request());
+            $data =   (new Application(request()))->handle(request());
             return response()->json(['message' => '', 'form' => $data]);
         }
         return view('pages.application-form');
