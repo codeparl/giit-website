@@ -103,7 +103,7 @@ class Application extends ModelManager
 
             'first_choice' => 'nullable|string',
             'second_choice' => 'nullable|string',
-            'session_of_study' => 'nullable nn|string',
+            'session_of_study' => 'nullable|string',
 
             'uce' => $requiredFile,
             'uace' => 'nullable|file',
