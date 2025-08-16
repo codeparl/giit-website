@@ -1,13 +1,14 @@
 @props(['data', 'options', 'css' => ['label' => 'text-white']])
 <div class="flex flex-col w-full ">
 
-    @isset($data['label'])
-        <x-input-label class="{{ $css['label'] }} py-2 text-2xl">{{ $data['label'] }}</x-input-label>
-    @endisset
-
     @php
         $required = $data['required'] ?? false ? 'required' : '';
     @endphp
+    @isset($data['label'])
+        <x-input-label for="{{ $data['name'] }}" class="{{ $css['label']  }} {{ $required ? 'required-input' : '' }} py-2 text-2xl">{{ $data['label'] }}</x-input-label>
+    @endisset
+
+
     @switch($data['type'])
         @case('text')
         @case('email')

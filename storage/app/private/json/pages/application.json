@@ -1,0 +1,33 @@
+{
+    "header": {
+        "image": "computer-lab.jpg",
+        "title": "Welcome to GIIT Online Application",
+        "text": "Begin your journey with the Global Institute of Information Technology. "
+    },
+    "stepform": {
+        "admission_requirements": {
+            "title": "ADMISSION REQUIREMENTS (Must be Submitted on picking the Admission Letter)",
+            "items": [
+                "1 Ream of ROTATRIM (White) Papers",
+                "A Dozen (12 pieces) of Toilet Paper",
+                "8 Passport colored photos on a white background (recently taken – 5 months old maximum)"
+            ]
+        },
+        "semester_and_examinations_regulations": {
+            "title": "SEMESTER & EXAMINATIONS REGULATIONS",
+            "rules": [
+                "A semester runs for four months (17 weeks) including examinations and other assessments except for short courses.",
+                "All registered students MUST sit all examinations before proceeding to the next semester.",
+                "Examinations constitute 60% of the final work, with Tests & Course works taking 25% and 15% respectively."
+            ]
+        },
+        "important_to_note": {
+            "title": "IMPORTANT TO NOTE",
+            "note": "It should be NOTED by all applicants that cases of impersonation, falsification of documents or giving false/incomplete information whenever discovered either at Registration or afterwards will lead to automatic CANCELLATION of Admission and prosecution in the Uganda Courts of Law."
+        },
+        "declaration_by_applicant": {
+            "title": "DECLARATION BY THE APPLICANT",
+            "statement": "I declare that the information given above is true and correct to the best of my knowledge and belief and that I stand to suffer the consequences of providing false information. I also declare that should I be admitted, I agree to abide by all rules and regulations of GLOBAL INSTITUTE OF INFORMATION TECHNOLOGY & BUSINESS (Gi-IT), MAKERERE."
+        }
+    }
+}

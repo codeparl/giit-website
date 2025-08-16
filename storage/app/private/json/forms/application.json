@@ -30,7 +30,7 @@
             ]
         },
         {
-            "title": "Applicant's (Personal) Information",
+            "title": "APPLICANT'S (PERSONAL) INFORMATION",
             "description": "Brief Information about the applicant (Please attach proof where asked) Please fill out in BLOCK Letters only",
             "fields": [
                 {
@@ -112,9 +112,9 @@
                 {
                     "name": "email",
                     "type": "email",
-                    "label": "Email (Optional)",
+                    "label": "Email Address",
                     "placeholder": "Enter email",
-                    "required": false,
+                    "required": true,
                     "error_message": "Please enter a valid email address."
                 },
                 {

@@ -14,7 +14,16 @@
                 </a>
             </li>
         @endforeach
+         <li class="nav-item">
+                <a class="nav-link" href="{{ route('application') . '#step-' . (count($data['sections']) + 1) }}">
+                    <div class="num">{{ count($data['sections']) + 1 }}</div>
+                     SUBMIT APPLICATION
+                </a>
+            </li>
     </ul>
+    <div class="hidden wizardMessage bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative"
+        role="alert">
+    </div>
     <div class="tab-content">
         @foreach ($data['sections'] as $section)
             <div id="step-{{ $loop->index + 1 }}" class="tab-pane" role="tabpanel"
@@ -32,13 +41,18 @@
                     </div>
                 </form>
 
-                @if ($loop->last)
-                    <div class=" w-full p-5">
-                        <button @click="submit" type="button" class="ui submit button green ">Submit</button>
-                    </div>
-                @endif
             </div>
         @endforeach
+        {{-- last step  --}}
+        <div id="step-{{ count($data['sections']) + 1 }}" class="tab-pane" role="tabpanel"
+            aria-labelledby="step-{{ count($data['sections']) + 1 }}">
+
+                @include('partials.app-notes')
+            <div class=" w-full flex justify-center items-center  p-5">
+                <button @click="submit" type="button" class="ui submit big !uppercase button green ">Submit</button>
+            </div>
+        </div>
+
 
     </div>
 
@@ -47,11 +61,24 @@
         <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0"
             aria-valuemax="100"></div>
     </div>
+    <div class="hidden wizardMessage bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative"
+        role="alert">
+    </div>
 </div>
 
 <script src="{{ asset('js/jquery.smartWizard.min.js') }}"></script>
 <script type="text/javascript">
     $(function() {
+
+        $("[required]").each(function() {
+            let inputId = $(this).attr("id");
+            let label = $(`label.required-input`);
+
+            if (label.length && label.find(".required-star").length === 0) {
+                label.append("<span class='text-red-500  required-star'> *</span>");
+            }
+        });
+
         $('#' + @js($id)).smartWizard({
             selected: 0, // Initial selected step, 0 = first step
             theme: 'dots', // theme for the wizard, related css need to include for other than default theme
@@ -77,7 +104,21 @@
             },
         });
 
-        $('#' + @js($id)).on("leaveStepp", function(e, anchorObject, currentStepIdx,
+        function setErrorStep(stepNumber) {
+            $('#' + @js($id)).smartWizard('setError', {
+                stepnum: stepNumber,
+                iserror: true
+            });
+        }
+
+        // Function to show a message
+        function displayWizardMessage(message) {
+            $('.wizardMessage')
+                .text(message)
+                .show();
+        }
+
+        $('#' + @js($id)).on("leaveStep", function(e, anchorObject, currentStepIdx,
             nextStepIdx, stepDirection) {
             // Validate only on forward movement
             if (stepDirection == 'forward') {
@@ -85,15 +126,21 @@
                 if (form) {
                     if (!form.checkValidity()) {
                         form.classList.add('was-validated');
-                        $('.invalid-feedback').css('display','block')
+                        $('.invalid-feedback').css('display', 'block')
                         $('#' + @js($id)).smartWizard("setState", [currentStepIdx],
                             'error');
                         $('#' + @js($id)).smartWizard('fixHeight');
+                        setErrorStep(currentStepIdx);
+                        displayWizardMessage(
+                            `Please provide required detail for step ${currentStepIdx+1}. * means field is required.`
+                            )
+
                         return false;
                     }
-                    $('.invalid-feedback').css('display','none')
+                    $('.invalid-feedback').css('display', 'none')
                     $('#' + @js($id)).smartWizard("unsetState", [currentStepIdx],
                         'error');
+                    $('.wizardMessage').css('display', 'none')
                 }
             }
         });

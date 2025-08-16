@@ -61,7 +61,7 @@
                 <div class="ui approve button">OK</div>
             </div>
         </div>
-        >
+
 
 
     </section>
