@@ -33,8 +33,8 @@ Route::get('/link', function(){
     Route::post('/application', 'application');
     Route::post('/contact', 'contact')->name('contact.submit');
     Route::post('/subscribe', 'subscribe')->name('subscribe');
-    Route::get('/admissions', 'admissions')->name('menu.primary.admissions');
-     Route::get('/search', 'search')->name('search');
+   // Route::get('/admissions', 'admissions');
+    Route::get('/search', 'search')->name('search');
 });
 
 
