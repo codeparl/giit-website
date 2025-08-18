@@ -20,11 +20,11 @@ module.exports =function () {
         position: "absolute",
         top: "20%",
         width: "75%",
-        color: "white",
-        backgroundColor: "rgba(0, 0, 0, 0)",
+        color: "black",
+        backgroundColor: "white",
         //fontSize: "60px",
         fontWeight: "300",
-        textAlign: "center",
+        textAlign: "left",
         border: "0px",
         margin: "0px auto",
         marginTop: "-51px",
@@ -68,9 +68,8 @@ module.exports =function () {
         transform:"translate(0px, -100%) scale(0, 0)",
         opacity:"0",
         backgroundColor:"rgba(0, 0, 0, 0.85)",
-        ".close":close,
-        "input":input,
-        "button[type=submit]":submitButton
+
+
     }
    return {'.cp-search-overlay':overlay,
            ".cp-search-overlay.open":open}

@@ -7,13 +7,13 @@
     },
     "Career Programs":{
         "title":"Career Programs",
-        "image":"bg/business.jpg",
+        "image":"programs/career-courses.jpg",
         "url":"/career-courses",
         "text":"Industry-aligned programs focusing on employable skills and real-world readiness."
     },
     "Short Course Programs":{
         "title":"Short Course Programs",
-        "image":"bg/web-design.jpg",
+        "image":"programs/short-courses.jpg",
         "url":"/short-courses",
         "text":"Flexible short-term courses for professionals and students to upgrade their tech skills.."
     }
