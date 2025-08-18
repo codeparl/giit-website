@@ -156,7 +156,7 @@ class pagesController extends Controller
         return view('pages.alumni')->with('alumni', Alumnus::paginate(10));
     }
 
-    public function admissions($id = null)
+    public function admissions()
     {
 
         return view('pages.admissions');
