@@ -84,8 +84,9 @@
                 },
                 submit() {
                     let data = new FormData()
-
+const button = document.querySelector('.submit')
                         submitted = true;
+                        $(button).addClass('disabled')
                     for (const k in this.form)
                         data.append(k, this.form[k])
 
@@ -103,18 +104,20 @@
                     if (this.$refs.transcript.files[0])
                         data.append('transcript', this.$refs.transcript.files[0])
 
-                    const button = document.querySelector('.submit')
+
                     button.classList.add('loading');
                     axios.post('application', data)
                         .then((res) => {
                             this.submitted = true;
+                            $(button).removeClass('disabled')
                             button.classList.remove('loading');
                             showResponseModal({
                                 title: 'Application Submitted',
                                 success: 'Your application was submitted successfully!'
                             });
                         }).catch((err) => {
-                            this.submitted = false;
+                           this.submitted = false;
+                         $(button).removeClass('disabled')
                             button.classList.remove('loading');
                             showResponseModal({
                                 title: 'Form Submission Failed',

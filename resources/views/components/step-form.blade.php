@@ -49,7 +49,7 @@
 
                 @include('partials.app-notes')
             <div class=" w-full flex justify-center items-center  p-5">
-                <button @click="submit" type="button" class="ui submit big !uppercase button green ">Submit</button>
+                <button  @click="submit($event.target)" type="button" class="ui  submit big !uppercase button green ">Submit</button>
             </div>
         </div>
 
@@ -135,7 +135,7 @@
                             `Please provide required detail for step ${currentStepIdx+1}. * means field is required.`
                             )
 
-                        return true;
+                        return false;
                     }
                     $('.invalid-feedback').css('display', 'none')
                     $('#' + @js($id)).smartWizard("unsetState", [currentStepIdx],
