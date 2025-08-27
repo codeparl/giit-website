@@ -21,6 +21,26 @@
     {!! $og->addSiteType('website') !!}
     {!! $og->addLocale('en_US') !!}
     {!! $og->addThemeColor($siteData['theme']) !!}
+    <meta name="description" content="At Gi-IT, Makerere, we don’t just prepare you for a job—we equip you for lifelong success. Our certificate, diploma, and joint degree programs combine hands-on skills, entrepreneurial thinking, and modern adaptability to meet today’s industry demands and tomorrow’s opportunities. Gi-IT is a leading talent development institution in Kampala, empowering individuals, enterprises, and institutions with the skills needed to thrive nationally and globally.">
+<!-- Primary Meta Tags -->
+<meta name="title" content="Global Institute of Information Technology and Business (Gi-IT), Makerere">
+<meta name="description" content="At Gi-IT, Makerere, we don’t just prepare you for a job—we equip you for lifelong success. Our certificate, diploma, and joint degree programs combine hands-on skills, entrepreneurial thinking, and modern adaptability to meet today’s industry demands and tomorrow’s opportunities. Gi-IT is a leading talent development institution in Kampala, empowering individuals, enterprises, and institutions with the skills needed to thrive nationally and globally.">
+<meta name="keywords" content=" global, institute,technology, information, Gi-IT, Makerere, certificate programs, diploma programs, joint degree programs, IT training, business training, talent development, skills development, Kampala, entrepreneurship, hands-on skills, lifelong success">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.giit.ac.ug/">
+<meta property="og:title" content="Global Institute of Information Technology and Business (Gi-IT), Makerere">
+<meta property="og:description" content="At Gi-IT, Makerere, we don’t just prepare you for a job—we equip you for lifelong success. Our certificate, diploma, and joint degree programs combine hands-on skills, entrepreneurial thinking, and modern adaptability to meet today’s industry demands and tomorrow’s opportunities. Gi-IT is a leading talent development institution in Kampala, empowering individuals, enterprises, and institutions with the skills needed to thrive nationally and globally.">
+<meta property="og:image" content="https://www.giit.ac.ug/images/giit-logo.png">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://www.giit.ac.ug/">
+<meta property="twitter:title" content="Global Institute of Information Technology and Business (Gi-IT), Makerere">
+<meta property="twitter:description" content="At Gi-IT, Makerere, we don’t just prepare you for a job—we equip you for lifelong success. Our certificate, diploma, and joint degree programs combine hands-on skills, entrepreneurial thinking, and modern adaptability to meet today’s industry demands and tomorrow’s opportunities. Gi-IT is a leading talent development institution in Kampala, empowering individuals, enterprises, and institutions with the skills needed to thrive nationally and globally.">
+<meta property="twitter:image" content="https://www.giit.ac.ug/images/giit-logo.png">
+
     <base href="{{ config('app.url') }}">
     <title> @yield('title') </title>
 
