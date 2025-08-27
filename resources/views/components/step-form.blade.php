@@ -135,7 +135,7 @@
                             `Please provide required detail for step ${currentStepIdx+1}. * means field is required.`
                             )
 
-                        return false;
+                        return true;
                     }
                     $('.invalid-feedback').css('display', 'none')
                     $('#' + @js($id)).smartWizard("unsetState", [currentStepIdx],

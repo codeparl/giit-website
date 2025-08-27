@@ -175,9 +175,105 @@ return [
     |
     */
 
-    'custom' => [
-        'attribute-name' => [
-            'rule-name' => 'custom-message',
+     'custom' => [
+        'study_program' => [
+            'required' => 'Please select the program you want to apply for.',
+            'string'   => 'The study program must be written in text.',
+        ],
+        'passport_photo' => [
+            'required' => 'You must upload your passport photo.',
+            'image'    => 'Your passport photo must be a valid image (jpg, png, etc).',
+            'max'      => 'Your passport photo must not be larger than 2MB.',
+        ],
+        'surname' => [
+            'required' => 'Please enter your surname.',
+            'string'   => 'The surname must be valid text.',
+        ],
+        'given_name' => [
+            'required' => 'Please enter your given name.',
+            'string'   => 'The given name must be valid text.',
+        ],
+        'other_names' => [
+            'string' => 'Other names must be valid text.',
+        ],
+        'gender' => [
+            'required' => 'Please select your gender.',
+            'in'       => 'Gender must be either Male or Female.',
+        ],
+        'date_of_birth' => [
+            'required' => 'Please enter your date of birth.',
+            'date'     => 'The date of birth must be a valid date.',
+        ],
+        'id_proof' => [
+            'required' => 'Please upload your identification document.',
+            'max'      => 'The identification document must not be larger than 5MB.',
+        ],
+        'residence' => [
+            'required' => 'Please provide your place of residence.',
+            'string'   => 'Residence must be written in text.',
+        ],
+        'district' => [
+            'required' => 'Please provide your district.',
+            'string'   => 'District must be written in text.',
+        ],
+        'nationality' => [
+            'required' => 'Please enter your nationality.',
+            'string'   => 'Nationality must be written in text.',
+        ],
+        'email' => [
+            'email' => 'Please enter a valid email address.',
+        ],
+        'phone' => [
+            'required' => 'Please provide your phone number.',
+            'string'   => 'Phone number must be written in text.',
+        ],
+        'first_choice' => [
+            'string' => 'First choice must be written in text.',
+        ],
+        'second_choice' => [
+            'string' => 'Second choice must be written in text.',
+        ],
+        'session_of_study' => [
+            'string' => 'Session of study must be written in text.',
+        ],
+        'uce' => [
+            'required' => 'Please upload your UCE certificate.',
+            'file'     => 'The UCE certificate must be a valid file.',
+            'max'      => 'The UCE certificate file must not be larger than 5MB.',
+        ],
+        'uace' => [
+            'file' => 'The UACE certificate must be a valid file.',
+            'max'  => 'The UACE certificate file must not be larger than 5MB.',
+        ],
+        'former_school' => [
+            'string' => 'Former school must be written in text.',
+        ],
+        'transcript' => [
+            'required' => 'Please upload your academic transcript.',
+            'file'     => 'The transcript must be a valid file.',
+            'max'      => 'The transcript file must not be larger than 5MB.',
+        ],
+        'guardians' => [
+            'required' => 'Please provide the name of your guardian.',
+            'string'   => 'Guardian’s name must be valid text.',
+        ],
+        'guardian_residence' => [
+            'required' => 'Please provide your guardian’s residence.',
+            'string'   => 'Guardian’s residence must be valid text.',
+        ],
+        'guardian_occupation' => [
+            'required' => 'Please provide your guardian’s occupation.',
+            'string'   => 'Guardian’s occupation must be valid text.',
+        ],
+        'guardian_contact' => [
+            'required' => 'Please provide your guardian’s contact.',
+            'string'   => 'Guardian’s contact must be valid text.',
+        ],
+        'hostel' => [
+            'string' => 'Hostel must be written in text.',
+        ],
+        'how_did_you_hear' => [
+            'string' => 'This field must be written in text.',
         ],
     ],
 
@@ -192,6 +288,33 @@ return [
     |
     */
 
-    'attributes' => [],
+    'attributes' => [
+        'study_program'       => 'study program',
+        'passport_photo'      => 'passport photo',
+        'surname'             => 'surname',
+        'given_name'          => 'given name',
+        'other_names'         => 'other names',
+        'gender'              => 'gender',
+        'date_of_birth'       => 'date of birth',
+        'id_proof'            => 'identification document',
+        'residence'           => 'residence',
+        'district'            => 'district',
+        'nationality'         => 'nationality',
+        'email'               => 'email address',
+        'phone'               => 'phone number',
+        'first_choice'        => 'first choice',
+        'second_choice'       => 'second choice',
+        'session_of_study'    => 'session of study',
+        'uce'                 => 'UCE certificate',
+        'uace'                => 'UACE certificate',
+        'former_school'       => 'former school',
+        'transcript'          => 'transcript',
+        'guardians'           => 'guardian’s name',
+        'guardian_residence'  => 'guardian’s residence',
+        'guardian_occupation' => 'guardian’s occupation',
+        'guardian_contact'    => 'guardian’s contact',
+        'hostel'              => 'hostel',
+        'how_did_you_hear'    => 'referral source',
+    ]
 
 ];

@@ -85,39 +85,48 @@ class Application extends ModelManager
     {
         $requiredFile = $existingForm ? 'sometimes|file' : 'required|file';
 
-        return [
-            'study_program' => 'required|string',
-            'passport_photo' => "$requiredFile|image",
+       return [
+    'study_program'   => 'required|string|max:150',
 
-            'surname' => 'required|string',
-            'given_name' => 'required|string',
-            'other_names' => 'nullable|string',
-            'gender' => 'required|in:Male,Female',
-            'date_of_birth' => 'required|date',
-            'id_proof' => $requiredFile,
-            'residence' => 'required|string',
-            'district' => 'required|string',
-            'nationality' => 'required|string',
-            'email' => 'nullable|email',
-            'phone' => 'required|string',
+    'passport_photo'  => "$requiredFile|image|mimes:jpg,jpeg,png|max:2048", // 2MB
 
-            'first_choice' => 'nullable|string',
-            'second_choice' => 'nullable|string',
-            'session_of_study' => 'nullable|string',
+    'surname'         => 'required|string|max:100',
+    'given_name'      => 'required|string|max:100',
+    'other_names'     => 'nullable|string|max:150',
 
-            'uce' => $requiredFile,
-            'uace' => 'nullable|file',
-            'former_school' => 'nullable|string',
-            'transcript' => $requiredFile,
+    'gender'          => 'required|in:Male,Female',
 
-            'guardians' => 'required|string',
-            'guardian_residence' => 'required|string',
-            'guardian_occupation' => 'required|string',
-            'guardian_contact' => 'required|string',
+    'date_of_birth'   => 'required|date|before:today',
 
-            'hostel' => 'nullable|string',
-            'how_did_you_hear' => 'nullable|string',
-        ];
+    'id_proof'        => "$requiredFile|file|mimes:pdf,jpg,jpeg,png|max:5120", // 5MB
+
+    'residence'       => 'required|string|max:255',
+    'district'        => 'required|string|max:100',
+    'nationality'     => 'required|string|max:100',
+
+    'email'           => 'nullable|email|max:150',
+    'phone'           => 'required|string|max:20',
+
+    'first_choice'    => 'nullable|string|max:150',
+    'second_choice'   => 'nullable|string|max:150',
+    'session_of_study'=> 'nullable|string|max:100',
+
+    'uce'             => "$requiredFile|file|mimes:pdf,jpg,jpeg,png|max:5120", // 5MB
+    'uace'            => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120',      // 5MB
+
+    'former_school'   => 'nullable|string|max:255',
+
+    'transcript'      => "$requiredFile|file|mimes:pdf,jpg,jpeg,png|max:5120", // 5MB
+
+    'guardians'           => 'required|string|max:150',
+    'guardian_residence'  => 'required|string|max:255',
+    'guardian_occupation' => 'required|string|max:100',
+    'guardian_contact'    => 'required|string|max:20',
+
+    'hostel'          => 'nullable|string|max:150',
+    'how_did_you_hear'=> 'nullable|string|max:150',
+];
+
     }
 
     public function runView()
