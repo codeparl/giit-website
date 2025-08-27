@@ -80,12 +80,12 @@
                     <div class="w-full  shadow-[-10px_0_20px_#481a568b]
                     z-0 before:w-full  before:hidden  before:bg-giit-600 before:opacity-90  lg:before:block
                     before:absolute before:top-0 before:bottom-0
-                    absolute h-full lg:h-auto lg:relative lg:w-[50%] px-3 bg-black/50 lg:bg-giit-600 text-white flex flex-col space-y-10 items-center justify-center
+                    absolute h-full lg:h-auto lg:relative lg:w-[50%] px-3 bg-giit text-white flex flex-col space-y-10 items-center justify-center
 
                     after:absolute after:w-full after:hidden lg:after:block after:h-full after:bottom-0  after:z-[1]
                    after:bg-gradient-to-b after:from-[#73298a] after:to-[#481a5661]
                     ">
-                    <div    class="absolute hidden opacity-20 lg:block bottom-0 top-0 w-full h-full" style="background-image: url({{ asset('images/temple.svg') }})"></div>
+                    <div    class="absolute   opacity-25 bg-opacity-25 lg:block bottom-0 top-0 w-full h-full" style="background-image: url({{ asset('images/temple.svg') }})"></div>
                         <div class="z-[2] ">
 
 
@@ -130,12 +130,12 @@
         before:absolute before:bg-giit-orange/5 h-full before:z-[1] before:w-full before:top-0 before:h-full   before:bottom-0
          ">
         <div
-            class="md:pt-[100px]  pb-[50px] z-[1] flex flex-col sm:px-7 px-3 lg:px-0 items-start lg:items-center lg:justify-center relative  text-left lg:text-center mx-auto w-full lg:w-[75%] xxl:w-[50%]">
-            <h2 class="text-2xl w-full lg:text-center  shadow-inner font-notobold py-7 text-giit uppercase lg:text-6xl">Who we are</h2>
+            class="md:pt-[50px] py-10 bg-giit/95 text-white pb-[10px] z-[1] flex flex-col sm:px-7 px-3 lg:px-0 items-start lg:items-center lg:justify-center relative  text-left lg:text-center mx-auto w-full lg:w-[75%] xxl:w-[50%]">
+            <h2 class="text-2xl w-full lg:text-center  shadow-inner font-notobold py-3 uppercase lg:text-4xl">Get ready for the future!</h2>
             <p class="font-notolight   lg:px-3 text-lg lg:text-xl leading-8">
                 At <strong>Gi-IT</strong>, Makerere, we don’t just prepare you for a <strong>job</strong>—we equip you for <strong>lifelong success</strong>. Our <strong>certificate</strong>, <strong>diploma</strong>, and <strong>joint degree programs</strong> combine <strong>hands-on skills</strong>, <strong>entrepreneurial thinking</strong>, and <strong>modern adaptability</strong> to meet today’s <strong>industry demands</strong> and tomorrow’s <strong>opportunities</strong>.
 
-<strong>Gi-IT</strong> is a leading <strong>talent development institution</strong> in <strong>Kampala</strong>, empowering <strong>individuals</strong>, <strong>enterprises</strong>, and <strong>institutions</strong> with the <strong>skills</strong> needed to thrive <strong>nationally</strong> and <strong>globally</strong>.
+<br><strong>Gi-IT</strong> is a leading <strong>talent development institution</strong> in <strong>Kampala</strong>, empowering <strong>individuals</strong>, <strong>enterprises</strong>, and <strong>institutions</strong> with the <strong>skills</strong> needed to thrive <strong>nationally</strong> and <strong>globally</strong>.
             </p>
             <x-button url="{{ route('menu.top.about') }}" text="Find out more" class="lg:text-center justify-start lg:justify-center " classes=" !border-giit  !bg-giit  hover:!bg-giit cliped !text-white" />
         </div>
