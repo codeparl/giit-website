@@ -807,7 +807,7 @@ endif;
 
 function optimizeThis($path)
 {
-    // app(Spatie\ImageOptimizer\OptimizerChain::class)->optimize($path);
+     //app(Spatie\ImageOptimizer\OptimizerChain::class)->optimize($path);
 }
 
 

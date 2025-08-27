@@ -72,6 +72,7 @@
         function applicationData() {
             return {
                 form: {},
+                submitted: false,
                 init() {
                     $(function() {
                         $('.ui.checkbox.radio').checkbox()
@@ -84,7 +85,7 @@
                 submit() {
                     let data = new FormData()
 
-
+                        submitted = true;
                     for (const k in this.form)
                         data.append(k, this.form[k])
 
@@ -106,12 +107,14 @@
                     button.classList.add('loading');
                     axios.post('application', data)
                         .then((res) => {
+                            this.submitted = true;
                             button.classList.remove('loading');
                             showResponseModal({
                                 title: 'Application Submitted',
                                 success: 'Your application was submitted successfully!'
                             });
                         }).catch((err) => {
+                            this.submitted = false;
                             button.classList.remove('loading');
                             showResponseModal({
                                 title: 'Form Submission Failed',
