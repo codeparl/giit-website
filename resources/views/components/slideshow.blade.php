@@ -5,7 +5,7 @@
 
 <script>
 
-$('#'+@js($id)).slick($.extend({
+ $('#'+@js($id)).slick($.extend({
     infinite:true,
     lazyLoad:'ondemand',
     slidesToShow:1,

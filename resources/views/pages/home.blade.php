@@ -80,12 +80,12 @@
                     <div class="w-full  shadow-[-10px_0_20px_#481a568b]
                     z-0 before:w-full  before:hidden  before:bg-giit-600 before:opacity-90  lg:before:block
                     before:absolute before:top-0 before:bottom-0
-                    absolute h-full lg:h-auto lg:relative lg:w-[50%] px-3 bg-giit text-white flex flex-col space-y-10 items-center justify-center
+                    absolute h-full lg:h-auto lg:relative lg:w-[50%] px-3 bg-black/75 lg:bg-giit text-white flex flex-col space-y-10 items-center justify-center
 
                     after:absolute after:w-full after:hidden lg:after:block after:h-full after:bottom-0  after:z-[1]
                    after:bg-gradient-to-b after:from-[#73298a] after:to-[#481a5661]
                     ">
-                    <div    class="absolute   opacity-25 bg-opacity-25 lg:block bottom-0 top-0 w-full h-full" style="background-image: url({{ asset('images/temple.svg') }})"></div>
+                    <div    class="absolute hidden  opacity-20  lg:block bottom-0 top-0 w-full h-full" style="background-image: url({{ asset('images/temple.svg') }})"></div>
                         <div class="z-[2] ">
 
 
