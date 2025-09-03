@@ -3,7 +3,7 @@
 namespace App\custom\website;
 
 use App\custom\interfaces\ModelManager;
-use App\custom\Services\ProductService;
+use App\custom\services\ProductService;
 use App\custom\Traits\PostManagerActions;
 use App\Models\Product as ProductPost;
 
