@@ -93,9 +93,7 @@
                     this.loading = true;
                     axios.get(link.href)
                         .then(res => {
-
                             $('#content').html(res.data.view);
-                                console.log(res.data.view)
 
                         })
                         .catch(err => console.error(err))
