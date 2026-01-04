@@ -93,21 +93,10 @@
                     this.loading = true;
                     axios.get(link.href)
                         .then(res => {
-                            const parser = new DOMParser();
-                            const doc = parser.parseFromString(res.data, 'text/html');
 
-                            // Update table body
-                            const newTbody = doc.querySelector('tbody');
-                            const currentTbody = document.querySelector('#applications-container tbody');
-                            if (newTbody && currentTbody) {
-                                currentTbody.innerHTML = newTbody.innerHTML;
-                            }
+                            $('#content').html(res.data.view);
+                                console.log(res.data.view)
 
-                            // Update pagination links
-                            const newLinks = doc.querySelector('#pagination-links');
-                            if (newLinks) {
-                                document.querySelector('#pagination-links').innerHTML = newLinks.innerHTML;
-                            }
                         })
                         .catch(err => console.error(err))
                         .finally(() => this.loading = false);
