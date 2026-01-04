@@ -43,7 +43,7 @@ Route::controller(adminController::class)->group(function () {
 Route::middleware([AdministratorMiddleware::class, 'auth'])->group(function(){
 Route::get('/admin','admin')->name('dashboard');
     Route::get('/admin/{post?}/{action?}', 'admin')->name('portal.admin');
-      Route::post('/admin/{group?}/{post?}/{action?}', 'handleAjaxRequest');
+      Route::get('/admin/{group?}/{post?}/{action?}', 'handleAjaxRequest');Route::post('/admin/{group?}/{post?}/{action?}', 'handleAjaxRequest');
       Route::prefix('admin/ajax/')->group(function () {
         Route::post('{group}/{post}/{action}', 'handleAjaxRequest'); //->middleware(['post']);
         Route::delete('/{post}/delete', 'handleDeleteRequest');

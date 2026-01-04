@@ -22,18 +22,6 @@ class Application extends ModelManager
     {
         $this->request =  $request;
         $this->model =  new AppForm();
-
-
-
-
-
-
-
-
-
-
-
-
     }
     /**
      * Validate and save application form data.
