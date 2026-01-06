@@ -194,7 +194,7 @@ public function runDownload()
         'course'=>$form->first_choice
        ];
 
-       Mail::to('cybarox@gmail.com')->send(new AppMail($data));
+       Mail::to($form->email)->send(new AppMail($data));
 
           return response()->json([
         'message' => 'Confirmation email sent successfully.'

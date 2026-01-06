@@ -6,7 +6,7 @@
 Dear {{ $data['name'] }}<br>
 
 Thank you for applying to the Global Institute of IT & Business (GIIT).
-We have successfully received your application for {{ $data['course'] }}<br>
+We have successfully received your application.<br>
 
 Our admissions team will review your submission and contact you within 5 working days regarding the next steps.
 If additional documents or information are required, we will notify you via email or phone.<br><br>
