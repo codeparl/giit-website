@@ -61,8 +61,8 @@
                                     @click.prevent="sendMail($event.target)"
                                     class="bg-indigo-500 ui button transition blue mini hover:bg-indigo-600 text-white px-3 py-1 rounded text-xs"
                                     :class="{ 'opacity-50 pointer-events-none': sending }">
-                                <span x-show="!sending">Send Mail</span>
-                                <span x-show="sending" class="animate-pulse">Sending...</span>
+                                <span data-id="{{ $app->id }}" x-show="!sending">Send Mail</span>
+                                <span data-id="{{ $app->id }}" x-show="sending" class="animate-pulse">Sending...</span>
                             </button>
                         </td>
                     </tr>
