@@ -131,7 +131,6 @@
                 sendMail(button) {
                     const id = button.dataset.id;
                     this.sending = true;
-                    console.log(button.dataset.id)
 
                     axios.post('admin/website/applications/send-mail', { id:id })
                         .then(res => console.log(res.data.message))
