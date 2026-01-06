@@ -179,7 +179,7 @@ public function runDownload()
          $form =  AppForm::find(request()->id);
           $validator = Validator::make(
         ['email' => $form->email],
-        ['email' => 'required|email:dns']
+        ['email' => 'required']
     );
 
     if ($validator->fails()) {

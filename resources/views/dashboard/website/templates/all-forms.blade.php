@@ -57,8 +57,8 @@
                                         @click.prevent="sendMail($event.target)"
                                         class="bg-indigo-500 ui button transition blue mini hover:bg-indigo-600 text-white px-3 py-1 rounded text-xs"
                                         :class="{ 'opacity-50 pointer-events-none': sending }">
-                                    <span x-show="!sending">Send Mail</span>
-                                    <span x-show="sending" class="inline-block animate-pulse">Sending...</span>
+                                    <span data-id="{{ $app->id }}" x-show="!sending">Send Mail</span>
+                                    <span data-id="{{ $app->id }}" x-show="sending" class="inline-block animate-pulse">Sending...</span>
                                 </button>
                             </td>
                         </tr>
@@ -131,6 +131,7 @@
                 sendMail(button) {
                     const id = button.dataset.id;
                     this.sending = true;
+                    console.log(button.dataset.id)
 
                     axios.post('admin/website/applications/send-mail', { id:id })
                         .then(res => console.log(res.data.message))
