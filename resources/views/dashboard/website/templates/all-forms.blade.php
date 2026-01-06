@@ -130,12 +130,12 @@
                 // Send Mail
                 sendMail(button) {
                     const id = button.dataset.id;
-                    button.__x.$data.sending = true;
+                    this.sending = true;
 
                     axios.post('admin/website/applications/send-mail', { id })
                         .then(res => console.log(res.data.message))
                         .catch(err => console.error(err))
-                        .finally(() => button.__x.$data.sending = false);
+                        .finally(() => this.sending = false);
                 }
             }
         }
